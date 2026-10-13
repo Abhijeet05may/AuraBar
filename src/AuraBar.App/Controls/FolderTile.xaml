@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One tile of the Folders tab: a colour-coded folder, or the dashed "Pin a folder" tile. -->
+<UserControl
+    x:Class="AuraBar.App.Controls.FolderTile"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="using:AuraBar.App.Shell"
+    xmlns:controls="using:AuraBar.App.Controls"
+    Height="{StaticResource Folder.TileHeight}"
+    AllowDrop="True"
+    DragOver="OnDragOver"
+    Drop="OnDrop"
+    PointerCanceled="OnPointerExited"
+    PointerEntered="OnPointerEntered"
+    PointerExited="OnPointerExited">
+  <Grid>
+
+    <!-- Folder -->
+    <!-- CanDrag sits on the button itself: it is the element that receives the press. -->
+    <Button
+        AutomationProperties.Name="{x:Bind ViewModel.Alias, Mode=OneWay}"
+        CanDrag="True"
+        DragStarting="OnDragStarting"
+        Command="{x:Bind ViewModel.OpenCommand, Mode=OneWay}"
+        Style="{StaticResource TileButtonStyle}"
+        ToolTipService.ToolTip="{x:Bind ViewModel.Path, Mode=OneWay}"
+        Visibility="{x:Bind ViewModel.IsFolder, Mode=OneWay}">
+      <Button.ContextFlyout>
+        <MenuFlyout Opening="OnMenuOpening">
+          <MenuFlyoutItem x:Name="OpenItem" Command="{x:Bind ViewModel.OpenCommand, Mode=OneWay}" Text="{l:T K=Open}" />
+          <MenuFlyoutItem x:Name="TerminalItem" Command="{x:Bind ViewModel.OpenTerminalCommand, Mode=OneWay}" Text="{l:T K=OpenInTerminal}" />
+          <MenuFlyoutItem x:Name="VsCodeItem" Command="{x:Bind ViewModel.OpenVsCodeCommand, Mode=OneWay}" Text="{l:T K=OpenInVSCode}" />
+          <MenuFlyoutItem Command="{x:Bind ViewModel.CopyPathCommand, Mode=OneWay}" Text="{l:T K=CopyPath}" />
+          <MenuFlyoutSeparator />
+          <MenuFlyoutItem Click="OnRenameClick" Text="{l:T K=Rename}" />
+          <MenuFlyoutSubItem x:Name="ColorMenu" Text="{l:T K=Color}" />
+          <MenuFlyoutItem x:Name="MoveLeftItem" Command="{x:Bind ViewModel.MoveLeftCommand, Mode=OneWay}" Text="{l:T K=MoveLeft}" />
+          <MenuFlyoutItem x:Name="MoveRightItem" Command="{x:Bind ViewModel.MoveRightCommand, Mode=OneWay}" Text="{l:T K=MoveRight}" />
+          <MenuFlyoutSeparator />
+          <MenuFlyoutItem Command="{x:Bind ViewModel.UnpinCommand, Mode=OneWay}" Text="{l:T K=Unpin}" />
+        </MenuFlyout>
+      </Button.ContextFlyout>
+
+      <Grid Opacity="{x:Bind controls:FolderTile.ContentOpacity(ViewModel.IsMissing), Mode=OneWay}">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Tinted icon square -->
+        <Border
+            x:Name="IconBox"
+            Width="{StaticResource Folder.IconBoxSize}"
+            Height="{StaticResource Folder.IconBoxSize}"
+            HorizontalAlignment="Left"
+            CornerRadius="{StaticResource Radius.IconBox}">
+          <Viewbox Width="{StaticResource Folder.IconSize}" Height="{StaticResource Folder.IconSize}">
+            <Path
+                x:Name="FolderGlyph"
+                controls:Icon.Kind="folder"
+                Style="{StaticResource IconPathStyle}" />
+          </Viewbox>
+        </Border>
+
+        <!-- Top-right: item count, replaced by the quick actions while the pointer is over the tile -->
+        <TextBlock
+            x:Name="Count"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Style="{StaticResource Type.Micro}"
+            Text="{x:Bind ViewModel.CountText, Mode=OneWay}" />
+        <StackPanel
+            x:Name="Actions"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Orientation="Horizontal"
+            Spacing="{StaticResource Space.4}"
+            Visibility="Collapsed">
+          <Button
+              AutomationProperties.Name="{l:T K=OpenInTerminal}"
+              Command="{x:Bind ViewModel.OpenTerminalCommand, Mode=OneWay}"
+              Content="terminal"
+              Style="{StaticResource MiniIconButtonStyle}"
+              ToolTipService.ToolTip="{l:T K=OpenInTerminal}" />
+          <Button
+              AutomationProperties.Name="{l:T K=CopyPath}"
+              Command="{x:Bind ViewModel.CopyPathCommand, Mode=OneWay}"
+              Content="copy"
+              Style="{StaticResource MiniIconButtonStyle}"
+              ToolTipService.ToolTip="{l:T K=CopyPath}" />
+        </StackPanel>
+
+        <!-- Bottom-left: name + path -->
+        <StackPanel Grid.Row="2" Spacing="{StaticResource Space.2}">
+          <TextBlock
+              Style="{StaticResource Type.Title}"
+              Text="{x:Bind ViewModel.Alias, Mode=OneWay}"
+              TextTrimming="CharacterEllipsis" />
+          <TextBlock
+              Style="{StaticResource Type.Caption}"
+              Text="{x:Bind ViewModel.Path, Mode=OneWay}"
+              TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+      </Grid>
+    </Button>
+
+    <!-- "Pin a folder" -->
+    <Button
+        AutomationProperties.Name="{l:T K=PinAFolder}"
+        Command="{x:Bind ViewModel.OpenCommand, Mode=OneWay}"
+        Style="{StaticResource DashedTileButtonStyle}"
+        Visibility="{x:Bind ViewModel.IsPinTile, Mode=OneWay}">
+      <StackPanel Spacing="{StaticResource Space.4}">
+        <Viewbox
+            Width="{StaticResource Folder.IconSize}"
+            Height="{StaticResource Folder.IconSize}"
+            HorizontalAlignment="Center">
+          <Path
+              controls:Icon.Kind="plus"
+              Stroke="{ThemeResource Text.SecondaryBrush}"
+              Style="{StaticResource IconPathStyle}" />
+        </Viewbox>
+        <TextBlock
+            HorizontalAlignment="Center"
+            Style="{StaticResource Type.Caption}"
+            Text="{l:T K=PinAFolder}" />
+        <TextBlock
+            HorizontalAlignment="Center"
+            Style="{StaticResource Type.Micro}"
+            Text="{l:T K=OrDropOneHere}" />
+      </StackPanel>
+    </Button>
+  </Grid>
+</UserControl>

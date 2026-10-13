@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Folders tab: pinned folders as colour-coded tiles, with quick links underneath. -->
+<Page
+    x:Class="AuraBar.App.Pages.FoldersPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="using:AuraBar.App.Shell"
+    xmlns:controls="using:AuraBar.App.Controls"
+    xmlns:vm="using:AuraBar.App.ViewModels">
+  <Grid RowSpacing="{StaticResource Grid.Gap}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <ItemsRepeater ItemsSource="{x:Bind ViewModel.Tiles}">
+        <ItemsRepeater.Layout>
+          <UniformGridLayout
+              ItemsStretch="Fill"
+              MaximumRowsOrColumns="{StaticResource Folder.Columns}"
+              MinColumnSpacing="{StaticResource Grid.Gap}"
+              MinItemHeight="{StaticResource Folder.TileHeight}"
+              MinItemWidth="{StaticResource Folder.TileMinWidth}"
+              MinRowSpacing="{StaticResource Grid.Gap}" />
+        </ItemsRepeater.Layout>
+        <ItemsRepeater.ItemTemplate>
+          <DataTemplate x:DataType="vm:FolderTileViewModel">
+            <controls:FolderTile ViewModel="{x:Bind}" />
+          </DataTemplate>
+        </ItemsRepeater.ItemTemplate>
+      </ItemsRepeater>
+    </ScrollViewer>
+
+    <!-- Quick links -->
+    <Grid Grid.Row="1">
+      <StackPanel
+          VerticalAlignment="Center"
+          Orientation="Horizontal"
+          Spacing="{StaticResource Space.8}">
+        <TextBlock
+            Margin="{StaticResource Footer.LabelMargin}"
+            VerticalAlignment="Center"
+            Style="{StaticResource Type.Micro}"
+            Text="{l:T K=Quick}" />
+        <Button
+            Command="{x:Bind ViewModel.OpenKnownFolderCommand}"
+            CommandParameter="Desktop"
+            Content="{l:T K=Desktop}"
+            Style="{StaticResource ChipButtonStyle}"
+            Tag="monitor" />
+        <Button
+            Command="{x:Bind ViewModel.OpenKnownFolderCommand}"
+            CommandParameter="Downloads"
+            Content="{l:T K=Downloads}"
+            Style="{StaticResource ChipButtonStyle}"
+            Tag="down" />
+        <Button
+            Command="{x:Bind ViewModel.OpenKnownFolderCommand}"
+            CommandParameter="Documents"
+            Content="{l:T K=Documents}"
+            Style="{StaticResource ChipButtonStyle}"
+            Tag="folder" />
+      </StackPanel>
+      <TextBlock
+          HorizontalAlignment="Right"
+          VerticalAlignment="Center"
+          Style="{StaticResource Type.Micro}"
+          Text="{l:T K=DropFilesOnAFolderTo}" />
+    </Grid>
+  </Grid>
+</Page>

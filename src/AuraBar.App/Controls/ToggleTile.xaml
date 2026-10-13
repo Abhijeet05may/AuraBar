@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A quick-setting tile (Controls tab): icon circle, centred title + detail. ON = solid accent with
+  dark text. With a chevron it is split: the left part switches, the chevron opens a list.
+-->
+<UserControl
+    x:Class="AuraBar.App.Controls.ToggleTile"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:AuraBar.App.Controls"
+    Height="{StaticResource Controls.TileHeight}"
+    IsTabStop="False">
+  <UserControl.Resources>
+    <!-- One click area of the tile: transparent, with a faint wash on hover and press. -->
+    <Style x:Key="TilePartStyle" TargetType="Button">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="UseSystemFocusVisuals" Value="True" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid Background="Transparent" CornerRadius="{TemplateBinding CornerRadius}">
+              <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup x:Name="CommonStates">
+                  <VisualState x:Name="Normal" />
+                  <VisualState x:Name="PointerOver">
+                    <VisualState.Setters>
+                      <Setter Target="Wash.Opacity" Value="{StaticResource Opacity.HoverWash}" />
+                    </VisualState.Setters>
+                  </VisualState>
+                  <VisualState x:Name="Pressed">
+                    <VisualState.Setters>
+                      <Setter Target="Wash.Opacity" Value="{StaticResource Opacity.PressWash}" />
+                    </VisualState.Setters>
+                  </VisualState>
+                  <VisualState x:Name="Disabled" />
+                </VisualStateGroup>
+              </VisualStateManager.VisualStateGroups>
+              <Border
+                  x:Name="Wash"
+                  Background="{TemplateBinding Foreground}"
+                  CornerRadius="{TemplateBinding CornerRadius}"
+                  Opacity="0" />
+              <ContentPresenter
+                  Padding="{TemplateBinding Padding}"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch"
+                  Content="{TemplateBinding Content}" />
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </UserControl.Resources>
+
+  <Border
+      x:Name="Surface"
+      Background="{ThemeResource Surface.TileBrush}"
+      BorderBrush="{ThemeResource Stroke.SubtleBrush}"
+      BorderThickness="{StaticResource Stroke.Thickness}"
+      CornerRadius="{StaticResource Radius.Medium}">
+    <VisualStateManager.VisualStateGroups>
+      <VisualStateGroup x:Name="SwitchStates">
+        <VisualState x:Name="Off" />
+        <VisualState x:Name="On">
+          <VisualState.Setters>
+            <Setter Target="Surface.Background" Value="{ThemeResource Accent.Brush}" />
+            <Setter Target="Surface.BorderBrush" Value="Transparent" />
+            <Setter Target="MainPart.Foreground" Value="{ThemeResource Accent.OnBrush}" />
+            <Setter Target="ChevronPart.Foreground" Value="{ThemeResource Accent.OnBrush}" />
+            <Setter Target="TitleText.Foreground" Value="{ThemeResource Accent.OnBrush}" />
+            <Setter Target="DetailText.Foreground" Value="{ThemeResource Accent.OnBrush}" />
+            <Setter Target="Glyph.Stroke" Value="{ThemeResource Accent.OnBrush}" />
+            <Setter Target="Chevron.Stroke" Value="{ThemeResource Accent.OnBrush}" />
+            <Setter Target="IconCircleOff.Visibility" Value="Collapsed" />
+            <Setter Target="IconCircleOn.Visibility" Value="Visible" />
+            <Setter Target="Divider.Fill" Value="{ThemeResource Accent.OnBrush}" />
+            <Setter Target="Divider.Opacity" Value="{StaticResource Controls.OnDividerOpacity}" />
+          </VisualState.Setters>
+        </VisualState>
+      </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <Button
+          x:Name="MainPart"
+          Click="OnMainClick"
+          CornerRadius="{StaticResource Radius.Medium}"
+          Foreground="{ThemeResource Text.PrimaryBrush}"
+          Padding="{StaticResource Controls.TilePadding}"
+          Style="{StaticResource TilePartStyle}">
+        <Grid ColumnSpacing="{StaticResource Controls.TileGap}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition x:Name="Balance" Width="0" />
+          </Grid.ColumnDefinitions>
+          <Grid
+              Width="{StaticResource Controls.IconCircle}"
+              Height="{StaticResource Controls.IconCircle}"
+              VerticalAlignment="Center">
+            <Border
+                x:Name="IconCircleOff"
+                Background="{ThemeResource Surface.ThumbBrush}"
+                CornerRadius="{StaticResource Controls.IconCircleRadius}" />
+            <Border
+                x:Name="IconCircleOn"
+                Background="{ThemeResource Accent.OnBrush}"
+                CornerRadius="{StaticResource Controls.IconCircleRadius}"
+                Opacity="{StaticResource Controls.OnCircleOpacity}"
+                Visibility="Collapsed" />
+            <Viewbox
+                Width="{StaticResource Controls.Icon}"
+                Height="{StaticResource Controls.Icon}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+              <Path
+                  x:Name="Glyph"
+                  Stroke="{ThemeResource Text.PrimaryBrush}"
+                  Style="{StaticResource IconPathStyle}" />
+            </Viewbox>
+          </Grid>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock
+                x:Name="TitleText"
+                HorizontalAlignment="Center"
+                FontWeight="Bold"
+                Style="{StaticResource Type.Body}"
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="NoWrap" />
+            <TextBlock
+                x:Name="DetailText"
+                HorizontalAlignment="Center"
+                FontWeight="SemiBold"
+                Foreground="{ThemeResource Text.PrimaryBrush}"
+                Opacity="{StaticResource Controls.DetailOpacity}"
+                Style="{StaticResource Type.Micro}"
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="NoWrap" />
+          </StackPanel>
+        </Grid>
+      </Button>
+
+      <Grid
+          x:Name="ChevronSection"
+          Grid.Column="1"
+          Width="{StaticResource Controls.ChevronWidth}"
+          Visibility="Collapsed">
+        <Rectangle
+            x:Name="Divider"
+            Width="{StaticResource Controls.DividerWidth}"
+            HorizontalAlignment="Left"
+            Fill="{ThemeResource Stroke.SubtleBrush}" />
+        <Button
+            x:Name="ChevronPart"
+            Click="OnChevronClick"
+            CornerRadius="{StaticResource Controls.ChevronRadius}"
+            Foreground="{ThemeResource Text.PrimaryBrush}"
+            Style="{StaticResource TilePartStyle}">
+          <Viewbox
+              Width="{StaticResource Controls.ChevronIcon}"
+              Height="{StaticResource Controls.ChevronIcon}"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+            <Path
+                x:Name="Chevron"
+                controls:Icon.Kind="chev"
+                Stroke="{ThemeResource Text.PrimaryBrush}"
+                Style="{StaticResource IconPathStyle}" />
+          </Viewbox>
+        </Button>
+      </Grid>
+    </Grid>
+  </Border>
+</UserControl>

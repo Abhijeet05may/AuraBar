@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A Power-tab tile. With RequiresHold (the default) the action only fires after the tile has been
+  held for a full second: a ring fills around the icon and the tile takes the action's colour;
+  letting go early cancels.
+-->
+<UserControl
+    x:Class="AuraBar.App.Controls.HoldTile"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Unloaded="OnUnloaded">
+  <Button
+      x:Name="TileButton"
+      Click="OnClick"
+      Style="{StaticResource TileButtonStyle}">
+    <Grid>
+      <!-- Tint shown while holding; it reaches the tile's edges. -->
+      <Border
+          x:Name="Tint"
+          Margin="{StaticResource Tile.BleedMargin}"
+          BorderThickness="{StaticResource Stroke.Thickness}"
+          CornerRadius="{StaticResource Radius.Medium}"
+          IsHitTestVisible="False" />
+
+      <StackPanel
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Spacing="{StaticResource Space.8}">
+        <Grid
+            Width="{StaticResource Power.RingSize}"
+            Height="{StaticResource Power.RingSize}"
+            HorizontalAlignment="Center">
+          <Ellipse Stroke="{ThemeResource Surface.TrackBrush}" StrokeThickness="{StaticResource Power.RingThickness}" />
+          <!-- The progress arc is a composition shape attached to this element. -->
+          <Border x:Name="RingHost" />
+          <Border
+              Width="{StaticResource Power.IconSize}"
+              Height="{StaticResource Power.IconSize}"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Background="{ThemeResource Surface.TrackBrush}"
+              CornerRadius="{StaticResource Radius.Capsule58}">
+            <Viewbox Width="{StaticResource Icon.Power}" Height="{StaticResource Icon.Power}">
+              <Path x:Name="Glyph" Style="{StaticResource IconPathStyle}" />
+            </Viewbox>
+          </Border>
+        </Grid>
+        <TextBlock
+            x:Name="LabelText"
+            HorizontalAlignment="Center"
+            Style="{StaticResource Type.Title}" />
+        <TextBlock
+            x:Name="HintText"
+            HorizontalAlignment="Center"
+            Style="{StaticResource Type.Micro}" />
+      </StackPanel>
+    </Grid>
+  </Button>
+</UserControl>

@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clipboard tab (docs/design-v3/06-clipboard.png): search + filters, the history, a preview. -->
+<Page
+    x:Class="AuraBar.App.Pages.ClipboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="using:AuraBar.App.Shell"
+    xmlns:controls="using:AuraBar.App.Controls"
+    xmlns:vm="using:AuraBar.App.ViewModels">
+  <Page.Resources>
+    <!-- The search box sits inside its own capsule: no box of its own. -->
+    <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
+    <Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
+    <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+
+    <!-- A key cap in the footer hints. -->
+    <Style x:Key="KbdStyle" TargetType="Border">
+      <Setter Property="Height" Value="{StaticResource Kbd.Height}" />
+      <Setter Property="Padding" Value="{StaticResource Kbd.Padding}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Background" Value="{ThemeResource Surface.ThumbBrush}" />
+      <Setter Property="CornerRadius" Value="{StaticResource Kbd.Radius}" />
+    </Style>
+    <Style x:Key="KbdTextStyle" TargetType="TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="FontFamily" Value="{StaticResource Font.Text}" />
+      <Setter Property="FontSize" Value="{StaticResource Kbd.FontSize}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{ThemeResource Text.SecondaryBrush}" />
+    </Style>
+    <Style x:Key="HintStyle" TargetType="TextBlock" BasedOn="{StaticResource Type.Micro}">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- List items draw themselves; the container adds nothing. -->
+    <Style x:Key="ClipContainerStyle" TargetType="ListViewItem">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="IsTabStop" Value="False" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListViewItem">
+            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- A section header, or an entry (plain / selected). -->
+    <DataTemplate x:Key="ClipTemplate" x:DataType="vm:ClipRow">
+      <Grid>
+        <TextBlock
+            Height="{StaticResource Clip.HeaderHeight}"
+            Margin="{StaticResource Clip.HeaderMargin}"
+            Padding="{StaticResource Clip.HeaderPadding}"
+            FontFamily="{StaticResource Font.Text}"
+            FontSize="{StaticResource Clip.HeaderSize}"
+            FontWeight="Bold"
+            Foreground="{ThemeResource Text.TertiaryBrush}"
+            Text="{x:Bind Title}"
+            Visibility="{x:Bind IsHeader}" />
+
+        <Grid
+            Height="{StaticResource Clip.RowHeight}"
+            Margin="{StaticResource Clip.RowMargin}"
+            Background="Transparent"
+            CornerRadius="{StaticResource Radius.Button}"
+            Visibility="{x:Bind IsEntry}">
+          <Border
+              Background="{ThemeResource Accent.DarkBrush}"
+              CornerRadius="{StaticResource Radius.Button}"
+              Visibility="{x:Bind IsSelected, Mode=OneWay}" />
+
+          <!-- Plain -->
+          <Grid
+              Padding="{StaticResource Clip.RowPadding}"
+              ColumnSpacing="{StaticResource Grid.Gap}"
+              Visibility="{x:Bind IsPlainEntry, Mode=OneWay}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border
+                Width="{StaticResource Clip.IconBox}"
+                Height="{StaticResource Clip.IconBox}"
+                VerticalAlignment="Center"
+                Background="{ThemeResource Surface.TileHoverBrush}"
+                CornerRadius="{StaticResource Radius.Small}">
+              <Viewbox
+                  Width="{StaticResource Clip.Icon}"
+                  Height="{StaticResource Clip.Icon}"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center">
+                <Path
+                    controls:Icon.Kind="{x:Bind Icon}"
+                    Stroke="{ThemeResource Text.SecondaryBrush}"
+                    Style="{StaticResource IconPathStyle}" />
+              </Viewbox>
+            </Border>
+            <TextBlock
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Label}"
+                Text="{x:Bind Title}"
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="NoWrap" />
+            <TextBlock
+                Grid.Column="2"
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Micro}"
+                Text="{x:Bind Age}" />
+          </Grid>
+
+          <!-- Selected -->
+          <Grid
+              Padding="{StaticResource Clip.RowPadding}"
+              ColumnSpacing="{StaticResource Grid.Gap}"
+              Visibility="{x:Bind IsSelected, Mode=OneWay}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid
+                Width="{StaticResource Clip.IconBox}"
+                Height="{StaticResource Clip.IconBox}"
+                VerticalAlignment="Center">
+              <Border
+                  Background="{ThemeResource Accent.Brush}"
+                  CornerRadius="{StaticResource Radius.Small}"
+                  Opacity="{StaticResource Clip.IconBoxTint}" />
+              <Viewbox
+                  Width="{StaticResource Clip.Icon}"
+                  Height="{StaticResource Clip.Icon}"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center">
+                <Path
+                    controls:Icon.Kind="{x:Bind Icon}"
+                    Stroke="{ThemeResource Accent.LightBrush}"
+                    Style="{StaticResource IconPathStyle}" />
+              </Viewbox>
+            </Grid>
+            <TextBlock
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Foreground="{ThemeResource Accent.LightBrush}"
+                Style="{StaticResource Type.Label}"
+                Text="{x:Bind Title}"
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="NoWrap" />
+            <TextBlock
+                Grid.Column="2"
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Micro}"
+                Text="{x:Bind Age}" />
+          </Grid>
+        </Grid>
+      </Grid>
+    </DataTemplate>
+  </Page.Resources>
+
+  <Grid RowSpacing="{StaticResource Controls.RowGap}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- Search, type filters, settings -->
+    <Grid ColumnSpacing="{StaticResource Grid.Gap}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Grid
+          Height="{StaticResource Clip.SearchHeight}"
+          Padding="{StaticResource Clip.SearchPadding}"
+          Background="{ThemeResource Surface.TileHoverBrush}"
+          BorderBrush="{ThemeResource Stroke.SubtleBrush}"
+          BorderThickness="{StaticResource Stroke.Thickness}"
+          ColumnSpacing="{StaticResource Grid.Gap}"
+          CornerRadius="{StaticResource Radius.Medium}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Viewbox
+            Width="{StaticResource Icon.Small}"
+            Height="{StaticResource Icon.Small}"
+            VerticalAlignment="Center">
+          <Path
+              controls:Icon.Kind="search"
+              Stroke="{ThemeResource Text.TertiaryBrush}"
+              Style="{StaticResource IconPathStyle}" />
+        </Viewbox>
+        <TextBox
+            x:Name="SearchBox"
+            Grid.Column="1"
+            MinHeight="0"
+            Padding="{StaticResource Today.TextBoxPadding}"
+            VerticalAlignment="Center"
+            AutomationProperties.Name="{l:T K=SearchTheClipboardHistory}"
+            FontFamily="{StaticResource Font.Text}"
+            FontSize="{StaticResource Type.LabelSize}"
+            Foreground="{ThemeResource Text.PrimaryBrush}"
+            PlaceholderText="{x:Bind ViewModel.SearchHint, Mode=OneWay}"
+            PreviewKeyDown="OnSearchKeyDown"
+            Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+      </Grid>
+
+      <StackPanel
+          x:Name="FilterChips"
+          Grid.Column="1"
+          VerticalAlignment="Center"
+          Orientation="Horizontal"
+          Spacing="{StaticResource Chip.Gap}">
+        <RadioButton
+            Click="OnFilterClick"
+            Content="{l:T K=All}"
+            GroupName="ClipFilter"
+            Style="{StaticResource SolidChoiceChipStyle}"
+            Tag="0" />
+        <RadioButton
+            Click="OnFilterClick"
+            Content="{l:T K=Text}"
+            GroupName="ClipFilter"
+            Style="{StaticResource SolidChoiceChipStyle}"
+            Tag="1" />
+        <RadioButton
+            Click="OnFilterClick"
+            Content="{l:T K=Images}"
+            GroupName="ClipFilter"
+            Style="{StaticResource SolidChoiceChipStyle}"
+            Tag="2" />
+        <RadioButton
+            Click="OnFilterClick"
+            Content="{l:T K=Links}"
+            GroupName="ClipFilter"
+            Style="{StaticResource SolidChoiceChipStyle}"
+            Tag="3" />
+        <RadioButton
+            Click="OnFilterClick"
+            Content="{l:T K=Code}"
+            GroupName="ClipFilter"
+            Style="{StaticResource SolidChoiceChipStyle}"
+            Tag="4" />
+      </StackPanel>
+
+      <Button
+          Grid.Column="2"
+          VerticalAlignment="Center"
+          AutomationProperties.Name="{l:T K=ClipboardOptions}"
+          Background="{ThemeResource Surface.TileHoverBrush}"
+          Command="{x:Bind ViewModel.ToggleSettingsCommand}"
+          Content="gear"
+          Style="{StaticResource RoundIconButtonStyle}"
+          ToolTipService.ToolTip="{l:T K=ClipboardOptions}" />
+    </Grid>
+
+    <!-- Options (behind the gear) -->
+    <StackPanel
+        Grid.Row="1"
+        Orientation="Horizontal"
+        Spacing="{StaticResource Space.8}"
+        Visibility="{x:Bind ViewModel.IsSettingsOpen, Mode=OneWay}">
+      <Button
+          Command="{x:Bind ViewModel.ToggleCaptureCommand}"
+          Content="{x:Bind ViewModel.CaptureLabel, Mode=OneWay}"
+          Style="{StaticResource ChipButtonStyle}"
+          Tag="copy" />
+      <Button
+          Command="{x:Bind ViewModel.ToggleNotchCommand}"
+          Content="{x:Bind ViewModel.NotchLabel, Mode=OneWay}"
+          Style="{StaticResource ChipButtonStyle}"
+          Tag="sparkle" />
+      <Button
+          Command="{x:Bind ViewModel.ClearAllCommand}"
+          Content="{x:Bind ViewModel.ClearLabel, Mode=OneWay}"
+          Style="{StaticResource DangerChipButtonStyle}" />
+      <TextBlock
+          VerticalAlignment="Center"
+          Style="{StaticResource Type.Micro}"
+          Text="{x:Bind ViewModel.RetentionText, Mode=OneWay}" />
+    </StackPanel>
+
+    <!-- Off: nothing is recorded until the user says so. -->
+    <Border
+        Grid.Row="2"
+        Style="{StaticResource TileStyle}"
+        Visibility="{x:Bind ViewModel.IsOff, Mode=OneWay}">
+      <StackPanel
+          MaxWidth="{StaticResource Clip.OffTextWidth}"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Spacing="{StaticResource Space.12}">
+        <Viewbox
+            Width="{StaticResource Icon.EmptyState}"
+            Height="{StaticResource Icon.EmptyState}"
+            HorizontalAlignment="Center">
+          <Path
+              controls:Icon.Kind="copy"
+              Stroke="{ThemeResource Text.TertiaryBrush}"
+              Style="{StaticResource IconPathStyle}" />
+        </Viewbox>
+        <TextBlock
+            HorizontalAlignment="Center"
+            Style="{StaticResource Type.Title}"
+            Text="{l:T K=ClipboardHistoryIsOff}" />
+        <TextBlock
+            HorizontalAlignment="Center"
+            Style="{StaticResource Type.Caption}"
+            Text="{l:T K=WhenItIsOnAuraBarRemembers}"
+            TextAlignment="Center"
+            TextWrapping="Wrap" />
+        <Button
+            HorizontalAlignment="Center"
+            Command="{x:Bind ViewModel.ToggleCaptureCommand}"
+            Content="{l:T K=TurnOn}"
+            Style="{StaticResource PrimaryButtonStyle}" />
+      </StackPanel>
+    </Border>
+
+    <!-- On: the list and the preview -->
+    <Grid
+        Grid.Row="2"
+        ColumnSpacing="{StaticResource Clip.ColumnGap}"
+        Visibility="{x:Bind ViewModel.IsOn, Mode=OneWay}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <ListView
+          x:Name="List"
+          IsItemClickEnabled="True"
+          ItemClick="OnItemClick"
+          ItemContainerStyle="{StaticResource ClipContainerStyle}"
+          ItemTemplate="{StaticResource ClipTemplate}"
+          ItemsSource="{x:Bind ViewModel.Rows}"
+          SelectionMode="None" />
+      <TextBlock
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          Style="{StaticResource Type.Caption}"
+          Text="{x:Bind ViewModel.EmptyText, Mode=OneWay}" />
+
+      <Border
+          Grid.Column="1"
+          Padding="{StaticResource Clip.PreviewPadding}"
+          Style="{StaticResource TileStyle}">
+        <Grid>
+          <TextBlock
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              Style="{StaticResource Type.Caption}"
+              Text="{l:T K=CopySomethingAndItShowsUp}"
+              Visibility="{x:Bind ViewModel.HasNoSelection, Mode=OneWay}" />
+          <Grid RowSpacing="{StaticResource Space.12}" Visibility="{x:Bind ViewModel.HasSelection, Mode=OneWay}">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{x:Bind ViewModel.IsTextPreview, Mode=OneWay}">
+              <TextBlock
+                  FontFamily="{StaticResource Font.Text}"
+                  FontSize="{StaticResource Clip.PreviewTextSize}"
+                  FontWeight="Bold"
+                  Foreground="{ThemeResource Text.PrimaryBrush}"
+                  IsTextSelectionEnabled="True"
+                  LineHeight="{StaticResource Clip.PreviewLineHeight}"
+                  Text="{x:Bind ViewModel.PreviewText, Mode=OneWay}"
+                  TextWrapping="Wrap" />
+            </ScrollViewer>
+            <Image
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                AutomationProperties.Name="{l:T K=CopiedImage}"
+                Source="{x:Bind ViewModel.PreviewImage, Mode=OneWay}"
+                Stretch="Uniform"
+                Visibility="{x:Bind ViewModel.IsImagePreview, Mode=OneWay}" />
+
+            <Border
+                Grid.Row="1"
+                Padding="{StaticResource Clip.MetaPadding}"
+                BorderBrush="{ThemeResource Stroke.SubtleBrush}"
+                BorderThickness="{StaticResource Stroke.TopThickness}">
+              <Grid RowSpacing="{StaticResource Clip.MetaRowGap}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition x:Name="MetaLabels" Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock
+                    Width="{StaticResource Clip.MetaLabelWidth}"
+                    Style="{StaticResource Type.Micro}"
+                    Text="{l:T K=Type}" />
+                <TextBlock
+                    Grid.Column="1"
+                    FontWeight="SemiBold"
+                    Foreground="{ThemeResource Text.PrimaryBrush}"
+                    Style="{StaticResource Type.Caption}"
+                    Text="{x:Bind ViewModel.TypeText, Mode=OneWay}" />
+                <TextBlock
+                    Grid.Row="1"
+                    Style="{StaticResource Type.Micro}"
+                    Text="{l:T K=Size}" />
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    FontWeight="SemiBold"
+                    Foreground="{ThemeResource Text.PrimaryBrush}"
+                    Style="{StaticResource Type.Caption}"
+                    Text="{x:Bind ViewModel.SizeText, Mode=OneWay}" />
+                <TextBlock
+                    Grid.Row="2"
+                    Style="{StaticResource Type.Micro}"
+                    Text="{l:T K=Copied}" />
+                <TextBlock
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    FontWeight="SemiBold"
+                    Foreground="{ThemeResource Text.PrimaryBrush}"
+                    Style="{StaticResource Type.Caption}"
+                    Text="{x:Bind ViewModel.CopiedText, Mode=OneWay}"
+                    TextTrimming="CharacterEllipsis" />
+              </Grid>
+            </Border>
+
+            <Grid Grid.Row="2" ColumnSpacing="{StaticResource Space.8}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Button
+                  Height="{StaticResource Button.Height}"
+                  HorizontalAlignment="Stretch"
+                  Command="{x:Bind ViewModel.PasteCommand}"
+                  HorizontalContentAlignment="Center"
+                  Content="{l:T K=Paste}"
+                  CornerRadius="{StaticResource Radius.Button}"
+                  Style="{StaticResource PrimaryButtonStyle}" />
+              <Button
+                  Grid.Column="1"
+                  Command="{x:Bind ViewModel.TogglePinCommand}"
+                  Content="{x:Bind ViewModel.PinLabel, Mode=OneWay}"
+                  Style="{StaticResource GhostButtonStyle}" />
+              <Button
+                  Grid.Column="2"
+                  Command="{x:Bind ViewModel.AskAiCommand}"
+                  Content="{l:T K=AskAI}"
+                  IsEnabled="{x:Bind ViewModel.CanAsk, Mode=OneWay}"
+                  Style="{StaticResource GhostButtonStyle}" />
+              <Button
+                  Grid.Column="3"
+                  Command="{x:Bind ViewModel.RemoveCommand}"
+                  Content="{l:T K=Remove}"
+                  Style="{StaticResource GhostButtonStyle}" />
+            </Grid>
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- Keyboard hints -->
+    <Grid Grid.Row="3" Visibility="{x:Bind ViewModel.IsOn, Mode=OneWay}">
+      <StackPanel Orientation="Horizontal" Spacing="{StaticResource Space.8}">
+        <Border Style="{StaticResource KbdStyle}">
+          <TextBlock Style="{StaticResource KbdTextStyle}" Text="Enter" />
+        </Border>
+        <TextBlock Style="{StaticResource HintStyle}" Text="{l:T K=Paste}" />
+        <Border Style="{StaticResource KbdStyle}">
+          <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl C" />
+        </Border>
+        <TextBlock Style="{StaticResource HintStyle}" Text="{l:T K=Copy}" />
+        <Border Style="{StaticResource KbdStyle}">
+          <TextBlock Style="{StaticResource KbdTextStyle}" Text="Ctrl P" />
+        </Border>
+        <TextBlock Style="{StaticResource HintStyle}" Text="{l:T K=Pin}" />
+        <Border Style="{StaticResource KbdStyle}">
+          <TextBlock Style="{StaticResource KbdTextStyle}" Text="Del" />
+        </Border>
+        <TextBlock Style="{StaticResource HintStyle}" Text="{l:T K=Remove}" />
+      </StackPanel>
+      <StackPanel
+          HorizontalAlignment="Right"
+          Orientation="Horizontal"
+          Spacing="{StaticResource Space.8}">
+        <Border Style="{StaticResource KbdStyle}">
+          <TextBlock Style="{StaticResource KbdTextStyle}" Text="↑ ↓" />
+        </Border>
+        <TextBlock Style="{StaticResource HintStyle}" Text="{l:T K=Move}" />
+        <Border Style="{StaticResource KbdStyle}">
+          <TextBlock Style="{StaticResource KbdTextStyle}" Text="Tab" />
+        </Border>
+        <TextBlock Style="{StaticResource HintStyle}" Text="{l:T K=Filter}" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Page>

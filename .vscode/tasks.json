@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "process",
+      "command": "${env:LOCALAPPDATA}\\Microsoft\\dotnet\\dotnet.exe",
+      "args": ["build", "${workspaceFolder}/AuraBar.sln", "-c", "Debug", "--nologo"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run",
+      "type": "process",
+      "command": "${env:LOCALAPPDATA}\\Microsoft\\dotnet\\dotnet.exe",
+      "args": ["run", "--project", "${workspaceFolder}/src/AuraBar.App"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test",
+      "type": "process",
+      "command": "${env:LOCALAPPDATA}\\Microsoft\\dotnet\\dotnet.exe",
+      "args": ["test", "${workspaceFolder}/AuraBar.sln", "--nologo"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

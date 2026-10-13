@@ -1,0 +1,442 @@
+RemoveSnippet	Remove snippet
+RemoveThisSnippet	Remove this snippet
+RunAsAdmin	Run as admin
+SearchAppsFilesAndSnippets	Search apps, files and snippets
+SearchAppsFilesFoldersSnippets	Search apps, files, folders, snippets…
+Snippets	Snippets
+Add	Add
+AddATextSnippetEG	Add a text snippet, e.g. @email
+SnippetName	Snippet name
+SnippetText	Snippet text
+TheTextItPastes	The text it pastes
+Cancel	Cancel
+SaveSnippet	Save snippet
+ShowInFolder	Show in folder
+Star	Star
+Move	Move
+AskAI	Ask AI
+AddYourGeminiAPIKey	Add your Gemini API key
+AKeyIsFreeFromGoogle	A key is free from Google AI Studio. It is stored encrypted on this PC.
+OpenSettings	Open Settings
+GetAKey	Get a key
+AskAnything	Ask anything
+SummarizeClipboard	Summarize clipboard
+ExplainThisError	Explain this error
+TranslateToHindi	Translate to Hindi
+Interrupt	Interrupt
+StartAgain	Start again
+End	End
+Message	Message
+AskAnythingShiftEnterForA	Ask anything…  (Shift+Enter for a new line)
+SearchWeb	Search web
+GroundAnswersWithGoogleSearch	Ground answers with Google Search
+NewChat	New chat
+NewChatCtrlL	New chat (Ctrl+L)
+TalkWithGeminiUsesYourMicrophone	Talk with Gemini — uses your microphone while it is on
+SearchTheClipboardHistory	Search the clipboard history
+All	All
+Text	Text
+Images	Images
+Links	Links
+Code	Code
+ClipboardOptions	Clipboard options
+ClipboardHistoryIsOff	Clipboard history is off
+WhenItIsOnAuraBarRemembers	When it is on, AuraBar remembers what you copy — text, links, code, images — so you can paste it again later. It is stored encrypted on this PC only. Anything a password manager marks as private is never recorded.
+TurnOn	Turn on
+CopySomethingAndItShowsUp	Copy something and it shows up here
+CopiedImage	Copied image
+Type	Type
+Size	Size
+Copied	Copied
+Paste	Paste
+Remove	Remove
+Copy	Copy
+Pin	Pin
+Filter	Filter
+SoundOutput	Sound output
+NightLight	Night light
+DarkMode	Dark mode
+MobileHotspot	Mobile hotspot
+Volume	Volume
+Brightness	Brightness
+NothingIsPlaying	Nothing is playing
+PreviousTrack	Previous track
+NextTrack	Next track
+Seek	Seek
+CloseList	Close list
+CloseEsc	Close (Esc)
+Quick	Quick
+Desktop	Desktop
+Downloads	Downloads
+Documents	Documents
+DropFilesOnAFolderTo	Drop files on a folder to copy · hold Ctrl to move
+Lock	Lock
+Hold1S	Hold 1 s
+Sleep	Sleep
+Hibernate	Hibernate
+SignOut	Sign out
+Restart	Restart
+ShutDown	Shut down
+ShutDownLater	Shut down later
+StartTimer	Start timer
+CancelTimer	Cancel timer
+General	General
+StartWithWindows	Start with Windows
+OnlyTheTrayIconAndThe	Only the tray icon and the notch appear at sign-in
+GlobalHotkey	Global hotkey
+ChangeGlobalHotkey	Change global hotkey
+ClickThenPressTheNewCombination	Click, then press the new combination
+OpenThePanelOn	Open the panel on
+TheLastTabIUsed	The last tab I used
+Ask	Ask
+ShowTheNotch	Show the notch
+TheSmallDropHangingFromThe	The small drop hanging from the top of the screen
+NotchPosition	Notch position
+TopCentre	Top centre
+TopRight	Top right
+ShowTheTimeInTheNotch	Show the time in the notch
+OtherwiseItIsJustASmall	Otherwise it is just a small drop with a dot
+HideTheNotchInFullscreen	Hide the notch in fullscreen
+GamesVideosAndPresentations	Games, videos and presentations
+AIGemini	AI (Gemini)
+APIKey	API key
+GeminiAPIKey	Gemini API key
+PasteAKeyToSaveOr	Paste a key to save or replace it
+Save	Save
+TestKey	Test key
+TheKeyIsEncryptedForYour	The key is encrypted for your Windows account (DPAPI) and is never shown again or written to logs. Get one free at aistudio.google.com/apikey.
+Model	Model
+TestTheKeyToListThe	Test the key to list the models it can use, or type an id
+SearchTheWebByDefault	Search the web by default
+NewChatsStartWithGoogleSearch	New chats start with Google Search grounding on
+VoiceModel	Voice model
+UsedByVoiceInTheAsk	Used by Voice in the Ask tab. Test the key to list the live models, or type an id
+Voice	Voice
+TheVoiceGeminiSpeaksWithPick	The voice Gemini speaks with. Pick one, or type another voice name. Applies from the next conversation
+WakeOnAura	Wake on “Aura”
+SayAuraToStartTalkingThe	Say “Aura” to start talking; the conversation shows in the notch. Keeps the microphone on while AuraBar runs — the word is recognised on this PC by Windows, and nothing is sent to Gemini before it is heard.
+WakeOnAura2	Wake on Aura
+CustomInstructions	Custom instructions
+OptionalForExampleAnswerInHinglish	Optional. For example: answer in Hinglish, keep it short.
+Appearance	Appearance
+Theme	Theme
+FollowWindows	Follow Windows
+Light	Light
+Dark	Dark
+ReduceMotion	Reduce motion
+TurnAnimationsOffEvenWhenWindows	Turn animations off even when Windows has them on
+Version	Version
+WeatherDataByOpenMeteoCom	Weather data by Open-Meteo.com · Answers by Google Gemini (your own API key)
+Refresh	Refresh
+OpenLogsFolder	Open logs folder
+OpenFileLocation	Open file location
+EndTask	End task…
+EndTask2	End task
+CPULoad	CPU load
+Last2Min	Last 2 min
+GPULoad	GPU load
+MemoryInUse	Memory in use
+Network	Network
+UpFor	Up for
+TopApps	Top apps ·
+InternetSpeed	Internet speed
+Wallpaper	Wallpaper
+Current	Current
+NoPicturesFoundAddAFolder	No pictures found — add a folder
+Fit	Fit
+AddFolder	Add folder
+WindowsMode	Windows mode
+LightMode	Light mode
+ChangesWindowsItselfAppsTaskbarAnd	Changes Windows itself: apps, taskbar and Start
+AuraBarAccent	AuraBar accent
+AuraBarTheme	AuraBar theme
+DoneNotDone	Done / not done
+Delete	Delete
+WeatherChangeCity	Weather — change city
+ChangeCityOrUnit	Change city or unit
+CityForTheWeather	City for the weather
+City	City
+EGNewDelhi	e.g. New Delhi
+SwitchBetweenCelsiusAndFahrenheit	Switch between Celsius and Fahrenheit
+SwitchCF	Switch °C / °F
+SaveCity	Save city
+ThisWeek	This week
+DeleteThisEvent	Delete this event
+AddAnEvent	Add an event
+AddEvent	Add event
+EventName	Event name
+Time	Time
+TimeLeft	Time left
+Reset	Reset
+TheNotchShowsTheCountdownWhile	The notch shows the countdown while the panel is closed
+ToDo	To-do
+ClearDone	Clear done
+DoneOfAll	Done of all
+NothingToDoAddOneBelow	Nothing to do — add one below
+NewToDo	New to-do
+AddAToDo	Add a to-do…
+AddToDo	Add to-do
+AuraBarOpenPanel	AuraBar — open panel
+Pause	Pause
+Focus	Focus
+AnswerReady	Answer ready
+ShutDownIn	Shut down in
+Settings	Settings
+SettingsCtrl	Settings (Ctrl+,)
+Thinking	Thinking…
+Retry	Retry
+CopyAnswer	Copy answer
+RegenerateAnswer	Regenerate answer
+Regenerate	Regenerate
+Open	Open
+OpenInTerminal	Open in Terminal
+OpenInVSCode	Open in VS Code
+CopyPath	Copy path
+Rename	Rename
+Color	Color
+MoveLeft	Move left
+MoveRight	Move right
+Unpin	Unpin
+PinAFolder	Pin a folder
+OrDropOneHere	or drop one here
+Language	Language
+LanguageNote	The language of AuraBar itself. Gemini answers in whatever language you write or speak
+RestartNow	Restart now
+	Starred and most used
+	Apps
+	Application
+	Top hit
+	Files & folders
+	This app cannot be started as administrator from here
+	Windows could not start that app
+	Windows could not open that
+	Give the snippet a name and some text
+	Stop
+	Send
+	The clipboard has no text
+	The saved API key could not be read on this PC. Enter it again in Settings.
+	Answered without web search — your key's search quota is used up, so Search web was turned off.
+	Gemini returned an empty answer. Try again.
+	Recording: on
+	Recording: off
+	Search…
+	Clear all
+	Nothing copied yet
+	Nothing matches
+	Link
+	Image
+	Files
+	Could not copy that
+	Click again to delete everything
+	Clipboard history deleted
+	“Copied” in the notch: on
+	“Copied” in the notch: off
+	Windows did not change the mode
+	Windows did not switch the hotspot
+OpenSettingsCaption	Open settings
+	On
+	Off
+	No device
+	Wi-Fi networks
+	Wi-Fi settings
+	Scanning…
+	Wi-Fi is off
+	Connected
+	Secured
+	Bluetooth devices
+	Bluetooth settings
+	Looking for paired devices…
+	Paired
+	Sound settings
+	Could not switch here — opening Sound settings
+	Could not open Windows Settings
+	Path copied
+	Folder pinned
+	Could not copy the files
+	That folder is already pinned
+	Could not start the shutdown timer
+	Shutdown timer cancelled
+	Could not cancel the shutdown timer
+	Could not change Start with Windows
+	Press keys…
+	Hold Ctrl, Alt, Shift or Win and press a key. Esc cancels.
+	Saved.
+	Checking…
+	✓ Key works
+	No key saved
+	The saved key cannot be read on this PC — enter it again
+	Could not open the logs folder
+	Wallpaper set
+	Could not set that wallpaper
+	Could not change the fit
+	Could not change Windows mode
+	Fill
+	Span
+	Center
+	System
+	Processor
+	No GPU counters
+	Disk
+	Could not open the file location
+	Start
+	Looking up…
+	Set your city
+	Give the event a name
+	Type a time like 11:00 or 2pm
+	No upcoming events
+	Paused
+	Ready
+	Resume
+	End voice
+	Unmute
+	Mute
+	Connecting…
+	Add your Gemini API key in Settings.
+	The microphone stopped. Check that it is still plugged in.
+	Speaking…  tap to interrupt
+	Muted
+	Listening…
+	The voice session reached its time limit.
+	warm gold
+	sky blue
+	fresh green
+	rose pink
+	soft violet
+	Could not put that on the clipboard
+	Controls
+	Today
+	Stats
+	Clipboard
+	Folders
+	Power
+	Done.
+	Focus time is up
+	Voice unavailable
+	Connecting
+	Speaking
+	Listening
+	Open AuraBar
+	Quit
+	Show notch
+	Hide notch
+	Start with Windows: On
+	Start with Windows: Off
+	Locate…
+	Folder name
+	Move here
+	Pin folder
+	Copy code
+	Clear
+	Mostly clear
+	Partly cloudy
+	Overcast
+	Fog
+	Drizzle
+	Rain
+	Snow
+	Showers
+	Snow showers
+	Thunderstorm
+	Cloudy
+	Tomorrow
+	Yesterday
+	Not available
+	The Gemini API key was not accepted. Check it in Settings.
+	That model is not available. Choose another model in Settings.
+	Your API key has no free quota for this model. Choose another model in Settings (Test key lists them), or turn on billing for the key.
+	Your API key's quota for this model is used up for now. Try again later, or choose another model in Settings.
+	Too many requests right now. Try again in a moment.
+	Gemini is having trouble at the moment. Try again shortly.
+	Could not reach Gemini. Check your internet connection.
+	Gemini took too long to respond. Try again, or choose another model in Settings.
+	The connection to Gemini was lost. Try again.
+	Gemini took too long to connect. Try again.
+	The Gemini API key was not accepted for voice. Check it in Settings.
+	That voice model is not available.
+	Your key's quota for voice is used up for now. Try again later.
+	The connection to Gemini was lost.
+	Gemini ended the voice session. Try again shortly.
+	Gemini ended the voice session.
+	No microphone is available. Plug one in, and allow desktop apps to use it in Windows Settings › Privacy › Microphone.
+	No sound output device is available.
+	is over its quota
+	is not available
+	is not responding
+	is busy
+	Ask AI about “{0}”
+	Answered by {0} — {1} {2} right now.
+	Answered by {0} — {1} was failing a moment ago.
+	Search {0} item…
+	Search {0} items…
+	Stored encrypted on this PC · unpinned items are deleted after {0} day
+	Stored encrypted on this PC · unpinned items are deleted after {0} days
+	Stored encrypted on this PC · the newest {0} unpinned items are kept
+	Connecting to {0}…
+	{0} more playing
+	Windows did not switch {0}
+	{0} folders pinned
+	1 item
+	{0} items
+	Moved {0} to {1}
+	Copied {0} to {1}
+	{0} is in use by another app. Choose another.
+	✓ Key works — {0} Flash models available
+	Saved: {0}
+	This hotkey is not active — another app may be using it.
+	End {0}? Unsaved work in it will be lost.
+	Monitor {0}
+	Wallpaper set on {0}
+	1 thread
+	{0} threads
+	{0} free
+	Disk {0}
+	Ended {0}
+	Could not end {0}
+	Could not find “{0}”
+	Updating…
+	No connection
+	{0} minutes done.
+	Take a break.
+	Move to {0}
+	Copy to {0}
+	Keep holding…
+	1 minute done.
+	Mon
+	Tue
+	Wed
+	Thu
+	Fri
+	Sat
+	Sun
+	Jan
+	Feb
+	Mar
+	Apr
+	May
+	Jun
+	Jul
+	Aug
+	Sep
+	Oct
+	Nov
+	Dec
+	Start test
+	Test again
+	Server: {0}
+	Testing ping…
+	Testing download…
+	Testing upload…
+	since {0}
+	On {0}
+	today
+	Nothing on {0}
+ThisPc	This PC
+Online	Online
+More	More
+PhotosFromUnsplash	Photos from Unsplash, via picsum.photos
+	Loading…
+	Photo by {0}
+	Online wallpaper
+	No online wallpapers right now
+	Could not load online wallpapers. Check your internet connection.
+	Could not download that picture

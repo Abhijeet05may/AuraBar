@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One chat message: the person's bubble on the right, or the assistant's answer card on the left. -->
+<UserControl
+    x:Class="AuraBar.App.Controls.ChatBubble"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="using:AuraBar.App.Shell"
+    xmlns:controls="using:AuraBar.App.Controls"
+    xmlns:models="using:AuraBar.Core.Models">
+  <Grid>
+
+    <!-- The person: accent-tinted, right-aligned, tight bottom-right corner -->
+    <Border
+        MaxWidth="{StaticResource Chat.UserMaxWidth}"
+        Padding="{StaticResource Chat.UserPadding}"
+        HorizontalAlignment="Right"
+        Background="{ThemeResource Accent.TintBrush}"
+        BorderBrush="{ThemeResource Accent.TintStrokeBrush}"
+        BorderThickness="{StaticResource Stroke.Thickness}"
+        CornerRadius="{StaticResource Radius.UserBubble}"
+        Visibility="{x:Bind ViewModel.IsUser, Mode=OneWay}">
+      <TextBlock
+          IsTextSelectionEnabled="True"
+          Style="{StaticResource Type.Body}"
+          Text="{x:Bind ViewModel.Text, Mode=OneWay}"
+          TextWrapping="Wrap" />
+    </Border>
+
+    <!-- The assistant: gradient avatar + answer card with a tight top-left corner -->
+    <Grid
+        HorizontalAlignment="Left"
+        ColumnSpacing="{StaticResource Space.12}"
+        Visibility="{x:Bind ViewModel.IsAssistant, Mode=OneWay}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <Border
+          Width="{StaticResource Chat.AvatarSize}"
+          Height="{StaticResource Chat.AvatarSize}"
+          VerticalAlignment="Top"
+          Background="{ThemeResource Accent.GradientBrush}"
+          CornerRadius="{StaticResource Radius.Capsule30}">
+        <Viewbox Width="{StaticResource Icon.Avatar}" Height="{StaticResource Icon.Avatar}">
+          <Path
+              controls:Icon.Kind="sparkle"
+              Fill="{ThemeResource Accent.OnBrush}"
+              Stroke="{ThemeResource Accent.OnBrush}"
+              Style="{StaticResource IconPathStyle}" />
+        </Viewbox>
+      </Border>
+
+      <Border
+          Grid.Column="1"
+          MaxWidth="{StaticResource Chat.AnswerMaxWidth}"
+          Padding="{StaticResource Chat.AnswerPadding}"
+          Background="{ThemeResource Surface.TileBrush}"
+          BorderBrush="{ThemeResource Stroke.SubtleBrush}"
+          BorderThickness="{StaticResource Stroke.Thickness}"
+          CornerRadius="{StaticResource Radius.AnswerBubble}">
+        <StackPanel Spacing="{StaticResource Space.8}">
+          <TextBlock
+              Style="{StaticResource Type.Caption}"
+              Text="{l:T K=Thinking}"
+              Visibility="{x:Bind ViewModel.IsWaiting, Mode=OneWay}" />
+
+          <controls:MarkdownView Markdown="{x:Bind ViewModel.Text, Mode=OneWay}" Visibility="{x:Bind ViewModel.ShowAnswer, Mode=OneWay}" />
+
+          <!-- A failed answer: what went wrong and what to do about it -->
+          <StackPanel Spacing="{StaticResource Space.8}" Visibility="{x:Bind ViewModel.IsError, Mode=OneWay}">
+            <TextBlock
+                Foreground="{ThemeResource Status.DangerBrush}"
+                IsTextSelectionEnabled="True"
+                Style="{StaticResource Type.Body}"
+                Text="{x:Bind ViewModel.Text, Mode=OneWay}"
+                TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="{StaticResource Space.8}">
+              <Button
+                  Command="{x:Bind ViewModel.RegenerateCommand, Mode=OneWay}"
+                  Content="{l:T K=Retry}"
+                  Style="{StaticResource ChipButtonStyle}"
+                  Tag="restart" />
+              <Button
+                  Command="{x:Bind ViewModel.OpenSettingsCommand, Mode=OneWay}"
+                  Content="{l:T K=OpenSettings}"
+                  Style="{StaticResource ChipButtonStyle}"
+                  Tag="gear"
+                  Visibility="{x:Bind ViewModel.NeedsSettings, Mode=OneWay}" />
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Why it failed (in Google's words), or that web search was skipped -->
+          <TextBlock
+              IsTextSelectionEnabled="True"
+              Style="{StaticResource Type.Micro}"
+              Text="{x:Bind ViewModel.Note, Mode=OneWay}"
+              TextWrapping="Wrap"
+              Visibility="{x:Bind ViewModel.HasNote, Mode=OneWay}" />
+
+          <!-- Sources of a grounded answer -->
+          <ItemsRepeater ItemsSource="{x:Bind ViewModel.Sources, Mode=OneWay}" Visibility="{x:Bind ViewModel.HasSources, Mode=OneWay}">
+            <ItemsRepeater.Layout>
+              <UniformGridLayout
+                  ItemsStretch="Fill"
+                  MinColumnSpacing="{StaticResource Space.8}"
+                  MinItemHeight="{StaticResource Chip.Height}"
+                  MinItemWidth="{StaticResource Chat.SourceMinWidth}"
+                  MinRowSpacing="{StaticResource Space.8}" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+              <DataTemplate x:DataType="models:GeminiSource">
+                <Button
+                    Click="OnSourceClick"
+                    CommandParameter="{x:Bind}"
+                    Content="{x:Bind Title}"
+                    Style="{StaticResource ChipButtonStyle}"
+                    Tag="globe"
+                    ToolTipService.ToolTip="{x:Bind Uri}" />
+              </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+          </ItemsRepeater>
+
+          <StackPanel
+              HorizontalAlignment="Right"
+              Orientation="Horizontal"
+              Spacing="{StaticResource Space.4}"
+              Visibility="{x:Bind ViewModel.ShowActions, Mode=OneWay}">
+            <Button
+                AutomationProperties.Name="{l:T K=CopyAnswer}"
+                Command="{x:Bind ViewModel.CopyCommand, Mode=OneWay}"
+                Content="copy"
+                Style="{StaticResource MiniIconButtonStyle}"
+                ToolTipService.ToolTip="{l:T K=Copy}" />
+            <Button
+                AutomationProperties.Name="{l:T K=RegenerateAnswer}"
+                Command="{x:Bind ViewModel.RegenerateCommand, Mode=OneWay}"
+                Content="restart"
+                Style="{StaticResource MiniIconButtonStyle}"
+                ToolTipService.ToolTip="{l:T K=Regenerate}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

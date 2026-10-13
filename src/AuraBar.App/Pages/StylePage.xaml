@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Style tab: wallpaper gallery on the left; Windows mode, AuraBar's accent and theme on the right. -->
+<Page
+    x:Class="AuraBar.App.Pages.StylePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="using:AuraBar.App.Shell"
+    xmlns:controls="using:AuraBar.App.Controls"
+    xmlns:local="using:AuraBar.App.Pages"
+    xmlns:vm="using:AuraBar.App.ViewModels">
+  <Grid ColumnSpacing="{StaticResource Grid.Gap}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="{StaticResource Style.MainColumn}" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <!-- Wallpaper -->
+    <Border Style="{StaticResource TileStyle}">
+      <Grid RowSpacing="{StaticResource Space.12}">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+          <StackPanel Orientation="Horizontal" Spacing="{StaticResource Space.12}">
+            <TextBlock
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Title}"
+                Text="{l:T K=Wallpaper}" />
+            <!-- Where the pictures come from: this PC, or the online gallery -->
+            <Border VerticalAlignment="Center" Style="{StaticResource SegmentsWellStyle}">
+              <StackPanel Orientation="Horizontal">
+                <RadioButton
+                    Click="OnSourceLocalClick"
+                    Content="{l:T K=ThisPc}"
+                    GroupName="WallpaperSource"
+                    IsChecked="True"
+                    Style="{StaticResource SegmentStyle}" />
+                <RadioButton
+                    Click="OnSourceOnlineClick"
+                    Content="{l:T K=Online}"
+                    GroupName="WallpaperSource"
+                    Style="{StaticResource SegmentStyle}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+          <!-- One chip per monitor (plus "All"), built in code -->
+          <StackPanel
+              x:Name="MonitorChips"
+              HorizontalAlignment="Right"
+              Orientation="Horizontal"
+              Spacing="{StaticResource Space.8}" />
+        </Grid>
+
+        <!-- Online gallery: a click downloads the photo at the screen's size and sets it -->
+        <Grid Grid.Row="1" Visibility="{x:Bind ViewModel.ShowOnline, Mode=OneWay}">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Online}">
+              <ItemsRepeater.Layout>
+                <UniformGridLayout
+                    ItemsStretch="Fill"
+                    MaximumRowsOrColumns="{StaticResource Wallpaper.Columns}"
+                    MinColumnSpacing="{StaticResource Space.8}"
+                    MinItemHeight="{StaticResource Wallpaper.ThumbHeight}"
+                    MinItemWidth="{StaticResource Wallpaper.ThumbMinWidth}"
+                    MinRowSpacing="{StaticResource Space.8}" />
+              </ItemsRepeater.Layout>
+              <ItemsRepeater.ItemTemplate>
+                <DataTemplate x:DataType="vm:OnlineWallpaperItem">
+                  <Button
+                      Height="{StaticResource Wallpaper.ThumbHeight}"
+                      Padding="{StaticResource Inset.0}"
+                      AutomationProperties.Name="{x:Bind Credit}"
+                      BorderThickness="{StaticResource Inset.0}"
+                      Click="OnOnlineWallpaperClick"
+                      CornerRadius="{StaticResource Radius.Thumb}"
+                      Style="{StaticResource TileButtonStyle}"
+                      Tag="{x:Bind}"
+                      ToolTipService.ToolTip="{x:Bind Credit}">
+                    <Grid>
+                      <Border Background="{ThemeResource Surface.ThumbBrush}" CornerRadius="{StaticResource Radius.Thumb}" />
+                      <Border CornerRadius="{StaticResource Radius.Thumb}">
+                        <Border.Background>
+                          <ImageBrush ImageSource="{x:Bind Thumbnail}" Stretch="UniformToFill" />
+                        </Border.Background>
+                      </Border>
+                      <!-- While it downloads -->
+                      <Border
+                          Background="{StaticResource Island.FallbackBrush}"
+                          CornerRadius="{StaticResource Radius.Thumb}"
+                          Opacity="{StaticResource Wallpaper.BusyOpacity}"
+                          Visibility="{x:Bind IsBusy, Mode=OneWay}" />
+                      <ProgressRing
+                          Width="{StaticResource Wallpaper.BusyRing}"
+                          Height="{StaticResource Wallpaper.BusyRing}"
+                          Foreground="{ThemeResource Accent.Brush}"
+                          IsActive="{x:Bind IsBusy, Mode=OneWay}" />
+                    </Grid>
+                  </Button>
+                </DataTemplate>
+              </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+          </ScrollViewer>
+          <TextBlock
+              MaxWidth="{StaticResource Wallpaper.StatusMaxWidth}"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              AutomationProperties.LiveSetting="Polite"
+              Style="{StaticResource Type.Caption}"
+              Text="{x:Bind ViewModel.OnlineStatus, Mode=OneWay}"
+              TextAlignment="Center"
+              TextWrapping="Wrap"
+              Visibility="{x:Bind ViewModel.HasOnlineStatus, Mode=OneWay}" />
+        </Grid>
+
+        <Grid Grid.Row="1" Visibility="{x:Bind ViewModel.ShowLocal, Mode=OneWay}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <ItemsRepeater
+              ElementClearing="OnThumbClearing"
+              ElementPrepared="OnThumbPrepared"
+              ItemsSource="{x:Bind ViewModel.Wallpapers}">
+            <ItemsRepeater.Layout>
+              <UniformGridLayout
+                  ItemsStretch="Fill"
+                  MaximumRowsOrColumns="{StaticResource Wallpaper.Columns}"
+                  MinColumnSpacing="{StaticResource Space.8}"
+                  MinItemHeight="{StaticResource Wallpaper.ThumbHeight}"
+                  MinItemWidth="{StaticResource Wallpaper.ThumbMinWidth}"
+                  MinRowSpacing="{StaticResource Space.8}" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+              <DataTemplate x:DataType="vm:WallpaperItem">
+                <Button
+                    Height="{StaticResource Wallpaper.ThumbHeight}"
+                    Padding="{StaticResource Inset.0}"
+                    AutomationProperties.Name="{x:Bind Name}"
+                    BorderThickness="{StaticResource Inset.0}"
+                    Click="OnWallpaperClick"
+                    CornerRadius="{StaticResource Radius.Thumb}"
+                    Style="{StaticResource TileButtonStyle}"
+                    Tag="{x:Bind}"
+                    ToolTipService.ToolTip="{x:Bind Name}">
+                  <Grid>
+                    <Border CornerRadius="{StaticResource Radius.Thumb}">
+                      <Border.Background>
+                        <ImageBrush ImageSource="{x:Bind Thumbnail, Mode=OneWay}" Stretch="UniformToFill" />
+                      </Border.Background>
+                    </Border>
+                    <!-- The wallpaper in use: accent outline + badge -->
+                    <Border
+                        BorderBrush="{ThemeResource Accent2.Brush}"
+                        BorderThickness="{StaticResource Stroke.SelectedThickness}"
+                        CornerRadius="{StaticResource Radius.Thumb}"
+                        Visibility="{x:Bind IsCurrent, Mode=OneWay}" />
+                    <Border
+                        Margin="{StaticResource Wallpaper.BadgeMargin}"
+                        Padding="{StaticResource Wallpaper.BadgePadding}"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Background="{StaticResource Island.FallbackBrush}"
+                        CornerRadius="{StaticResource Radius.Small}"
+                        RequestedTheme="Dark"
+                        Visibility="{x:Bind IsCurrent, Mode=OneWay}">
+                      <TextBlock
+                          Foreground="{ThemeResource Text.PrimaryBrush}"
+                          Style="{StaticResource Type.Micro}"
+                          Text="{l:T K=Current}" />
+                    </Border>
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+          </ItemsRepeater>
+        </ScrollViewer>
+        <TextBlock
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Style="{StaticResource Type.Caption}"
+            Text="{l:T K=NoPicturesFoundAddAFolder}"
+            Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+          <StackPanel
+              VerticalAlignment="Center"
+              Orientation="Horizontal"
+              Spacing="{StaticResource Space.8}">
+            <TextBlock
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Micro}"
+                Text="{l:T K=Fit}" />
+            <Border Style="{StaticResource SegmentsWellStyle}">
+              <StackPanel x:Name="FitSegments" Orientation="Horizontal" />
+            </Border>
+          </StackPanel>
+          <Button
+              HorizontalAlignment="Right"
+              VerticalAlignment="Center"
+              Command="{x:Bind ViewModel.AddFolderCommand}"
+              Content="{l:T K=AddFolder}"
+              Style="{StaticResource ChipButtonStyle}"
+              Tag="plus"
+              Visibility="{x:Bind ViewModel.ShowLocal, Mode=OneWay}" />
+          <StackPanel
+              HorizontalAlignment="Right"
+              VerticalAlignment="Center"
+              Orientation="Horizontal"
+              Spacing="{StaticResource Space.12}"
+              Visibility="{x:Bind ViewModel.ShowOnline, Mode=OneWay}">
+            <TextBlock
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Micro}"
+                Text="{l:T K=PhotosFromUnsplash}" />
+            <Button
+                VerticalAlignment="Center"
+                Command="{x:Bind ViewModel.MoreOnlineCommand}"
+                Content="{l:T K=More}"
+                Style="{StaticResource ChipButtonStyle}"
+                Tag="restart" />
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <!-- Right column -->
+    <StackPanel Grid.Column="1" Spacing="{StaticResource Grid.Gap}">
+
+      <!-- Windows mode: two little previews; the one in use is outlined -->
+      <Border Style="{StaticResource TileStyle}">
+        <StackPanel Spacing="{StaticResource Space.12}">
+          <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=WindowsMode}" />
+          <Grid ColumnSpacing="{StaticResource Space.12}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button
+                Height="{StaticResource Mode.CardHeight}"
+                Padding="{StaticResource Inset.0}"
+                AutomationProperties.Name="{l:T K=LightMode}"
+                BorderThickness="{StaticResource Inset.0}"
+                Command="{x:Bind ViewModel.SetWindowsModeCommand}"
+                CommandParameter="light"
+                CornerRadius="{StaticResource Radius.Small}"
+                Style="{StaticResource TileButtonStyle}">
+              <Grid>
+                <Border
+                    Padding="{StaticResource Mode.CardPadding}"
+                    Background="{StaticResource Preview.LightBrush}"
+                    CornerRadius="{StaticResource Radius.Small}">
+                  <Grid RowSpacing="{StaticResource Space.8}">
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="{StaticResource Mode.PreviewGridHeight}" />
+                      <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Background="{StaticResource Preview.LightInnerBrush}" CornerRadius="{StaticResource Radius.AppIcon}" />
+                    <StackPanel
+                        Grid.Row="1"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="{StaticResource Chip.Gap}">
+                      <Viewbox
+                          Width="{StaticResource Icon.Small}"
+                          Height="{StaticResource Icon.Small}"
+                          VerticalAlignment="Center">
+                        <Path
+                            controls:Icon.Kind="sun"
+                            Stroke="{StaticResource Preview.LightTextBrush}"
+                            Style="{StaticResource IconPathStyle}" />
+                      </Viewbox>
+                      <TextBlock
+                          VerticalAlignment="Center"
+                          Foreground="{StaticResource Preview.LightTextBrush}"
+                          Style="{StaticResource Type.Label}"
+                          Text="{l:T K=Light}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <Border
+                    BorderBrush="{ThemeResource Accent2.Brush}"
+                    BorderThickness="{StaticResource Stroke.SelectedThickness}"
+                    CornerRadius="{StaticResource Radius.Small}"
+                    Visibility="{x:Bind ViewModel.IsWindowsLight, Mode=OneWay}" />
+              </Grid>
+            </Button>
+
+            <Button
+                Grid.Column="1"
+                Height="{StaticResource Mode.CardHeight}"
+                Padding="{StaticResource Inset.0}"
+                AutomationProperties.Name="{l:T K=DarkMode}"
+                BorderThickness="{StaticResource Inset.0}"
+                Command="{x:Bind ViewModel.SetWindowsModeCommand}"
+                CommandParameter="dark"
+                CornerRadius="{StaticResource Radius.Small}"
+                Style="{StaticResource TileButtonStyle}">
+              <Grid>
+                <Border
+                    Padding="{StaticResource Mode.CardPadding}"
+                    Background="{StaticResource Preview.DarkBrush}"
+                    CornerRadius="{StaticResource Radius.Small}">
+                  <Grid RowSpacing="{StaticResource Space.8}">
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="{StaticResource Mode.PreviewGridHeight}" />
+                      <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Background="{StaticResource Preview.DarkInnerBrush}" CornerRadius="{StaticResource Radius.AppIcon}" />
+                    <StackPanel
+                        Grid.Row="1"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="{StaticResource Chip.Gap}">
+                      <Viewbox
+                          Width="{StaticResource Icon.Small}"
+                          Height="{StaticResource Icon.Small}"
+                          VerticalAlignment="Center">
+                        <Path
+                            controls:Icon.Kind="moon"
+                            Stroke="{StaticResource Preview.DarkTextBrush}"
+                            Style="{StaticResource IconPathStyle}" />
+                      </Viewbox>
+                      <TextBlock
+                          VerticalAlignment="Center"
+                          Foreground="{StaticResource Preview.DarkTextBrush}"
+                          Style="{StaticResource Type.Label}"
+                          Text="{l:T K=Dark}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+                <Border
+                    BorderBrush="{ThemeResource Accent2.Brush}"
+                    BorderThickness="{StaticResource Stroke.SelectedThickness}"
+                    CornerRadius="{StaticResource Radius.Small}"
+                    Visibility="{x:Bind ViewModel.IsWindowsDark, Mode=OneWay}" />
+              </Grid>
+            </Button>
+          </Grid>
+          <TextBlock
+              Style="{StaticResource Type.Micro}"
+              Text="{l:T K=ChangesWindowsItselfAppsTaskbarAnd}"
+              TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <!-- AuraBar accent -->
+      <Border Style="{StaticResource TileStyle}">
+        <StackPanel Spacing="{StaticResource Space.8}">
+          <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=AuraBarAccent}" />
+          <ItemsRepeater ItemsSource="{x:Bind ViewModel.Accents}">
+            <ItemsRepeater.Layout>
+              <StackLayout Orientation="Horizontal" Spacing="{StaticResource Space.4}" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+              <DataTemplate x:DataType="vm:AccentChoice">
+                <Button
+                    Width="{StaticResource Swatch.RingSize}"
+                    Height="{StaticResource Swatch.RingSize}"
+                    AutomationProperties.Name="{x:Bind Name}"
+                    Click="OnAccentClick"
+                    CornerRadius="{StaticResource Radius.Capsule44Ring}"
+                    Style="{StaticResource MediaButtonStyle}"
+                    Tag="{x:Bind}"
+                    ToolTipService.ToolTip="{x:Bind Name}">
+                  <Grid>
+                    <!-- Ring around the accent in use -->
+                    <Ellipse
+                        Width="{StaticResource Swatch.RingSize}"
+                        Height="{StaticResource Swatch.RingSize}"
+                        Stroke="{ThemeResource Text.PrimaryBrush}"
+                        StrokeThickness="{StaticResource Swatch.RingThickness}"
+                        Visibility="{x:Bind IsSelected, Mode=OneWay}" />
+                    <Ellipse
+                        Width="{StaticResource Swatch.Size}"
+                        Height="{StaticResource Swatch.Size}"
+                        Fill="{x:Bind local:StylePage.Gradient(From, To)}" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+          </ItemsRepeater>
+          <TextBlock Style="{StaticResource Type.Micro}" Text="{x:Bind ViewModel.AccentCaption, Mode=OneWay}" />
+        </StackPanel>
+      </Border>
+
+      <!-- AuraBar's own theme -->
+      <Border Style="{StaticResource TileStyle}">
+        <StackPanel Spacing="{StaticResource Space.8}">
+          <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=AuraBarTheme}" />
+          <Border HorizontalAlignment="Left" Style="{StaticResource SegmentsWellStyle}">
+            <StackPanel x:Name="ThemeSegments" Orientation="Horizontal" />
+          </Border>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </Grid>
+</Page>

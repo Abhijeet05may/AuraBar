@@ -1,0 +1,442 @@
+Supprimer l’extrait
+Supprimer cet extrait
+Exécuter en tant qu’admin
+Rechercher apps, fichiers et extraits
+Rechercher apps, fichiers, dossiers, extraits…
+Extraits
+Ajouter
+Ajoutez un extrait de texte, p. ex. @email
+Nom de l’extrait
+Texte de l’extrait
+Le texte qu’il colle
+Annuler
+Enregistrer l’extrait
+Afficher dans le dossier
+Favori
+Déplacer
+Demander à l’IA
+Ajoutez votre clé API Gemini
+Une clé est gratuite sur Google AI Studio. Elle est stockée chiffrée sur ce PC.
+Ouvrir les paramètres
+Obtenir une clé
+Demandez ce que vous voulez
+Résumer le presse-papiers
+Expliquer cette erreur
+Traduire en hindi
+Interrompre
+Recommencer
+Terminer
+Message
+Demandez ce que vous voulez…  (Maj+Entrée pour une nouvelle ligne)
+Recherche web
+Appuyer les réponses sur la recherche Google
+Nouveau chat
+Nouveau chat (Ctrl+L)
+Parlez avec Gemini — utilise votre micro tant qu’il est actif
+Rechercher dans l’historique du presse-papiers
+Tout
+Texte
+Images
+Liens
+Code
+Options du presse-papiers
+L’historique du presse-papiers est désactivé
+Quand il est activé, AuraBar retient ce que vous copiez — texte, liens, code, images — pour que vous puissiez le recoller plus tard. C’est stocké chiffré sur ce PC uniquement. Ce qu’un gestionnaire de mots de passe marque comme privé n’est jamais enregistré.
+Activer
+Copiez quelque chose et cela apparaîtra ici
+Image copiée
+Type
+Taille
+Copié
+Coller
+Supprimer
+Copier
+Épingler
+Filtre
+Sortie audio
+Éclairage nocturne
+Mode sombre
+Point d’accès mobile
+Volume
+Luminosité
+Aucune lecture en cours
+Piste précédente
+Piste suivante
+Position
+Fermer la liste
+Fermer (Échap)
+Rapide
+Bureau
+Téléchargements
+Documents
+Déposez des fichiers sur un dossier pour copier · maintenez Ctrl pour déplacer
+Verrouiller
+Maintenir 1 s
+Veille
+Veille prolongée
+Se déconnecter
+Redémarrer
+Arrêter
+Arrêter plus tard
+Démarrer le minuteur
+Annuler le minuteur
+Général
+Démarrer avec Windows
+Seules l’icône de la zone de notification et l’encoche apparaissent à l’ouverture de session
+Raccourci global
+Modifier le raccourci global
+Cliquez, puis appuyez sur la nouvelle combinaison
+Ouvrir le panneau sur
+Le dernier onglet utilisé
+Demander
+Afficher l’encoche
+La petite goutte suspendue en haut de l’écran
+Position de l’encoche
+En haut au centre
+En haut à droite
+Afficher l’heure dans l’encoche
+Sinon, ce n’est qu’une petite goutte avec un point
+Masquer l’encoche en plein écran
+Jeux, vidéos et présentations
+IA (Gemini)
+Clé API
+Clé API Gemini
+Collez une clé pour l’enregistrer ou la remplacer
+Enregistrer
+Tester la clé
+La clé est chiffrée pour votre compte Windows (DPAPI) et n’est plus jamais affichée ni écrite dans les journaux. Obtenez-en une gratuitement sur aistudio.google.com/apikey.
+Modèle
+Testez la clé pour lister les modèles utilisables, ou saisissez un id
+Rechercher sur le web par défaut
+Les nouveaux chats démarrent avec la recherche Google activée
+Modèle vocal
+Utilisé par Voix dans l’onglet Demander. Testez la clé pour lister les modèles live, ou saisissez un id
+Voix
+La voix avec laquelle Gemini parle. Choisissez-en une ou saisissez un autre nom. S’applique dès la prochaine conversation
+Réveil sur « Aura »
+Dites « Aura » pour commencer à parler ; la conversation s’affiche dans l’encoche. Le micro reste allumé tant qu’AuraBar fonctionne — le mot est reconnu sur ce PC par Windows, et rien n’est envoyé à Gemini avant qu’il soit entendu.
+Réveil sur Aura
+Instructions personnalisées
+Facultatif. Par exemple : réponds en français, sois bref.
+Apparence
+Thème
+Suivre Windows
+Clair
+Sombre
+Réduire les animations
+Désactive les animations même si Windows les a activées
+Version
+Données météo par Open-Meteo.com · Réponses par Google Gemini (votre propre clé API)
+Actualiser
+Ouvrir le dossier des journaux
+Ouvrir l’emplacement du fichier
+Fin de tâche…
+Fin de tâche
+Charge CPU
+2 dernières min
+Charge GPU
+Mémoire utilisée
+Réseau
+Allumé depuis
+Top apps ·
+Débit internet
+Fond
+Actuel
+Aucune image trouvée — ajoutez un dossier
+Ajuster
+Ajouter un dossier
+Mode Windows
+Mode clair
+Change Windows lui-même : apps, barre des tâches et Démarrer
+Couleur d’AuraBar
+Thème d’AuraBar
+Fait / à faire
+Supprimer
+Météo — changer de ville
+Changer de ville ou d’unité
+Ville pour la météo
+Ville
+p. ex. Paris
+Basculer entre Celsius et Fahrenheit
+Basculer °C / °F
+Enregistrer la ville
+Cette semaine
+Supprimer cet événement
+Ajouter un événement
+Ajouter
+Nom de l’événement
+Heure
+Temps restant
+Réinitialiser
+L’encoche affiche le compte à rebours quand le panneau est fermé
+Tâches
+Effacer les faites
+Faites sur le total
+Rien à faire — ajoutez-en une ci-dessous
+Nouvelle tâche
+Ajouter une tâche…
+Ajouter une tâche
+AuraBar — ouvrir le panneau
+Pause
+Focus
+Réponse prête
+Arrêt dans
+Paramètres
+Paramètres (Ctrl+,)
+Réflexion…
+Réessayer
+Copier la réponse
+Régénérer la réponse
+Régénérer
+Ouvrir
+Ouvrir dans Terminal
+Ouvrir dans VS Code
+Copier le chemin
+Renommer
+Couleur
+Déplacer à gauche
+Déplacer à droite
+Désépingler
+Épingler un dossier
+ou déposez-en un ici
+Langue
+La langue d’AuraBar. Gemini répond dans la langue dans laquelle vous écrivez ou parlez
+Redémarrer maintenant
+Favoris et les plus utilisés
+Apps
+Application
+Meilleur résultat
+Fichiers et dossiers
+Cette app ne peut pas être lancée en tant qu’administrateur d’ici
+Windows n’a pas pu lancer cette app
+Windows n’a pas pu ouvrir cela
+Donnez un nom et du texte à l’extrait
+Arrêter
+Envoyer
+Le presse-papiers ne contient pas de texte
+La clé API enregistrée n’a pas pu être lue sur ce PC. Saisissez-la à nouveau dans les paramètres.
+Réponse sans recherche web — le quota de recherche de votre clé est épuisé, la recherche web a donc été désactivée.
+Gemini a renvoyé une réponse vide. Réessayez.
+Enregistrement : activé
+Enregistrement : désactivé
+Rechercher…
+Tout effacer
+Rien de copié pour l’instant
+Aucun résultat
+Lien
+Image
+Fichiers
+Impossible de copier cela
+Cliquez à nouveau pour tout supprimer
+Historique du presse-papiers supprimé
+« Copié » dans l’encoche : oui
+« Copié » dans l’encoche : non
+Windows n’a pas changé le mode
+Windows n’a pas basculé le point d’accès
+Ouvrir les paramètres
+Activé
+Désactivé
+Aucun appareil
+Réseaux Wi-Fi
+Paramètres Wi-Fi
+Recherche…
+Le Wi-Fi est désactivé
+Connecté
+Sécurisé
+Appareils Bluetooth
+Paramètres Bluetooth
+Recherche des appareils appairés…
+Appairé
+Paramètres du son
+Impossible de basculer ici — ouverture des paramètres du son
+Impossible d’ouvrir les paramètres Windows
+Chemin copié
+Dossier épinglé
+Impossible de copier les fichiers
+Ce dossier est déjà épinglé
+Impossible de démarrer le minuteur d’arrêt
+Minuteur d’arrêt annulé
+Impossible d’annuler le minuteur d’arrêt
+Impossible de modifier Démarrer avec Windows
+Appuyez sur des touches…
+Maintenez Ctrl, Alt, Maj ou Win et appuyez sur une touche. Échap annule.
+Enregistré.
+Vérification…
+✓ La clé fonctionne
+Aucune clé enregistrée
+La clé enregistrée ne peut pas être lue sur ce PC — saisissez-la à nouveau
+Impossible d’ouvrir le dossier des journaux
+Fond d’écran appliqué
+Impossible d’appliquer ce fond d’écran
+Impossible de changer l’ajustement
+Impossible de changer le mode Windows
+Remplir
+Étendre
+Centrer
+Système
+Processeur
+Pas de compteurs GPU
+Disque
+Impossible d’ouvrir l’emplacement du fichier
+Démarrer
+Recherche…
+Choisissez votre ville
+Donnez un nom à l’événement
+Saisissez une heure comme 11:00 ou 2pm
+Aucun événement à venir
+En pause
+Prêt
+Reprendre
+Fin de la voix
+Réactiver le son
+Muet
+Connexion…
+Ajoutez votre clé API Gemini dans les paramètres.
+Le micro s’est arrêté. Vérifiez qu’il est toujours branché.
+Parle…  touchez pour interrompre
+Muet
+À l’écoute…
+La session vocale a atteint sa limite de temps.
+or chaud
+bleu ciel
+vert frais
+rose
+violet doux
+Impossible de placer cela dans le presse-papiers
+Contrôles
+Aujourd’hui
+Stats
+Presse-papiers
+Dossiers
+Alimentation
+Terminé.
+Le temps de focus est écoulé
+Voix indisponible
+Connexion
+Parle
+À l’écoute
+Ouvrir AuraBar
+Quitter
+Afficher l’encoche
+Masquer l’encoche
+Démarrer avec Windows : oui
+Démarrer avec Windows : non
+Localiser…
+Nom du dossier
+Déplacer ici
+Épingler le dossier
+Copier le code
+Dégagé
+Plutôt dégagé
+Partiellement nuageux
+Couvert
+Brouillard
+Bruine
+Pluie
+Neige
+Averses
+Averses de neige
+Orage
+Nuageux
+Demain
+Hier
+Indisponible
+La clé API Gemini n’a pas été acceptée. Vérifiez-la dans les paramètres.
+Ce modèle n’est pas disponible. Choisissez un autre modèle dans les paramètres.
+Votre clé API n’a pas de quota gratuit pour ce modèle. Choisissez un autre modèle dans les paramètres (Tester la clé les liste) ou activez la facturation pour la clé.
+Le quota de votre clé API pour ce modèle est épuisé pour l’instant. Réessayez plus tard ou choisissez un autre modèle dans les paramètres.
+Trop de requêtes en ce moment. Réessayez dans un instant.
+Gemini rencontre un problème en ce moment. Réessayez sous peu.
+Impossible de joindre Gemini. Vérifiez votre connexion internet.
+Gemini a mis trop de temps à répondre. Réessayez ou choisissez un autre modèle dans les paramètres.
+La connexion à Gemini a été perdue. Réessayez.
+Gemini a mis trop de temps à se connecter. Réessayez.
+La clé API Gemini n’a pas été acceptée pour la voix. Vérifiez-la dans les paramètres.
+Ce modèle vocal n’est pas disponible.
+Le quota vocal de votre clé est épuisé pour l’instant. Réessayez plus tard.
+La connexion à Gemini a été perdue.
+Gemini a mis fin à la session vocale. Réessayez sous peu.
+Gemini a mis fin à la session vocale.
+Aucun micro n’est disponible. Branchez-en un et autorisez les applications de bureau à l’utiliser dans Paramètres Windows › Confidentialité › Microphone.
+Aucun périphérique de sortie audio n’est disponible.
+a dépassé son quota
+n’est pas disponible
+ne répond pas
+est occupé
+Demander à l’IA : « {0} »
+Réponse de {0} — {1} {2} en ce moment.
+Réponse de {0} — {1} échouait il y a un instant.
+Rechercher dans {0} élément…
+Rechercher dans {0} éléments…
+Stocké chiffré sur ce PC · les éléments non épinglés sont supprimés après {0} jour
+Stocké chiffré sur ce PC · les éléments non épinglés sont supprimés après {0} jours
+Stocké chiffré sur ce PC · les {0} éléments non épinglés les plus récents sont conservés
+Connexion à {0}…
+{0} autres en lecture
+Windows n’a pas basculé {0}
+{0} dossiers épinglés
+1 élément
+{0} éléments
+{0} déplacé vers {1}
+{0} copié vers {1}
+{0} est utilisé par une autre app. Choisissez-en un autre.
+✓ La clé fonctionne — {0} modèles Flash disponibles
+Enregistrée : {0}
+Ce raccourci n’est pas actif — une autre app l’utilise peut-être.
+Terminer {0} ? Le travail non enregistré sera perdu.
+Écran {0}
+Fond d’écran appliqué sur {0}
+1 thread
+{0} threads
+{0} libres
+Disque {0}
+{0} terminé
+Impossible de terminer {0}
+« {0} » introuvable
+Mise à jour…
+Pas de connexion
+{0} minutes terminées.
+Faites une pause.
+Déplacer vers {0}
+Copier vers {0}
+Maintenez encore…
+1 minute terminée.
+lun.
+mar.
+mer.
+jeu.
+ven.
+sam.
+dim.
+janv.
+févr.
+mars
+avr.
+mai
+juin
+juil.
+août
+sept.
+oct.
+nov.
+déc.
+Lancer le test
+Tester à nouveau
+Serveur : {0}
+Test du ping…
+Test du téléchargement…
+Test de l’envoi…
+depuis {0}
+Le {0}
+aujourd’hui
+Rien le {0}
+Ce PC
+En ligne
+Plus
+Photos d’Unsplash, via picsum.photos
+Chargement…
+Photo de {0}
+Fond d’écran en ligne
+Aucun fond d’écran en ligne pour l’instant
+Impossible de charger les fonds d’écran en ligne. Vérifiez votre connexion internet.
+Impossible de télécharger cette image

@@ -1,0 +1,872 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AuraBar design tokens — "Notch Panel" (design v3).
+  Source of truth: docs/design-v3/DESIGN-V3.md (it overrides docs/03-DESIGN-SYSTEM.md and design-v2).
+  Pages and controls reference these via {StaticResource} / {ThemeResource}; never hardcode.
+  Accent tokens (Accent.*) live in Themes/Accents/*.xaml.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- ───────────── Colors (theme-dependent → use {ThemeResource}) ───────────── -->
+  <ResourceDictionary.ThemeDictionaries>
+
+    <!-- Dark (the default look) -->
+    <ResourceDictionary x:Key="Default">
+      <!-- The one shape: notch and panel. Solid near-black, no acrylic — it should feel like hardware. -->
+      <Color x:Key="Surface.BaseColor">#FF0A0A0B</Color>
+
+      <Color x:Key="Surface.TileColor">#FF161618</Color>       <!-- Tile -->
+      <Color x:Key="Surface.TileHoverColor">#FF1E1E21</Color>  <!-- Tile-2: chips, hovered tiles, fields -->
+      <Color x:Key="Surface.WellColor">#FF161618</Color>       <!-- segmented control track -->
+      <Color x:Key="Surface.ThumbColor">#FF26262A</Color>      <!-- Tile-3: ghost buttons, key caps, selected segment -->
+      <Color x:Key="Surface.HighlightColor">#00FFFFFF</Color>  <!-- none in v3 -->
+      <Color x:Key="Stroke.PanelColor">#0FFFFFFF</Color>       <!-- white 6% -->
+      <Color x:Key="Stroke.SubtleColor">#0FFFFFFF</Color>      <!-- white 6% -->
+      <SolidColorBrush x:Key="Stroke.DashedBrush" Color="#24FFFFFF" />  <!-- white 14%: "add" tiles -->
+      <SolidColorBrush x:Key="Surface.TrackBrush" Color="#12FFFFFF" />  <!-- white 7%: ring/bar tracks -->
+      <SolidColorBrush x:Key="Status.DangerStrokeBrush" Color="#59FF6F61" />  <!-- red 35% -->
+      <SolidColorBrush x:Key="Surface.ComposerBrush" Color="#FF1E1E21" />  <!-- Tile-2: chat composer -->
+      <Color x:Key="Text.PrimaryColor">#FFF5F3EF</Color>
+      <Color x:Key="Text.SecondaryColor">#94F5F3EF</Color>     <!-- 58% -->
+      <Color x:Key="Text.TertiaryColor">#5CF5F3EF</Color>      <!-- 36% -->
+      <Color x:Key="Status.GoodColor">#FF8FD67E</Color>
+      <Color x:Key="Status.WarnColor">#FFE6B869</Color>
+      <Color x:Key="Status.DangerColor">#FFFF6F61</Color>
+      <!-- The fixed palette beside the accent: rings, sparklines, folder tints, event dots. -->
+      <SolidColorBrush x:Key="Palette.GreenBrush" Color="#FF8FD67E" />
+      <SolidColorBrush x:Key="Palette.VioletBrush" Color="#FFC9A2F5" />
+      <SolidColorBrush x:Key="Palette.BlueBrush" Color="#FF7CB8F5" />
+      <SolidColorBrush x:Key="Palette.RedBrush" Color="#FFFF6F61" />
+      <SolidColorBrush x:Key="Palette.PinkBrush" Color="#FFF07FB0" />
+
+      <SolidColorBrush x:Key="Surface.PanelBrush" Color="{StaticResource Surface.BaseColor}" />
+      <SolidColorBrush x:Key="Surface.BaseFallbackBrush" Color="{StaticResource Surface.BaseColor}" />
+      <SolidColorBrush x:Key="Surface.TileBrush" Color="{StaticResource Surface.TileColor}" />
+      <SolidColorBrush x:Key="Surface.TileHoverBrush" Color="{StaticResource Surface.TileHoverColor}" />
+      <SolidColorBrush x:Key="Surface.WellBrush" Color="{StaticResource Surface.WellColor}" />
+      <SolidColorBrush x:Key="Surface.ThumbBrush" Color="{StaticResource Surface.ThumbColor}" />
+      <SolidColorBrush x:Key="Surface.HighlightBrush" Color="{StaticResource Surface.HighlightColor}" />
+      <SolidColorBrush x:Key="Stroke.PanelBrush" Color="{StaticResource Stroke.PanelColor}" />
+      <SolidColorBrush x:Key="Stroke.SubtleBrush" Color="{StaticResource Stroke.SubtleColor}" />
+      <SolidColorBrush x:Key="Text.PrimaryBrush" Color="{StaticResource Text.PrimaryColor}" />
+      <SolidColorBrush x:Key="Text.SecondaryBrush" Color="{StaticResource Text.SecondaryColor}" />
+      <SolidColorBrush x:Key="Text.TertiaryBrush" Color="{StaticResource Text.TertiaryColor}" />
+      <SolidColorBrush x:Key="Status.GoodBrush" Color="{StaticResource Status.GoodColor}" />
+      <SolidColorBrush x:Key="Status.WarnBrush" Color="{StaticResource Status.WarnColor}" />
+      <SolidColorBrush x:Key="Status.DangerBrush" Color="{StaticResource Status.DangerColor}" />
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="Surface.BaseColor">#FFF4F2EE</Color>
+
+      <Color x:Key="Surface.TileColor">#FFFFFFFF</Color>
+      <Color x:Key="Surface.TileHoverColor">#FFEDEAE4</Color>
+      <Color x:Key="Surface.WellColor">#FFFFFFFF</Color>
+      <Color x:Key="Surface.ThumbColor">#FFE3DFD7</Color>
+      <Color x:Key="Surface.HighlightColor">#00FFFFFF</Color>
+      <Color x:Key="Stroke.PanelColor">#0F000000</Color>       <!-- black 6% -->
+      <Color x:Key="Stroke.SubtleColor">#0F000000</Color>      <!-- black 6% -->
+      <SolidColorBrush x:Key="Stroke.DashedBrush" Color="#2E000000" />  <!-- black 18%: "add" tiles -->
+      <SolidColorBrush x:Key="Surface.TrackBrush" Color="#14000000" />  <!-- black 8%: ring/bar tracks -->
+      <SolidColorBrush x:Key="Status.DangerStrokeBrush" Color="#59D4483B" />  <!-- red 35% -->
+      <SolidColorBrush x:Key="Surface.ComposerBrush" Color="#FFFFFFFF" />
+      <Color x:Key="Text.PrimaryColor">#FF1C1A17</Color>
+      <Color x:Key="Text.SecondaryColor">#941C1A17</Color>     <!-- 58% -->
+      <Color x:Key="Text.TertiaryColor">#5C1C1A17</Color>      <!-- 36% -->
+      <Color x:Key="Status.GoodColor">#FF3F9A2C</Color>
+      <Color x:Key="Status.WarnColor">#FFB27A12</Color>
+      <Color x:Key="Status.DangerColor">#FFD4483B</Color>
+      <SolidColorBrush x:Key="Palette.GreenBrush" Color="#FF3F9A2C" />
+      <SolidColorBrush x:Key="Palette.VioletBrush" Color="#FF8B52D1" />
+      <SolidColorBrush x:Key="Palette.BlueBrush" Color="#FF2F7FD1" />
+      <SolidColorBrush x:Key="Palette.RedBrush" Color="#FFD4483B" />
+      <SolidColorBrush x:Key="Palette.PinkBrush" Color="#FFD04A86" />
+
+      <SolidColorBrush x:Key="Surface.PanelBrush" Color="{StaticResource Surface.BaseColor}" />
+      <SolidColorBrush x:Key="Surface.BaseFallbackBrush" Color="{StaticResource Surface.BaseColor}" />
+      <SolidColorBrush x:Key="Surface.TileBrush" Color="{StaticResource Surface.TileColor}" />
+      <SolidColorBrush x:Key="Surface.TileHoverBrush" Color="{StaticResource Surface.TileHoverColor}" />
+      <SolidColorBrush x:Key="Surface.WellBrush" Color="{StaticResource Surface.WellColor}" />
+      <SolidColorBrush x:Key="Surface.ThumbBrush" Color="{StaticResource Surface.ThumbColor}" />
+      <SolidColorBrush x:Key="Surface.HighlightBrush" Color="{StaticResource Surface.HighlightColor}" />
+      <SolidColorBrush x:Key="Stroke.PanelBrush" Color="{StaticResource Stroke.PanelColor}" />
+      <SolidColorBrush x:Key="Stroke.SubtleBrush" Color="{StaticResource Stroke.SubtleColor}" />
+      <SolidColorBrush x:Key="Text.PrimaryBrush" Color="{StaticResource Text.PrimaryColor}" />
+      <SolidColorBrush x:Key="Text.SecondaryBrush" Color="{StaticResource Text.SecondaryColor}" />
+      <SolidColorBrush x:Key="Text.TertiaryBrush" Color="{StaticResource Text.TertiaryColor}" />
+      <SolidColorBrush x:Key="Status.GoodBrush" Color="{StaticResource Status.GoodColor}" />
+      <SolidColorBrush x:Key="Status.WarnBrush" Color="{StaticResource Status.WarnColor}" />
+      <SolidColorBrush x:Key="Status.DangerBrush" Color="{StaticResource Status.DangerColor}" />
+    </ResourceDictionary>
+
+    <!-- High Contrast: fall back to system colors (docs/03-DESIGN-SYSTEM.md §6). -->
+    <ResourceDictionary x:Key="HighContrast">
+      <StaticResource x:Key="Surface.BaseColor" ResourceKey="SystemColorWindowColor" />
+
+      <SolidColorBrush x:Key="Surface.BaseFallbackBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="Surface.PanelBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="Palette.GreenBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Palette.VioletBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Palette.BlueBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Palette.RedBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Palette.PinkBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Surface.TileBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="Surface.TileHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="Surface.WellBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="Surface.ThumbBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="Surface.HighlightBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="Stroke.PanelBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Stroke.SubtleBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Stroke.DashedBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Surface.TrackBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="Status.DangerStrokeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Surface.ComposerBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="Text.PrimaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Text.SecondaryBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Text.TertiaryBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+      <SolidColorBrush x:Key="Status.GoodBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Status.WarnBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="Status.DangerBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- Near-black surfaces that stay dark in every theme (toast, previews). -->
+  <Color x:Key="Island.BaseColor">#FF08090E</Color>
+  <SolidColorBrush x:Key="Island.FallbackBrush" Color="{StaticResource Island.BaseColor}" />
+  <SolidColorBrush x:Key="Island.StrokeBrush" Color="#1AFFFFFF" />  <!-- white 10% -->
+
+  <SolidColorBrush x:Key="Preview.LightBrush" Color="#FFF2F3F7" />
+  <SolidColorBrush x:Key="Preview.LightInnerBrush" Color="#FFFFFFFF" />
+  <SolidColorBrush x:Key="Preview.LightTextBrush" Color="#FF1D1D1F" />
+  <SolidColorBrush x:Key="Preview.DarkBrush" Color="#FF1F2129" />
+  <SolidColorBrush x:Key="Preview.DarkInnerBrush" Color="#FF32343E" />
+  <SolidColorBrush x:Key="Preview.DarkTextBrush" Color="#FFF4F5F7" />
+
+  <!-- Sparkline area fill. (Accent tints live in the accent dictionaries.) -->
+  <x:Double x:Key="Opacity.SparklineFill">0.16</x:Double>
+  <!-- A control that cannot be used right now (e.g. "next" when the player has no next track). -->
+  <x:Double x:Key="Opacity.Disabled">0.38</x:Double>
+
+  <!-- ───────────── Typography ───────────── -->
+  <FontFamily x:Key="Font.Text">Segoe UI Variable Text, Segoe UI</FontFamily>
+  <!-- Display cut for numbers and titles of 26 px and up. -->
+  <FontFamily x:Key="Font.Display">Segoe UI Variable Display, Segoe UI</FontFamily>
+  <FontFamily x:Key="Font.Mono">Cascadia Mono, Consolas</FontFamily>
+  <!-- Segoe Fluent Icons ships with Windows 11; Segoe MDL2 Assets covers Windows 10. -->
+  <FontFamily x:Key="Font.Icon">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+  <x:Double x:Key="Type.HeroSize">54</x:Double>
+  <x:Double x:Key="Type.DisplaySize">26</x:Double>
+  <x:Double x:Key="Type.HeadlineSize">22</x:Double>
+  <x:Double x:Key="Type.TitleSize">14</x:Double>
+  <x:Double x:Key="Type.BodySize">13.5</x:Double>
+  <x:Double x:Key="Type.LabelSize">13</x:Double>
+  <x:Double x:Key="Type.CaptionSize">12</x:Double>
+  <x:Double x:Key="Type.MicroSize">11.5</x:Double>
+
+  <!-- Hero: the one huge number on a tab (speed gauge). Tabular figures so digits do not jitter. -->
+  <Style x:Key="Type.Hero" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
+    <Setter Property="FontSize" Value="{StaticResource Type.HeroSize}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+  </Style>
+  <!-- Display: big stats (CPU %, Mbps). -->
+  <Style x:Key="Type.Display" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
+    <Setter Property="FontSize" Value="{StaticResource Type.DisplaySize}" />
+    <Setter Property="FontWeight" Value="ExtraBold" />
+    <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+  </Style>
+  <!-- Headline: media title. -->
+  <Style x:Key="Type.Headline" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
+    <Setter Property="FontSize" Value="{StaticResource Type.HeadlineSize}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+  </Style>
+  <!-- Title: tile headings. -->
+  <Style x:Key="Type.Title" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Font.Text}" />
+    <Setter Property="FontSize" Value="{StaticResource Type.TitleSize}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+  </Style>
+  <!-- Subhead: the line under a headline (artist · album). -->
+  <Style x:Key="Type.Subhead" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Font.Text}" />
+    <Setter Property="FontSize" Value="{StaticResource Type.TitleSize}" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.SecondaryBrush}" />
+  </Style>
+  <Style x:Key="Type.Body" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Font.Text}" />
+    <Setter Property="FontSize" Value="{StaticResource Type.BodySize}" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+  </Style>
+  <Style x:Key="Type.BodyStrong" TargetType="TextBlock" BasedOn="{StaticResource Type.Body}">
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <!-- Label: tabs, chips, buttons, the island. -->
+  <Style x:Key="Type.Label" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Font.Text}" />
+    <Setter Property="FontSize" Value="{StaticResource Type.LabelSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+  </Style>
+  <Style x:Key="Type.Caption" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Font.Text}" />
+    <Setter Property="FontSize" Value="{StaticResource Type.CaptionSize}" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.SecondaryBrush}" />
+  </Style>
+  <Style x:Key="Type.Micro" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Font.Text}" />
+    <Setter Property="FontSize" Value="{StaticResource Type.MicroSize}" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.TertiaryBrush}" />
+  </Style>
+
+  <!-- ───────────── Spacing scale: 4, 8, 12, 16, 20, 24, 32 ───────────── -->
+  <x:Double x:Key="Space.2">2</x:Double>
+  <x:Double x:Key="Space.4">4</x:Double>
+  <x:Double x:Key="Space.8">8</x:Double>
+  <x:Double x:Key="Space.12">12</x:Double>
+  <x:Double x:Key="Space.16">16</x:Double>
+  <x:Double x:Key="Space.20">20</x:Double>
+  <x:Double x:Key="Space.24">24</x:Double>
+  <x:Double x:Key="Space.32">32</x:Double>
+
+  <Thickness x:Key="Inset.0">0</Thickness>
+  <Thickness x:Key="Inset.2">2</Thickness>
+  <Thickness x:Key="Inset.4">4</Thickness>
+  <Thickness x:Key="Inset.8">8</Thickness>
+  <Thickness x:Key="Inset.12">12</Thickness>
+  <Thickness x:Key="Inset.16">16</Thickness>
+  <Thickness x:Key="Inset.20">20</Thickness>
+  <Thickness x:Key="Inset.24">24</Thickness>
+  <Thickness x:Key="Inset.32">32</Thickness>
+
+  <Thickness x:Key="Tile.Padding">16</Thickness>
+  <!-- Lets a layer inside a tile reach the tile's edges (the opposite of Tile.Padding). -->
+  <Thickness x:Key="Tile.BleedMargin">-16</Thickness>
+  <Thickness x:Key="Tile.CompactPadding">16,12,16,12</Thickness>
+  <!-- Right of a row label such as "Quick". -->
+  <Thickness x:Key="Footer.LabelMargin">0,0,4,0</Thickness>
+  <!-- Gap between tiles. -->
+  <x:Double x:Key="Grid.Gap">10</x:Double>
+  <Thickness x:Key="Stroke.Thickness">1</Thickness>
+  <Thickness x:Key="Stroke.TopThickness">0,1,0,0</Thickness>
+  <x:Double x:Key="Stroke.DashedThickness">1.5</x:Double>
+
+  <!-- ───────────── Radius ───────────── -->
+  <CornerRadius x:Key="Radius.Small">8</CornerRadius>
+  <CornerRadius x:Key="Radius.Button">12</CornerRadius>
+  <x:Double x:Key="Radius.ButtonValue">12</x:Double>
+  <CornerRadius x:Key="Radius.Medium">18</CornerRadius>
+  <!-- Radius.Medium as a number, for shapes (Rectangle.RadiusX/Y). -->
+  <x:Double x:Key="Radius.MediumValue">18</x:Double>
+  <!-- Tinted icon squares (folder tiles). -->
+  <CornerRadius x:Key="Radius.IconBox">12</CornerRadius>
+  <CornerRadius x:Key="Radius.Large">30</CornerRadius>
+  <!-- Capsules. XAML does not clamp an oversized radius to a clean capsule (it draws an ellipse),
+       so every capsule uses a radius of exactly half its height. -->
+  <CornerRadius x:Key="Radius.Capsule28">14</CornerRadius>  <!-- chips, segments -->
+  <CornerRadius x:Key="Radius.Capsule34">17</CornerRadius>  <!-- tabs, round buttons -->
+  <CornerRadius x:Key="Radius.Capsule36">18</CornerRadius>  <!-- buttons -->
+  <CornerRadius x:Key="Radius.Capsule40">20</CornerRadius>  <!-- chat composer -->
+  <CornerRadius x:Key="Radius.Capsule58">29</CornerRadius>  <!-- power icon circle -->
+  <CornerRadius x:Key="Radius.Capsule44">22</CornerRadius>  <!-- tab capsule: tab 34 + padding 4 + stroke 1; media buttons -->
+  <CornerRadius x:Key="Radius.Capsule60">30</CornerRadius>  <!-- play button -->
+
+  <!-- ───────────── Controls tab (docs/design-v3/01-controls.png) ───────────── -->
+  <!-- Toggle tiles: icon circle, centred title + detail, optional chevron section on the right. -->
+  <x:Double x:Key="Controls.TileHeight">66</x:Double>
+  <Thickness x:Key="Controls.TilePadding">14,0,14,0</Thickness>
+  <x:Double x:Key="Controls.TileGap">12</x:Double>
+  <x:Double x:Key="Controls.IconCircle">36</x:Double>
+  <CornerRadius x:Key="Controls.IconCircleRadius">18</CornerRadius>
+  <x:Double x:Key="Controls.Icon">17</x:Double>
+  <x:Double x:Key="Controls.ChevronWidth">46</x:Double>
+  <x:Double x:Key="Controls.ChevronIcon">16</x:Double>
+  <x:Double x:Key="Controls.DividerWidth">1</x:Double>
+  <!-- The tile's rounded corners, split between its two click areas. -->
+  <CornerRadius x:Key="Controls.MainRadius">18,0,0,18</CornerRadius>
+  <CornerRadius x:Key="Controls.ChevronRadius">0,18,18,0</CornerRadius>
+  <!-- The second line and the "on" icon circle are the text colour, thinned out. -->
+  <x:Double x:Key="Controls.DetailOpacity">0.62</x:Double>
+  <x:Double x:Key="Controls.OnCircleOpacity">0.12</x:Double>
+  <x:Double x:Key="Controls.OnDividerOpacity">0.18</x:Double>
+  <!-- Hover / press: a faint wash of the text colour over the tile. -->
+  <x:Double x:Key="Opacity.HoverWash">0.05</x:Double>
+  <x:Double x:Key="Opacity.PressWash">0.1</x:Double>
+  <!-- Between the rows of the page: tiles, sliders, media card. -->
+  <x:Double x:Key="Controls.RowGap">14</x:Double>
+
+  <!-- Sliders: the accent fill is the value. -->
+  <x:Double x:Key="Slider.Height">44</x:Double>
+  <Thickness x:Key="Slider.Padding">16,0,16,0</Thickness>
+  <CornerRadius x:Key="Slider.FillRadius">18,12,12,18</CornerRadius>
+  <x:Double x:Key="Slider.Gap">10</x:Double>
+  <x:Double x:Key="Slider.Icon">16</x:Double>
+  <!-- The icon is its own click target (mute). -->
+  <x:Double x:Key="Slider.IconButton">28</x:Double>
+  <Thickness x:Key="Slider.IconMargin">10,0,0,0</Thickness>
+  <!-- Below this width the fill is too short to carry the dark label; it turns light instead. -->
+  <x:Double x:Key="Slider.LabelFlipWidth">120</x:Double>
+  <!-- Likewise the value on the right turns dark once the fill comes within this distance of the end. -->
+  <x:Double x:Key="Slider.ValueFlipInset">64</x:Double>
+  <x:Double x:Key="Slider.KeyStep">0.05</x:Double>
+
+  <!-- Media card -->
+  <Thickness x:Key="MediaCard.Padding">16,14,16,12</Thickness>
+  <x:Double x:Key="MediaCard.Gap">14</x:Double>
+  <x:Double x:Key="MediaCard.ArtSize">64</x:Double>
+  <CornerRadius x:Key="MediaCard.ArtRadius">14</CornerRadius>
+  <x:Double x:Key="MediaCard.TitleSize">17</x:Double>
+  <x:Double x:Key="MediaCard.TintOpacity">0.28</x:Double>
+  <x:Double x:Key="MediaCard.SourceIcon">12</x:Double>
+  <x:Double x:Key="MediaCard.SkipButton">36</x:Double>
+  <CornerRadius x:Key="MediaCard.SkipRadius">18</CornerRadius>
+  <x:Double x:Key="MediaCard.SkipIcon">14</x:Double>
+  <x:Double x:Key="MediaCard.PlayButton">48</x:Double>
+  <CornerRadius x:Key="MediaCard.PlayRadius">24</CornerRadius>
+  <x:Double x:Key="MediaCard.PlayIcon">18</x:Double>
+  <x:Double x:Key="MediaCard.PlayStroke">3</x:Double>
+  <x:Double x:Key="MediaCard.ButtonGap">10</x:Double>
+  <x:Double x:Key="MediaCard.SeekHeight">4</x:Double>
+  <x:Double x:Key="MediaCard.TimeWidth">44</x:Double>
+  <Thickness x:Key="MediaCard.SeekMargin">0,6,0,0</Thickness>
+
+  <!-- The list a chevron opens inside the panel (networks, devices, outputs, sessions). -->
+  <Thickness x:Key="PickList.Padding">16,12,16,12</Thickness>
+  <x:Double x:Key="PickList.RowHeight">40</x:Double>
+  <Thickness x:Key="PickList.RowPadding">10,0,12,0</Thickness>
+  <x:Double x:Key="PickList.Gap">10</x:Double>
+  <x:Double x:Key="PickList.RowGap">2</x:Double>
+  <x:Double x:Key="PickList.Icon">15</x:Double>
+
+  <!-- ───────────── Today tab (docs/design-v3/02-today.png) ───────────── -->
+  <x:Double x:Key="Today.ClockColumn">170</x:Double>
+  <x:Double x:Key="Today.TodoColumn">290</x:Double>
+  <x:Double x:Key="Today.WeatherHeight">128</x:Double>
+  <!-- Stacked clock: HH, three accent dots, mm. -->
+  <x:Double x:Key="Today.ClockLineHeight">54</x:Double>
+  <x:Double x:Key="Today.ClockDot">6</x:Double>
+  <x:Double x:Key="Today.ClockDotGap">5</x:Double>
+  <Thickness x:Key="Today.ClockDotsMargin">0,8,0,8</Thickness>
+  <Thickness x:Key="Today.ClockCaptionMargin">0,10,0,0</Thickness>
+  <x:Double x:Key="Today.WeatherIcon">26</x:Double>
+  <Thickness x:Key="Today.WeatherValueMargin">0,4,0,0</Thickness>
+  <x:Double x:Key="Today.CityBoxWidth">138</x:Double>
+  <!-- Week strip -->
+  <x:Double x:Key="Today.DayGap">4</x:Double>
+  <!-- Seven days share the tile: (424 - 6 gaps) / 7. -->
+  <x:Double x:Key="Today.DayWidth">57</x:Double>
+  <x:Double x:Key="Today.DayHeight">56</x:Double>
+  <x:Double x:Key="Today.DayNameSize">10.5</x:Double>
+  <x:Double x:Key="Today.DayNumberSize">16</x:Double>
+  <x:Double x:Key="Today.DayNameOpacity">0.6</x:Double>
+  <x:Double x:Key="Today.EventDot">4</x:Double>
+  <Thickness x:Key="Today.EventDotMargin">0,0,0,5</Thickness>
+  <Thickness x:Key="Today.DayTextMargin">0,6,0,0</Thickness>
+  <Thickness x:Key="Today.BlockMargin">0,10,0,0</Thickness>
+  <!-- Next-event row and the add-event row that replaces it. -->
+  <x:Double x:Key="Today.EventRowHeight">50</x:Double>
+  <Thickness x:Key="Today.EventRowPadding">12,0,8,0</Thickness>
+  <x:Double x:Key="Today.EventBarWidth">4</x:Double>
+  <x:Double x:Key="Today.EventBarHeight">30</x:Double>
+  <x:Double x:Key="Today.EventBarRadius">2</x:Double>
+  <x:Double x:Key="Today.TimeBoxWidth">84</x:Double>
+  <!-- Focus timer -->
+  <x:Double x:Key="Today.RingSize">118</x:Double>
+  <x:Double x:Key="Today.RingStroke">9</x:Double>
+  <x:Double x:Key="Today.RingTextSize">24</x:Double>
+  <x:Double x:Key="Today.FocusGap">16</x:Double>
+  <x:Double x:Key="Today.PresetGap">6</x:Double>
+  <x:Double x:Key="Today.ButtonGap">8</x:Double>
+  <!-- To-do list -->
+  <x:Double x:Key="Today.TodoGap">6</x:Double>
+  <x:Double x:Key="Today.TodoRowHeight">38</x:Double>
+  <Thickness x:Key="Today.TodoRowPadding">10,0,6,0</Thickness>
+  <x:Double x:Key="Today.CheckSize">20</x:Double>
+  <CornerRadius x:Key="Today.CheckRadius">10</CornerRadius>
+  <x:Double x:Key="Today.CheckIcon">12</x:Double>
+  <x:Double x:Key="Today.CheckStroke">1.8</x:Double>
+  <Thickness x:Key="Today.CheckRing">1.8</Thickness>
+  <x:Double x:Key="Today.CounterHeight">24</x:Double>
+  <Thickness x:Key="Today.CounterPadding">10,0,10,0</Thickness>
+  <CornerRadius x:Key="Today.CounterRadius">12</CornerRadius>
+  <x:Double x:Key="Today.AddRowHeight">42</x:Double>
+  <!-- Centres one line of text in a borderless text box. -->
+  <Thickness x:Key="Today.TextBoxPadding">0,7,0,7</Thickness>
+  <Thickness x:Key="Today.AddRowPadding">12,0,6,0</Thickness>
+
+  <!-- v3 buttons: ghost (Tile-3) 38 high radius 12; small accent square 28 radius 8. -->
+  <x:Double x:Key="Button.Height">38</x:Double>
+  <!-- Lets a hover wash inside a padded button reach its edges. -->
+  <Thickness x:Key="Button.WashBleed">-18,0,-18,0</Thickness>
+  <Thickness x:Key="Chip.WashBleed">-12,0,-12,0</Thickness>
+  <x:Double x:Key="SquareButton.Size">28</x:Double>
+  <x:Double x:Key="SquareButton.Icon">14</x:Double>
+  <x:Double x:Key="SquareButton.Stroke">2.4</x:Double>
+
+  <!-- ───────────── Clipboard tab (docs/design-v3/06-clipboard.png) ───────────── -->
+  <x:Double x:Key="Clip.SearchHeight">42</x:Double>
+  <Thickness x:Key="Clip.SearchPadding">14,0,14,0</Thickness>
+  <x:Double x:Key="Clip.ColumnGap">12</x:Double>
+  <!-- List rows -->
+  <x:Double x:Key="Clip.RowHeight">44</x:Double>
+  <Thickness x:Key="Clip.RowPadding">10,0,10,0</Thickness>
+  <Thickness x:Key="Clip.RowMargin">0,0,0,3</Thickness>
+  <x:Double x:Key="Clip.IconBox">28</x:Double>
+  <x:Double x:Key="Clip.Icon">14</x:Double>
+  <x:Double x:Key="Clip.IconBoxTint">0.25</x:Double>
+  <!-- Section headers: Pinned, Today, Yesterday, Older. -->
+  <x:Double x:Key="Clip.HeaderSize">11</x:Double>
+  <x:Double x:Key="Clip.HeaderHeight">24</x:Double>
+  <Thickness x:Key="Clip.HeaderMargin">5,0,0,0</Thickness>
+  <Thickness x:Key="Clip.HeaderPadding">0,6,0,0</Thickness>
+  <!-- The explanation shown while clipboard history is off. -->
+  <x:Double x:Key="Clip.OffTextWidth">460</x:Double>
+  <!-- Preview -->
+  <Thickness x:Key="Clip.PreviewPadding">20</Thickness>
+  <x:Double x:Key="Clip.PreviewTextSize">16</x:Double>
+  <x:Double x:Key="Clip.PreviewLineHeight">24</x:Double>
+  <x:Double x:Key="Clip.MetaLabelWidth">80</x:Double>
+  <x:Double x:Key="Clip.MetaRowGap">6</x:Double>
+  <Thickness x:Key="Clip.MetaPadding">0,12,0,0</Thickness>
+  <!-- Keyboard hints in the footer. -->
+  <x:Double x:Key="Kbd.Height">22</x:Double>
+  <Thickness x:Key="Kbd.Padding">7,0,7,0</Thickness>
+  <CornerRadius x:Key="Kbd.Radius">6</CornerRadius>
+  <x:Double x:Key="Kbd.FontSize">11</x:Double>
+  <!-- How long after the panel closes the paste keystroke is sent (the other window needs the focus back first). -->
+  <x:Double x:Key="Clip.PasteDelayMs">180</x:Double>
+
+  <!-- ───────────── Apps tab (docs/design-v3/07-apps.png) ───────────── -->
+  <x:Double x:Key="Apps.SearchHeight">46</x:Double>
+  <x:Double x:Key="Apps.SearchFontSize">15</x:Double>
+  <x:Double x:Key="Apps.SearchIcon">17</x:Double>
+  <x:Double x:Key="Apps.SearchStrokeOpacity">0.35</x:Double>
+  <x:Double x:Key="Apps.SnippetKeyWidth">130</x:Double>
+  <x:Double x:Key="Apps.DetailMaxWidth">360</x:Double>
+  <Thickness x:Key="Apps.AskMargin">0,6,0,3</Thickness>
+  <!-- The coloured letter square of a result. The colours are fixed (not themed): they are
+       identities, like app icons, and read on both the dark and the light panel. -->
+  <x:Double x:Key="LetterTile.Size">28</x:Double>
+  <x:Double x:Key="LetterTile.FontSize">12</x:Double>
+  <SolidColorBrush x:Key="AppIcon.TextBrush" Color="#FFFFFFFF" />
+  <SolidColorBrush x:Key="AppIcon.0Brush" Color="#FF22A6F2" />
+  <SolidColorBrush x:Key="AppIcon.1Brush" Color="#FF3B82F6" />
+  <SolidColorBrush x:Key="AppIcon.2Brush" Color="#FF6B7280" />
+  <SolidColorBrush x:Key="AppIcon.3Brush" Color="#FFEF4444" />
+  <SolidColorBrush x:Key="AppIcon.4Brush" Color="#FF10B981" />
+  <SolidColorBrush x:Key="AppIcon.5Brush" Color="#FF8B5CF6" />
+  <SolidColorBrush x:Key="AppIcon.6Brush" Color="#FFD97706" />
+  <x:Int32 x:Key="AppIcon.Count">7</x:Int32>
+  <!-- Typing waits this long before asking Windows Search for files. -->
+  <x:Double x:Key="Apps.FileSearchDelayMs">150</x:Double>
+  <!-- ───────────── Stats tab (docs/design-v3/05-stats.png) ───────────── -->
+  <x:Double x:Key="Stats.SideColumn">300</x:Double>
+  <x:Double x:Key="Stats.BottomRow">76</x:Double>
+  <!-- Ring tiles: CPU (accent), GPU (violet), RAM (green). -->
+  <x:Double x:Key="Stats.RingSize">112</x:Double>
+  <x:Double x:Key="Stats.RingStroke">10</x:Double>
+  <x:Double x:Key="Stats.RingTextSize">22</x:Double>
+  <x:Double x:Key="Stats.TileGap">10</x:Double>
+  <x:Double x:Key="Stats.SparklineHeight">40</x:Double>
+  <Thickness x:Key="Stats.SparklineMargin">0,4,0,0</Thickness>
+  <!-- Small chips under a ring. -->
+  <x:Double x:Key="Stats.ChipHeight">22</x:Double>
+  <Thickness x:Key="Stats.ChipPadding">8,0,8,0</Thickness>
+  <CornerRadius x:Key="Stats.ChipRadius">11</CornerRadius>
+  <x:Double x:Key="Stats.ChipFontSize">10.5</x:Double>
+  <x:Double x:Key="Stats.ChipGap">5</x:Double>
+  <!-- Top apps -->
+  <x:Double x:Key="Stats.AppIcon">22</x:Double>
+  <CornerRadius x:Key="Stats.AppIconRadius">6</CornerRadius>
+  <x:Double x:Key="Stats.AppLetterSize">10</x:Double>
+  <x:Double x:Key="Stats.AppNameSize">12.5</x:Double>
+  <x:Double x:Key="Stats.AppRowGap">7</x:Double>
+  <x:Double x:Key="Stats.AppBarGap">4</x:Double>
+  <x:Double x:Key="Stats.EndButton">20</x:Double>
+  <x:Double x:Key="Stats.AppBarHeight">4</x:Double>
+  <!-- Kept even for rows that cannot be ended, so the figures line up. -->
+  <GridLength x:Key="Stats.EndColumn">24</GridLength>
+  <Thickness x:Key="Stats.AppBarMargin">30,0,0,0</Thickness>
+  <x:Double x:Key="Stats.SegmentHeight">24</x:Double>
+  <Thickness x:Key="Stats.SegmentPadding">9,0,9,0</Thickness>
+  <CornerRadius x:Key="Stats.SegmentRadius">12</CornerRadius>
+  <x:Double x:Key="Stats.SegmentGap">2</x:Double>
+  <!-- Speed card -->
+  <x:Double x:Key="Stats.GaugeWidth">64</x:Double>
+  <x:Double x:Key="Stats.GaugeHeight">40</x:Double>
+  <x:Double x:Key="Stats.GaugeStroke">7</x:Double>
+  <x:Double x:Key="Stats.SpeedNumberSize">22</x:Double>
+  <x:Double x:Key="Stats.SpeedGap">12</x:Double>
+  <x:Double x:Key="Stats.SpeedButtonHeight">34</x:Double>
+  <x:Double x:Key="Stats.ServerMaxWidth">150</x:Double>
+  <!-- Bottom row: Disk, Network, Up for. -->
+  <Thickness x:Key="Stats.SmallTilePadding">16,12,16,12</Thickness>
+  <x:Double x:Key="Stats.SmallValueSize">15</x:Double>
+  <Thickness x:Key="Stats.SmallValueMargin">0,4,0,0</Thickness>
+  <!-- ───────────── The shell: one shape that is the notch and the panel (DESIGN-V3 §1) ───────────── -->
+  <!-- Open panel: concave shoulders 26, bottom corners 30. Padding is left, top, right, bottom. -->
+  <x:Double x:Key="Panel.Shoulder">26</x:Double>
+  <x:Double x:Key="Panel.BottomRadius">30</x:Double>
+  <Thickness x:Key="Panel.Padding">22,12,22,22</Thickness>
+  <!-- Between the tab bar and the page. -->
+  <x:Double x:Key="Panel.RowGap">14</x:Double>
+  <!-- Notch ↔ panel, and one tab's size to the next: a light spring. Content fades in a beat later. -->
+  <x:Double x:Key="Panel.MorphMs">320</x:Double>
+  <x:Double x:Key="Panel.ContentDelayMs">120</x:Double>
+  <!-- Big soft shadow under the open panel, and how far around it the window stays visible for it. -->
+  <x:Double x:Key="Panel.ShadowBlur">44</x:Double>
+  <x:Double x:Key="Panel.ShadowOffset">22</x:Double>
+  <x:Double x:Key="Panel.ShadowOpacity">0.55</x:Double>
+  <x:Double x:Key="Panel.Reach">64</x:Double>
+
+  <!-- Body size of the open panel per tab (DESIGN-V3 §4), keyed by module id. Tabs that still
+       show their v2 layout get a height that fits it until they are rebuilt. -->
+  <x:Double x:Key="Panel.controls.Width">900</x:Double>
+  <x:Double x:Key="Panel.controls.Height">404</x:Double>
+  <x:Double x:Key="Panel.today.Width">980</x:Double>
+  <x:Double x:Key="Panel.today.Height">424</x:Double>
+  <x:Double x:Key="Panel.chat.Width">900</x:Double>
+  <x:Double x:Key="Panel.chat.Height">470</x:Double>
+  <x:Double x:Key="Panel.folders.Width">900</x:Double>
+  <x:Double x:Key="Panel.folders.Height">376</x:Double>      <!-- v3: 368, once the footer row is rebuilt -->
+  <x:Double x:Key="Panel.stats.Width">960</x:Double>
+  <x:Double x:Key="Panel.stats.Height">500</x:Double>
+  <x:Double x:Key="Panel.clipboard.Width">940</x:Double>
+  <x:Double x:Key="Panel.clipboard.Height">470</x:Double>
+  <x:Double x:Key="Panel.apps.Width">860</x:Double>
+  <x:Double x:Key="Panel.apps.Height">580</x:Double>
+  <x:Double x:Key="Panel.style.Width">1000</x:Double>
+  <x:Double x:Key="Panel.style.Height">560</x:Double>      <!-- v3: 420, once the carousel is built -->
+  <x:Double x:Key="Panel.power.Width">940</x:Double>
+  <x:Double x:Key="Panel.power.Height">480</x:Double>      <!-- v3: 256, once the tiles are one row -->
+  <x:Double x:Key="Panel.settings.Width">900</x:Double>
+  <x:Double x:Key="Panel.settings.Height">560</x:Double>
+
+  <!-- Tab bar: centred text labels; the active one sits on a tinted pill that slides between tabs. -->
+  <x:Double x:Key="Tabs.Spacing">4</x:Double>
+  <x:Double x:Key="Tab.Height">30</x:Double>
+  <CornerRadius x:Key="Radius.Capsule30">15</CornerRadius>
+  <Thickness x:Key="Tab.Padding">13,0,13,0</Thickness>
+  <!-- The Settings gear at the far right of the tab row; it shows only while the row is hovered. -->
+  <x:Double x:Key="Tabs.GearSize">30</x:Double>
+  <x:Double x:Key="Tabs.GearIcon">15</x:Double>
+
+  <!-- Round icon buttons -->
+  <x:Double x:Key="RoundButton.Size">32</x:Double>
+  <x:Double x:Key="RoundButtons.Spacing">6</x:Double>
+
+  <!-- The closed notch (DESIGN-V3 §5). Per state: width of the drop's body, its height and the
+       radius of the concave shoulders; the round bottom follows (height − shoulder). -->
+  <x:Double x:Key="Notch.IdleWidth">36</x:Double>
+  <x:Double x:Key="Notch.IdleHeight">32</x:Double>
+  <x:Double x:Key="Notch.IdleShoulder">12</x:Double>
+  <x:Double x:Key="Notch.ClockWidth">86</x:Double>
+  <x:Double x:Key="Notch.ClockHeight">30</x:Double>
+  <x:Double x:Key="Notch.ClockShoulder">12</x:Double>
+  <x:Double x:Key="Notch.MediaWidth">290</x:Double>
+  <x:Double x:Key="Notch.MediaHeight">40</x:Double>
+  <x:Double x:Key="Notch.MediaShoulder">18</x:Double>
+  <x:Double x:Key="Notch.HoverWidth">280</x:Double>
+  <x:Double x:Key="Notch.HoverHeight">60</x:Double>
+  <x:Double x:Key="Notch.HoverShoulder">20</x:Double>
+  <x:Double x:Key="Notch.FocusWidth">200</x:Double>
+  <x:Double x:Key="Notch.FocusHeight">38</x:Double>
+  <x:Double x:Key="Notch.FocusShoulder">18</x:Double>
+  <!-- A voice conversation running in the notch: bars that follow the voice, and who is talking. -->
+  <x:Double x:Key="Notch.VoiceWidth">214</x:Double>
+  <x:Double x:Key="Notch.VoiceHeight">38</x:Double>
+  <x:Double x:Key="Notch.VoiceShoulder">18</x:Double>
+  <x:Double x:Key="Notch.VoiceBarsHeight">18</x:Double>
+  <x:Double x:Key="Notch.VoiceBarRest">3</x:Double>
+  <x:Double x:Key="Notch.AnswerWidth">250</x:Double>
+  <x:Double x:Key="Notch.AnswerHeight">38</x:Double>
+  <x:Double x:Key="Notch.AnswerShoulder">18</x:Double>
+  <x:Double x:Key="Notch.CopiedWidth">170</x:Double>
+  <x:Double x:Key="Notch.CopiedHeight">36</x:Double>
+  <x:Double x:Key="Notch.CopiedShoulder">16</x:Double>
+  <x:Double x:Key="Notch.TimerWidth">210</x:Double>
+  <x:Double x:Key="Notch.TimerHeight">38</x:Double>
+  <x:Double x:Key="Notch.TimerShoulder">18</x:Double>
+  <!-- "Copied" is a brief confirmation. -->
+  <x:Double x:Key="Notch.CopiedMs">1200</x:Double>
+  <!-- The window never resizes: it is as large as the biggest panel plus room for its shadow, and
+       is clipped to the shape so clicks beside it reach whatever is behind. -->
+  <x:Double x:Key="Shell.CanvasWidth">1184</x:Double>
+  <x:Double x:Key="Shell.CanvasHeight">660</x:Double>
+  <!-- From the right screen edge, for the "top right" position. -->
+  <x:Double x:Key="Notch.EdgeMargin">14</x:Double>
+  <!-- The drop morphs between its states with a light spring. -->
+  <x:Double x:Key="Notch.MorphMs">280</x:Double>
+
+  <Thickness x:Key="Notch.Padding">14,0,14,0</Thickness>
+  <x:Double x:Key="Notch.Gap">8</x:Double>
+  <x:Double x:Key="Notch.FontSize">12.5</x:Double>
+  <x:Double x:Key="Notch.DotSize">8</x:Double>
+  <x:Double x:Key="Notch.ClockDotSize">6</x:Double>
+  <x:Double x:Key="Notch.ArtSize">22</x:Double>
+  <x:Double x:Key="Notch.HoverArtSize">38</x:Double>
+  <CornerRadius x:Key="Notch.HoverArtRadius">10</CornerRadius>
+  <x:Double x:Key="Notch.ProgressHeight">3</x:Double>
+  <x:Double x:Key="Notch.ProgressRadius">1.5</x:Double>
+  <Thickness x:Key="Notch.ProgressMargin">0,5,0,0</Thickness>
+  <!-- Prev / pause / next: 24 px targets around 14–15 px icons, so the icons sit 12 px apart. -->
+  <x:Double x:Key="Notch.ButtonSize">24</x:Double>
+  <CornerRadius x:Key="Notch.ButtonRadius">12</CornerRadius>
+  <x:Double x:Key="Notch.ButtonsSpacing">2</x:Double>
+  <Thickness x:Key="Notch.ButtonsMargin">0,0,-5,0</Thickness>
+  <x:Double x:Key="Notch.SkipIcon">14</x:Double>
+  <x:Double x:Key="Notch.PauseIcon">15</x:Double>
+  <x:Double x:Key="Notch.PauseStroke">2.6</x:Double>
+  <x:Double x:Key="Notch.AvatarSize">20</x:Double>
+  <x:Double x:Key="Notch.AvatarIcon">11</x:Double>
+  <x:Double x:Key="Notch.StateIcon">14</x:Double>
+  <!-- Focus timer: a small ring that empties as the time runs out. -->
+  <x:Double x:Key="Notch.RingSize">20</x:Double>
+  <x:Double x:Key="Notch.RingStroke">3</x:Double>
+  <!-- Four bars beside the title; they change pose about 4 times a second while media plays. -->
+  <x:Double x:Key="Notch.BarWidth">3</x:Double>
+  <x:Double x:Key="Notch.BarGap">2</x:Double>
+  <x:Double x:Key="Notch.BarsHeight">13</x:Double>
+  <x:Double x:Key="Notch.BarRadius">1.5</x:Double>
+  <x:Double x:Key="Notch.BarStepMs">240</x:Double>
+  <!-- Soft drop shadow; "Reach" is how far around the drop the window stays visible for it. -->
+  <x:Double x:Key="Notch.ShadowBlur">12</x:Double>
+  <x:Double x:Key="Notch.ShadowOffset">4</x:Double>
+  <x:Double x:Key="Notch.ShadowOpacity">0.4</x:Double>
+  <x:Double x:Key="Notch.Reach">12</x:Double>
+  <!-- "Answer ready": accent glow instead of the shadow, and one pulse when it appears. -->
+  <x:Double x:Key="Notch.GlowBlur">14</x:Double>
+  <x:Double x:Key="Notch.GlowOffset">4</x:Double>
+  <x:Double x:Key="Notch.GlowOpacity">0.5</x:Double>
+  <x:Double x:Key="Notch.GlowReach">16</x:Double>
+  <x:Double x:Key="Notch.PulseMs">600</x:Double>
+  <x:Double x:Key="Notch.PulseScale">1.18</x:Double>
+
+  <!-- Notch text: one line, 12.5 bold; the quiet variant is for the artist, clock and hints. -->
+  <Style x:Key="Type.Notch" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource Font.Text}" />
+    <Setter Property="FontSize" Value="{StaticResource Notch.FontSize}" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+  </Style>
+  <Style x:Key="Type.NotchQuiet" TargetType="TextBlock" BasedOn="{StaticResource Type.Notch}">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.SecondaryBrush}" />
+  </Style>
+
+  <!-- Line icons are drawn on a 24 x 24 grid with a 1.8 stroke, then scaled by a Viewbox. -->
+  <x:Double x:Key="Icon.Grid">24</x:Double>
+  <x:Double x:Key="Icon.StrokeThickness">1.8</x:Double>
+  <x:Double x:Key="Icon.Chip">13</x:Double>
+  <x:Double x:Key="Icon.Mini">14</x:Double>
+  <x:Double x:Key="Icon.Small">16</x:Double>
+  <x:Double x:Key="Icon.Medium">20</x:Double>
+  <x:Double x:Key="Icon.Large">28</x:Double>
+  <x:Double x:Key="Icon.EmptyState">40</x:Double>
+
+  <x:Double x:Key="Control.Height">36</x:Double>
+  <Thickness x:Key="Button.Padding">18,0,18,0</Thickness>
+  <!-- Inline toast: bottom-centre of the panel. -->
+  <Thickness x:Key="Toast.Margin">0,0,0,20</Thickness>
+  <Thickness x:Key="Toast.Padding">16,0,16,0</Thickness>
+  <x:Double x:Key="Flyout.FieldWidth">220</x:Double>
+  <x:Double x:Key="Chip.Height">28</x:Double>
+  <Thickness x:Key="Chip.Padding">12,0,12,0</Thickness>
+  <x:Double x:Key="Chip.Gap">6</x:Double>
+  <x:Double x:Key="MiniButton.Size">28</x:Double>
+  <x:Double x:Key="Bar.Height">6</x:Double>
+  <x:Double x:Key="Folder.TileHeight">122</x:Double>
+  <!-- Four tiles per row in the default panel; fewer when the panel is narrower. -->
+  <x:Double x:Key="Folder.TileMinWidth">180</x:Double>
+  <x:Int32 x:Key="Folder.Columns">4</x:Int32>
+  <x:Double x:Key="Folder.IconBoxSize">42</x:Double>
+  <x:Double x:Key="Folder.IconSize">22</x:Double>
+  <!-- The folder's colour: 13% behind the icon, 20% inside it. -->
+  <x:Double x:Key="Folder.IconBoxOpacity">0.13</x:Double>
+  <x:Double x:Key="Folder.IconFillOpacity">0.2</x:Double>
+  <x:Double x:Key="Folder.MissingOpacity">0.45</x:Double>
+  <x:Double x:Key="PlayButton.Size">60</x:Double>
+  <x:Double x:Key="Media.ArtSize">196</x:Double>
+  <CornerRadius x:Key="Radius.Art">18</CornerRadius>
+  <Thickness x:Key="Media.Padding">22</Thickness>
+  <Thickness x:Key="Media.SectionMargin">0,22,0,0</Thickness>
+  <Thickness x:Key="Media.RowMargin">0,6,0,0</Thickness>
+  <GridLength x:Key="Media.MainColumn">1.55*</GridLength>
+  <x:Double x:Key="Media.Gap">20</x:Double>
+  <!-- The album art, scaled up from a few pixels, tints the card: 42% strong, bleeding past the edges. -->
+  <x:Double x:Key="Media.TintOpacity">0.42</x:Double>
+  <Thickness x:Key="Media.TintBleed">-40</Thickness>
+  <x:Double x:Key="Media.ControlsGap">28</x:Double>
+  <x:Double x:Key="Media.ButtonSize">44</x:Double>
+  <x:Double x:Key="Icon.Media">26</x:Double>
+  <x:Double x:Key="Icon.Play">24</x:Double>
+  <x:Double x:Key="Icon.PlayStrokeThickness">3</x:Double>
+  <x:Double x:Key="Media.SeekBarHeight">5</x:Double>
+  <x:Double x:Key="Media.VolumeBarHeight">8</x:Double>
+  <!-- Bars are easy to grab: the hit area is taller than the bar itself. -->
+  <x:Double x:Key="Bar.HitHeight">20</x:Double>
+  <CornerRadius x:Key="Radius.Bar">4</CornerRadius>
+  <x:Double x:Key="Media.AppDotSize">9</x:Double>
+  <x:Double x:Key="Session.ArtSize">40</x:Double>
+  <Thickness x:Key="Session.RowPadding">10</Thickness>
+  <x:Double x:Key="Power.IconSize">58</x:Double>
+  <x:Double x:Key="Power.RingThickness">4</x:Double>
+  <x:Double x:Key="Icon.Power">24</x:Double>
+  <x:Double x:Key="Icon.Row">18</x:Double>
+  <!-- While a hold-to-confirm tile is held it takes its action's colour: 14% fill, 45% border. -->
+  <x:Double x:Key="Tone.TintOpacity">0.14</x:Double>
+  <x:Double x:Key="Tone.StrokeOpacity">0.45</x:Double>
+  <x:Double x:Key="Power.RingSize">80</x:Double>
+  <x:Double x:Key="Gauge.StrokeThickness">16</x:Double>
+  <x:Double x:Key="Gauge.SweepAngle">270</x:Double>
+  <x:Double x:Key="Sparkline.StrokeThickness">1.5</x:Double>
+  <x:Double x:Key="AppIcon.Size">30</x:Double>
+  <CornerRadius x:Key="Radius.AppIcon">8</CornerRadius>
+  <!-- Ask (chat) tab -->
+  <x:Double x:Key="Chat.Gap">14</x:Double>
+  <x:Double x:Key="Chat.UserMaxWidth">510</x:Double>
+  <x:Double x:Key="Chat.AnswerMaxWidth">640</x:Double>
+  <Thickness x:Key="Chat.UserPadding">15,11,15,11</Thickness>
+  <Thickness x:Key="Chat.AnswerPadding">16,14,16,12</Thickness>
+  <!-- Each bubble has one tight corner pointing at its author. -->
+  <CornerRadius x:Key="Radius.UserBubble">18,18,6,18</CornerRadius>
+  <CornerRadius x:Key="Radius.AnswerBubble">6,18,18,18</CornerRadius>
+  <x:Double x:Key="Chat.AvatarSize">30</x:Double>
+  <x:Double x:Key="Icon.Avatar">15</x:Double>
+  <Thickness x:Key="Chat.ListPadding">6,4,6,4</Thickness>
+  <CornerRadius x:Key="Radius.Composer">20</CornerRadius>
+  <Thickness x:Key="Composer.Padding">16,10,10,10</Thickness>
+  <x:Double x:Key="Composer.MaxInputHeight">96</x:Double>
+  <x:Double x:Key="SendButton.Size">36</x:Double>
+  <x:Double x:Key="Icon.Send">17</x:Double>
+  <x:Double x:Key="Icon.SendStrokeThickness">2.4</x:Double>
+  <x:Double x:Key="Chat.SourceMinWidth">130</x:Double>
+
+  <!-- Voice mode of the Ask tab: particles that gather and travel an infinity loop. -->
+  <x:Double x:Key="Voice.OrbWidth">460</x:Double>
+  <x:Double x:Key="Voice.OrbHeight">190</x:Double>
+  <x:Int32 x:Key="Voice.ParticleCount">72</x:Int32>
+  <!-- Size of a particle's sprite: a solid core with a soft halo around it. -->
+  <x:Double x:Key="Voice.ParticleMin">5</x:Double>
+  <x:Double x:Key="Voice.ParticleMax">17</x:Double>
+  <x:Double x:Key="Voice.LoopWidth">300</x:Double>
+  <x:Double x:Key="Voice.LoopSpread">7</x:Double>
+  <x:Double x:Key="Voice.GatherRadius">16</x:Double>
+  <!-- Share of the arrival spent flying in to the middle; the rest opens the loop. -->
+  <x:Double x:Key="Voice.GatherAt">0.58</x:Double>
+  <x:Double x:Key="Voice.IntroMs">1900</x:Double>
+  <x:Double x:Key="Voice.IntroStaggerMs">450</x:Double>
+  <x:Double x:Key="Voice.LoopMs">7000</x:Double>
+  <!-- How much the loop grows at full voice, and how quickly it follows. -->
+  <x:Double x:Key="Voice.Swell">0.22</x:Double>
+  <x:Double x:Key="Voice.SwellMs">180</x:Double>
+  <x:Double x:Key="Voice.CaptionMaxWidth">560</x:Double>
+  <x:Double x:Key="Settings.CaptionMaxWidth">430</x:Double>
+  <!-- Online wallpapers: the veil and ring over a tile while its photo downloads. -->
+  <x:Double x:Key="Wallpaper.BusyOpacity">0.6</x:Double>
+  <x:Double x:Key="Wallpaper.BusyRing">22</x:Double>
+  <x:Double x:Key="Wallpaper.StatusMaxWidth">320</x:Double>
+  <!-- Markdown inside an answer -->
+  <x:Double x:Key="Markdown.BlockGap">8</x:Double>
+  <x:Double x:Key="Markdown.H1Size">18</x:Double>
+  <x:Double x:Key="Markdown.H2Size">16</x:Double>
+  <x:Double x:Key="Markdown.ListIndent">18</x:Double>
+  <x:Double x:Key="Markdown.LineHeight">22</x:Double>
+  <x:Double x:Key="Markdown.CodeSize">12.5</x:Double>
+  <Thickness x:Key="Markdown.CodePadding">12,10,12,10</Thickness>
+  <x:Double x:Key="Markdown.QuoteOpacity">0.7</x:Double>
+  <!-- Settings page -->
+  <x:Double x:Key="Settings.RowGap">14</x:Double>
+  <x:Double x:Key="Settings.FieldWidth">260</x:Double>
+  <x:Double x:Key="Settings.PromptHeight">64</x:Double>
+  <!-- Speed tab -->
+  <GridLength x:Key="Speed.MainColumn">1.25*</GridLength>
+  <x:Double x:Key="Gauge.Size">290</x:Double>
+  <!-- The bottom of the circle is open, so the gauge takes less height than width. -->
+  <x:Double x:Key="Gauge.Height">260</x:Double>
+  <!-- A wider, faint arc under the value arc stands in for a glow. -->
+  <x:Double x:Key="Gauge.GlowThickness">30</x:Double>
+  <x:Double x:Key="Gauge.GlowOpacity">0.18</x:Double>
+  <Thickness x:Key="Gauge.CenterMargin">0,10,0,0</Thickness>
+  <Thickness x:Key="Speed.StatPadding">14,12,14,12</Thickness>
+  <x:Double x:Key="Speed.HistoryHeight">92</x:Double>
+  <x:Double x:Key="Speed.HistoryMinBar">6</x:Double>
+  <x:Double x:Key="Speed.HistoryBarRadius">6</x:Double>
+  <x:Double x:Key="Speed.PhaseDotSize">7</x:Double>
+  <!-- Style tab -->
+  <GridLength x:Key="Style.MainColumn">1.6*</GridLength>
+  <x:Double x:Key="Wallpaper.ThumbMinWidth">130</x:Double>
+  <x:Double x:Key="Wallpaper.ThumbHeight">92</x:Double>
+  <x:Int32 x:Key="Wallpaper.Columns">3</x:Int32>
+  <!-- Thumbnails are requested from Windows at this size (pixels), never decoded from the full picture. -->
+  <x:Double x:Key="Wallpaper.ThumbPixels">240</x:Double>
+  <CornerRadius x:Key="Radius.Thumb">12</CornerRadius>
+  <Thickness x:Key="Stroke.SelectedThickness">2</Thickness>
+  <Thickness x:Key="Wallpaper.BadgeMargin">0,0,8,8</Thickness>
+  <Thickness x:Key="Wallpaper.BadgePadding">8,2,8,3</Thickness>
+  <x:Double x:Key="Mode.CardHeight">96</x:Double>
+  <Thickness x:Key="Mode.CardPadding">10</Thickness>
+  <GridLength x:Key="Mode.PreviewGridHeight">44</GridLength>
+  <x:Double x:Key="Swatch.Size">34</x:Double>
+  <!-- The ring around the selected swatch: 2 px, 3 px away from it. -->
+  <x:Double x:Key="Swatch.RingSize">44</x:Double>
+  <x:Double x:Key="Swatch.RingThickness">2</x:Double>
+  <CornerRadius x:Key="Radius.Capsule44Ring">22</CornerRadius>
+  <!-- System tab -->
+  <x:Double x:Key="System.StatHeight">128</x:Double>
+  <!-- Lifts the small "%" onto the big number's baseline. -->
+  <Thickness x:Key="Stat.UnitMargin">0,0,0,5</Thickness>
+  <x:Double x:Key="Sparkline.Height">44</x:Double>
+  <Thickness x:Key="System.ListPadding">16,14,16,10</Thickness>
+  <CornerRadius x:Key="Radius.Row">12</CornerRadius>
+  <Thickness x:Key="Row.Padding">10,7,10,7</Thickness>
+  <!-- Rows reach 10 px into the tile's padding, so their hover surface lines up with the heading. -->
+  <Thickness x:Key="Row.Bleed">-10,0,-10,0</Thickness>
+  <x:Double x:Key="Row.Gap">10</x:Double>
+  <GridLength x:Key="Row.NameWidth">210</GridLength>
+  <GridLength x:Key="Row.ValueWidth">56</GridLength>
+  <GridLength x:Key="Row.MemoryWidth">70</GridLength>
+  <GridLength x:Key="Row.ActionWidth">82</GridLength>
+  <!-- Segmented control: a capsule well with 28 px segments. -->
+  <Thickness x:Key="Segments.Padding">3</Thickness>
+  <Thickness x:Key="Segment.Padding">14,0,14,0</Thickness>
+  <x:Double x:Key="Flyout.MaxWidth">260</x:Double>
+
+  <!-- ───────────── Motion ─────────────
+       *Ms values feed composition animations (code); the string forms feed Storyboards. -->
+  <x:Double x:Key="Motion.FastMs">120</x:Double>
+  <x:Double x:Key="Motion.NormalMs">220</x:Double>
+  <x:Double x:Key="Motion.SlowMs">320</x:Double>
+  <x:Double x:Key="Motion.PanelCloseMs">180</x:Double>
+  <x:Double x:Key="Motion.HoldToConfirmMs">1000</x:Double>
+  <x:Double x:Key="Motion.ToastDismissMs">3000</x:Double>
+  <x:String x:Key="Motion.Fast">0:0:0.12</x:String>
+  <x:String x:Key="Motion.Normal">0:0:0.22</x:String>
+  <x:String x:Key="Motion.Slow">0:0:0.32</x:String>
+  <!-- cubic-bezier(0.2, 0.9, 0.1, 1) — "spring-ish", used for everything. -->
+  <x:String x:Key="Motion.Easing">0.2,0.9,0.1,1</x:String>
+
+  <x:Double x:Key="Motion.PanelOpenScale">0.96</x:Double>
+  <x:Double x:Key="Motion.PanelOpenOffsetY">-8</x:Double>
+  <x:Double x:Key="Motion.TabSlideOffset">12</x:Double>
+  <x:Double x:Key="Motion.PressScale">0.95</x:Double>
+
+</ResourceDictionary>

@@ -1,0 +1,442 @@
+Snippet entfernen
+Dieses Snippet entfernen
+Als Administrator ausführen
+Apps, Dateien und Snippets suchen
+Apps, Dateien, Ordner, Snippets suchen…
+Snippets
+Hinzufügen
+Text-Snippet hinzufügen, z. B. @email
+Name des Snippets
+Text des Snippets
+Der Text, der eingefügt wird
+Abbrechen
+Snippet speichern
+Im Ordner anzeigen
+Favorit
+Verschieben
+KI fragen
+Füge deinen Gemini-API-Schlüssel hinzu
+Ein Schlüssel ist bei Google AI Studio kostenlos. Er wird verschlüsselt auf diesem PC gespeichert.
+Einstellungen öffnen
+Schlüssel holen
+Frag irgendetwas
+Zwischenablage zusammenfassen
+Diesen Fehler erklären
+Ins Hindi übersetzen
+Unterbrechen
+Neu starten
+Beenden
+Nachricht
+Frag irgendetwas…  (Umschalt+Eingabe für neue Zeile)
+Websuche
+Antworten mit der Google Suche stützen
+Neuer Chat
+Neuer Chat (Strg+L)
+Mit Gemini sprechen — nutzt dein Mikrofon, solange es an ist
+Zwischenablageverlauf durchsuchen
+Alle
+Text
+Bilder
+Links
+Code
+Optionen der Zwischenablage
+Der Zwischenablageverlauf ist aus
+Wenn er an ist, merkt sich AuraBar, was du kopierst — Text, Links, Code, Bilder — damit du es später wieder einfügen kannst. Es wird nur auf diesem PC verschlüsselt gespeichert. Was ein Passwortmanager als privat markiert, wird nie aufgezeichnet.
+Einschalten
+Kopiere etwas, dann erscheint es hier
+Kopiertes Bild
+Typ
+Größe
+Kopiert
+Einfügen
+Entfernen
+Kopieren
+Anheften
+Filter
+Tonausgabe
+Nachtmodus
+Dunkelmodus
+Mobiler Hotspot
+Lautstärke
+Helligkeit
+Nichts wird abgespielt
+Vorheriger Titel
+Nächster Titel
+Spulen
+Liste schließen
+Schließen (Esc)
+Schnell
+Desktop
+Downloads
+Dokumente
+Dateien auf einen Ordner ziehen zum Kopieren · Strg halten zum Verschieben
+Sperren
+1 s halten
+Energie sparen
+Ruhezustand
+Abmelden
+Neu starten
+Herunterfahren
+Später herunterfahren
+Timer starten
+Timer abbrechen
+Allgemein
+Mit Windows starten
+Bei der Anmeldung erscheinen nur das Tray-Symbol und die Notch
+Globaler Hotkey
+Globalen Hotkey ändern
+Klicken, dann die neue Kombination drücken
+Panel öffnen mit
+Dem zuletzt genutzten Tab
+Fragen
+Notch anzeigen
+Der kleine Tropfen am oberen Bildschirmrand
+Position der Notch
+Oben Mitte
+Oben rechts
+Uhrzeit in der Notch anzeigen
+Sonst ist sie nur ein kleiner Tropfen mit einem Punkt
+Notch im Vollbild ausblenden
+Spiele, Videos und Präsentationen
+KI (Gemini)
+API-Schlüssel
+Gemini-API-Schlüssel
+Schlüssel einfügen, um ihn zu speichern oder zu ersetzen
+Speichern
+Schlüssel testen
+Der Schlüssel wird für dein Windows-Konto verschlüsselt (DPAPI) und nie wieder angezeigt oder in Protokolle geschrieben. Kostenlos erhältlich unter aistudio.google.com/apikey.
+Modell
+Schlüssel testen, um seine Modelle aufzulisten, oder eine ID eingeben
+Standardmäßig im Web suchen
+Neue Chats starten mit aktivierter Google Suche
+Sprachmodell
+Wird von Sprache im Tab Fragen genutzt. Schlüssel testen, um die Live-Modelle aufzulisten, oder eine ID eingeben
+Stimme
+Die Stimme, mit der Gemini spricht. Wähle eine oder gib einen anderen Namen ein. Gilt ab dem nächsten Gespräch
+Aufwachen bei „Aura“
+Sag „Aura“, um zu sprechen; das Gespräch erscheint in der Notch. Das Mikrofon bleibt an, solange AuraBar läuft — das Wort wird auf diesem PC von Windows erkannt, und nichts wird an Gemini gesendet, bevor es gehört wurde.
+Aufwachen bei Aura
+Eigene Anweisungen
+Optional. Zum Beispiel: Antworte auf Deutsch, fasse dich kurz.
+Darstellung
+Design
+Wie Windows
+Hell
+Dunkel
+Bewegung reduzieren
+Animationen ausschalten, auch wenn Windows sie aktiviert hat
+Version
+Wetterdaten von Open-Meteo.com · Antworten von Google Gemini (dein eigener API-Schlüssel)
+Aktualisieren
+Protokollordner öffnen
+Dateispeicherort öffnen
+Task beenden…
+Task beenden
+CPU-Last
+Letzte 2 Min.
+GPU-Last
+Belegter Speicher
+Netzwerk
+Läuft seit
+Top-Apps ·
+Internetgeschwindigkeit
+Hintergrund
+Aktuell
+Keine Bilder gefunden — Ordner hinzufügen
+Anpassen
+Ordner hinzufügen
+Windows-Modus
+Heller Modus
+Ändert Windows selbst: Apps, Taskleiste und Start
+AuraBar-Akzent
+AuraBar-Design
+Erledigt / offen
+Löschen
+Wetter — Stadt ändern
+Stadt oder Einheit ändern
+Stadt für das Wetter
+Stadt
+z. B. Berlin
+Zwischen Celsius und Fahrenheit wechseln
+°C / °F wechseln
+Stadt speichern
+Diese Woche
+Diesen Termin löschen
+Termin hinzufügen
+Termin
+Name des Termins
+Uhrzeit
+Restzeit
+Zurücksetzen
+Die Notch zeigt den Countdown, während das Panel geschlossen ist
+Aufgaben
+Erledigte löschen
+Erledigt von allen
+Nichts zu tun — unten hinzufügen
+Neue Aufgabe
+Aufgabe hinzufügen…
+Aufgabe hinzufügen
+AuraBar — Panel öffnen
+Pause
+Fokus
+Antwort bereit
+Herunterfahren in
+Einstellungen
+Einstellungen (Strg+,)
+Denkt nach…
+Wiederholen
+Antwort kopieren
+Antwort neu generieren
+Neu generieren
+Öffnen
+Im Terminal öffnen
+In VS Code öffnen
+Pfad kopieren
+Umbenennen
+Farbe
+Nach links
+Nach rechts
+Lösen
+Ordner anheften
+oder hier ablegen
+Sprache
+Die Sprache von AuraBar selbst. Gemini antwortet in der Sprache, in der du schreibst oder sprichst
+Jetzt neu starten
+Favoriten und meistgenutzt
+Apps
+Anwendung
+Bester Treffer
+Dateien & Ordner
+Diese App kann von hier nicht als Administrator gestartet werden
+Windows konnte diese App nicht starten
+Windows konnte das nicht öffnen
+Gib dem Snippet einen Namen und etwas Text
+Stopp
+Senden
+Die Zwischenablage enthält keinen Text
+Der gespeicherte API-Schlüssel konnte auf diesem PC nicht gelesen werden. Gib ihn in den Einstellungen erneut ein.
+Ohne Websuche beantwortet — das Suchkontingent deines Schlüssels ist aufgebraucht, daher wurde die Websuche ausgeschaltet.
+Gemini hat eine leere Antwort geliefert. Versuch es noch einmal.
+Aufzeichnung: an
+Aufzeichnung: aus
+Suchen…
+Alles löschen
+Noch nichts kopiert
+Keine Treffer
+Link
+Bild
+Dateien
+Das konnte nicht kopiert werden
+Noch einmal klicken, um alles zu löschen
+Zwischenablageverlauf gelöscht
+„Kopiert“ in der Notch: an
+„Kopiert“ in der Notch: aus
+Windows hat den Modus nicht geändert
+Windows hat den Hotspot nicht umgeschaltet
+Einstellungen öffnen
+An
+Aus
+Kein Gerät
+WLAN-Netzwerke
+WLAN-Einstellungen
+Suche…
+WLAN ist aus
+Verbunden
+Gesichert
+Bluetooth-Geräte
+Bluetooth-Einstellungen
+Suche gekoppelte Geräte…
+Gekoppelt
+Soundeinstellungen
+Hier nicht umschaltbar — Soundeinstellungen werden geöffnet
+Windows-Einstellungen konnten nicht geöffnet werden
+Pfad kopiert
+Ordner angeheftet
+Die Dateien konnten nicht kopiert werden
+Dieser Ordner ist bereits angeheftet
+Der Herunterfahr-Timer konnte nicht gestartet werden
+Herunterfahr-Timer abgebrochen
+Der Herunterfahr-Timer konnte nicht abgebrochen werden
+„Mit Windows starten“ konnte nicht geändert werden
+Tasten drücken…
+Strg, Alt, Umschalt oder Win halten und eine Taste drücken. Esc bricht ab.
+Gespeichert.
+Prüfe…
+✓ Schlüssel funktioniert
+Kein Schlüssel gespeichert
+Der gespeicherte Schlüssel kann auf diesem PC nicht gelesen werden — gib ihn erneut ein
+Der Protokollordner konnte nicht geöffnet werden
+Hintergrund gesetzt
+Dieser Hintergrund konnte nicht gesetzt werden
+Die Anpassung konnte nicht geändert werden
+Der Windows-Modus konnte nicht geändert werden
+Füllen
+Strecken
+Zentrieren
+System
+Prozessor
+Keine GPU-Zähler
+Datenträger
+Der Dateispeicherort konnte nicht geöffnet werden
+Start
+Suche…
+Stadt festlegen
+Gib dem Termin einen Namen
+Gib eine Uhrzeit ein, z. B. 11:00 oder 2pm
+Keine anstehenden Termine
+Pausiert
+Bereit
+Fortsetzen
+Sprache beenden
+Ton an
+Stumm
+Verbinde…
+Füge deinen Gemini-API-Schlüssel in den Einstellungen hinzu.
+Das Mikrofon hat gestoppt. Prüfe, ob es noch angeschlossen ist.
+Spricht…  tippen zum Unterbrechen
+Stumm
+Hört zu…
+Die Sprachsitzung hat ihr Zeitlimit erreicht.
+warmes Gold
+Himmelblau
+frisches Grün
+Rosa
+sanftes Violett
+Das konnte nicht in die Zwischenablage gelegt werden
+Steuerung
+Heute
+System
+Ablage
+Ordner
+Energie
+Fertig.
+Die Fokuszeit ist um
+Sprache nicht verfügbar
+Verbinde
+Spricht
+Hört zu
+AuraBar öffnen
+Beenden
+Notch anzeigen
+Notch ausblenden
+Mit Windows starten: an
+Mit Windows starten: aus
+Suchen…
+Ordnername
+Hierher verschieben
+Ordner anheften
+Code kopieren
+Klar
+Überwiegend klar
+Teils bewölkt
+Bedeckt
+Nebel
+Nieselregen
+Regen
+Schnee
+Schauer
+Schneeschauer
+Gewitter
+Bewölkt
+Morgen
+Gestern
+Nicht verfügbar
+Der Gemini-API-Schlüssel wurde nicht akzeptiert. Prüfe ihn in den Einstellungen.
+Dieses Modell ist nicht verfügbar. Wähle in den Einstellungen ein anderes Modell.
+Dein API-Schlüssel hat kein kostenloses Kontingent für dieses Modell. Wähle in den Einstellungen ein anderes Modell („Schlüssel testen“ listet sie auf) oder aktiviere die Abrechnung für den Schlüssel.
+Das Kontingent deines API-Schlüssels für dieses Modell ist vorerst aufgebraucht. Versuch es später oder wähle in den Einstellungen ein anderes Modell.
+Im Moment zu viele Anfragen. Versuch es gleich noch einmal.
+Gemini hat gerade Probleme. Versuch es in Kürze noch einmal.
+Gemini ist nicht erreichbar. Prüfe deine Internetverbindung.
+Gemini hat zu lange für die Antwort gebraucht. Versuch es noch einmal oder wähle in den Einstellungen ein anderes Modell.
+Die Verbindung zu Gemini wurde unterbrochen. Versuch es noch einmal.
+Gemini hat zu lange für die Verbindung gebraucht. Versuch es noch einmal.
+Der Gemini-API-Schlüssel wurde für Sprache nicht akzeptiert. Prüfe ihn in den Einstellungen.
+Dieses Sprachmodell ist nicht verfügbar.
+Das Sprachkontingent deines Schlüssels ist vorerst aufgebraucht. Versuch es später.
+Die Verbindung zu Gemini wurde unterbrochen.
+Gemini hat die Sprachsitzung beendet. Versuch es in Kürze noch einmal.
+Gemini hat die Sprachsitzung beendet.
+Kein Mikrofon verfügbar. Schließe eines an und erlaube Desktop-Apps den Zugriff unter Windows-Einstellungen › Datenschutz › Mikrofon.
+Kein Tonausgabegerät verfügbar.
+hat sein Kontingent überschritten
+ist nicht verfügbar
+antwortet nicht
+ist ausgelastet
+KI fragen zu „{0}“
+Beantwortet von {0} — {1} {2} gerade.
+Beantwortet von {0} — {1} ist eben noch fehlgeschlagen.
+{0} Element durchsuchen…
+{0} Elemente durchsuchen…
+Verschlüsselt auf diesem PC gespeichert · nicht angeheftete Elemente werden nach {0} Tag gelöscht
+Verschlüsselt auf diesem PC gespeichert · nicht angeheftete Elemente werden nach {0} Tagen gelöscht
+Verschlüsselt auf diesem PC gespeichert · die neuesten {0} nicht angehefteten Elemente bleiben erhalten
+Verbinde mit {0}…
+{0} weitere laufen
+Windows hat {0} nicht umgeschaltet
+{0} Ordner angeheftet
+1 Element
+{0} Elemente
+{0} nach {1} verschoben
+{0} nach {1} kopiert
+{0} wird von einer anderen App verwendet. Wähle etwas anderes.
+✓ Schlüssel funktioniert — {0} Flash-Modelle verfügbar
+Gespeichert: {0}
+Dieser Hotkey ist nicht aktiv — vielleicht nutzt ihn eine andere App.
+{0} beenden? Nicht gespeicherte Arbeit geht verloren.
+Monitor {0}
+Hintergrund auf {0} gesetzt
+1 Thread
+{0} Threads
+{0} frei
+Datenträger {0}
+{0} beendet
+{0} konnte nicht beendet werden
+„{0}“ nicht gefunden
+Aktualisiere…
+Keine Verbindung
+{0} Minuten geschafft.
+Mach eine Pause.
+Nach {0} verschieben
+Nach {0} kopieren
+Weiter halten…
+1 Minute geschafft.
+Mo
+Di
+Mi
+Do
+Fr
+Sa
+So
+Jan
+Feb
+Mär
+Apr
+Mai
+Jun
+Jul
+Aug
+Sep
+Okt
+Nov
+Dez
+Test starten
+Erneut testen
+Server: {0}
+Teste Ping…
+Teste Download…
+Teste Upload…
+seit {0}
+Am {0}
+heute
+Nichts am {0}
+Dieser PC
+Online
+Mehr
+Fotos von Unsplash, über picsum.photos
+Lädt…
+Foto von {0}
+Online-Hintergrund
+Im Moment keine Online-Hintergründe
+Online-Hintergründe konnten nicht geladen werden. Prüfe deine Internetverbindung.
+Dieses Bild konnte nicht heruntergeladen werden

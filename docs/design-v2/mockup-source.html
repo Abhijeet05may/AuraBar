@@ -1,0 +1,286 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{
+  --glass: rgba(24,26,34,.58);
+  --tile: rgba(255,255,255,.07);
+  --tile-hi: rgba(255,255,255,.12);
+  --stroke: rgba(255,255,255,.12);
+  --stroke-soft: rgba(255,255,255,.07);
+  --t1:#F4F5F7; --t2:rgba(235,235,245,.62); --t3:rgba(235,235,245,.38);
+  --acc:#8B7CFF; --acc2:#5EE1F0; --good:#4ADE80; --warn:#FBBF24; --danger:#FF6B6B;
+  --r-s:10px; --r-m:16px; --r-l:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;font-family:"Inter","Segoe UI Variable",sans-serif;color:var(--t1);
+  -webkit-font-smoothing:antialiased;
+  background:
+   radial-gradient(900px 600px at 15% 20%, #3B2AA8 0%, transparent 60%),
+   radial-gradient(800px 700px at 85% 80%, #0E7490 0%, transparent 60%),
+   radial-gradient(700px 500px at 70% 10%, #9D2B6B 0%, transparent 55%),
+   radial-gradient(600px 600px at 30% 95%, #1E3A8A 0%, transparent 60%),
+   #0B1026;}
+/* taskbar */
+.taskbar{position:absolute;bottom:0;left:0;right:0;height:48px;background:rgba(20,22,30,.7);backdrop-filter:blur(30px);border-top:1px solid var(--stroke-soft);display:flex;align-items:center;justify-content:center;gap:10px}
+.taskbar i{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.14)}
+.taskbar i:first-child{background:linear-gradient(135deg,#60A5FA,#2563EB)}
+/* island */
+.island{position:absolute;left:50%;transform:translateX(-50%);top:14px;height:40px;padding:0 8px 0 6px;border-radius:999px;background:rgba(8,9,14,.88);
+  border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.island .art{width:28px;height:28px;border-radius:50%;background:conic-gradient(from 200deg,#F472B6,#8B5CF6,#22D3EE,#F472B6)}
+.island .ttl{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.island .ttl span{color:var(--t2);font-weight:500}
+.bars{display:flex;gap:2px;align-items:flex-end;height:14px;margin-right:6px}
+.bars b{width:3px;border-radius:2px;background:linear-gradient(var(--acc2),var(--acc))}
+.island .clock{color:var(--t2);font-weight:500;padding-left:8px;border-left:1px solid var(--stroke);font-variant-numeric:tabular-nums}
+/* panel */
+.panel{position:absolute;left:50%;transform:translateX(-50%);top:54px;width:860px;height:560px;border-radius:var(--r-l);
+  background:var(--glass);backdrop-filter:blur(40px) saturate(170%);border:1px solid var(--stroke);
+  box-shadow:0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);padding:16px 20px 20px;display:flex;flex-direction:column;gap:16px}
+.topbar{display:flex;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid var(--stroke-soft)}
+.tab{height:34px;min-width:38px;padding:0 10px;border-radius:999px;display:flex;align-items:center;gap:7px;color:var(--t2);font-size:13px;font-weight:600}
+.tab svg{width:17px;height:17px}
+.tab.on{background:rgba(255,255,255,.14);color:var(--t1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.tab.on svg{stroke:url(#g)}
+.tools{display:flex;gap:6px}
+.ib{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tile);border:1px solid var(--stroke-soft);color:var(--t2)}
+.ib svg{width:16px;height:16px}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.body{flex:1;min-height:0;display:grid;gap:12px}
+.tile{background:var(--tile);border:1px solid var(--stroke-soft);border-radius:var(--r-m);padding:16px;position:relative;overflow:hidden}
+.h{font-size:15px;font-weight:650}
+.cap{font-size:12px;color:var(--t2)}
+.cap3{font-size:11.5px;color:var(--t3)}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.btn{height:36px;padding:0 16px;border-radius:999px;background:linear-gradient(135deg,var(--acc),#6D5BFF);color:#fff;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(139,124,255,.35)}
+.chip{height:28px;padding:0 12px;border-radius:999px;background:var(--tile);border:1px solid var(--stroke-soft);font-size:12px;color:var(--t2);display:inline-flex;align-items:center;gap:6px;font-weight:550}
+.chip.on{background:rgba(139,124,255,.22);border-color:rgba(139,124,255,.5);color:var(--t1)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(0,0,0,.25);border:1px solid var(--stroke-soft)}
+.seg span{height:28px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--t2);display:flex;align-items:center}
+.seg span.on{background:rgba(255,255,255,.14);color:var(--t1)}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.note{position:absolute;font-size:12px;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 10px;max-width:220px;line-height:1.35}
+.note b{color:var(--acc2)}
+.label{position:absolute;left:28px;top:22px;font-size:13px;color:rgba(255,255,255,.75);font-weight:600}
+.label span{display:block;font-size:22px;color:#fff;font-weight:700;margin-bottom:2px}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#8B7CFF"/><stop offset="1" stop-color="#5EE1F0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B7CFF"/><stop offset="1" stop-color="#5EE1F0"/></linearGradient></defs></svg>
+<div id="root"></div>
+<div class="taskbar"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+const I={
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ music:'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+ speed:'<path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/>',
+ chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+ brush:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21a3 3 0 0 1 0-6h1.5"/>',
+ power:'<path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ pin:'<path d="M12 17v5"/><path d="M5 17h14l-2-4V6a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v7z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ prev:'<path d="M19 6v12L9 12z"/><path d="M5 5v14"/>',
+ next:'<path d="M5 6v12l10-6z"/><path d="M19 5v14"/>',
+ pause:'<path d="M9 5v14M15 5v14"/>',
+ vol:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ snow:'<path d="M12 2v20M4 7l16 10M20 7 4 17"/>',
+ logout:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>',
+ restart:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ up:'<path d="M12 19V5M6 11l6-6 6 6"/>', down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+ monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ wifi:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r=".8"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+ terminal:'<path d="M5 7l5 5-5 5M12 17h7"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+};
+const ic=(n,s='')=>`<svg viewBox="0 0 24 24" style="${s}">${I[n]}</svg>`;
+const TABS=[['folders','folder','Folders'],['chat','chat','Ask'],['media','music','Media'],['speed','speed','Speed'],['system','chip','System'],['style','brush','Style'],['power','power','Power']];
+const tab=new URLSearchParams(location.search).get('t')||'media';
+const bars=(n=4,on=true)=>`<div class="bars">${[8,14,6,11,9].slice(0,n).map(h=>`<b style="height:${on?h:3}px"></b>`).join('')}</div>`;
+/* Dewdrop notch: hangs from the top screen edge, concave shoulders, round drop bottom */
+function dewPath(w,h,s){const r=Math.min(w/2,h-s);const T=w+2*s;
+ return {T,s,d:`M0 0 L${T} 0 Q${T-s} 0 ${T-s} ${s} L${T-s} ${h-r} A${r} ${r} 0 0 1 ${T-s-r} ${h} L${s+r} ${h} A${r} ${r} 0 0 1 ${s} ${h-r} L${s} ${s} Q${s} 0 0 0 Z`};}
+function dew(w,h,inner,{s=14,top=0,abs=true,glow=''}={}){const p=dewPath(w,h,s);
+ return `<div class="dew" style="${abs?`position:absolute;left:50%;transform:translateX(-50%);top:${top}px;`:'position:relative;margin:0 auto;'}width:${p.T}px;height:${h}px">
+  <svg viewBox="0 0 ${p.T} ${h}" width="${p.T}" height="${h}" style="position:absolute;inset:0;stroke:none;overflow:visible;${glow?`filter:drop-shadow(0 4px 14px ${glow})`:'filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))'}"><path d="${p.d}" fill="#050507"/></svg>
+  <div style="position:absolute;left:${p.s}px;right:${p.s}px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:0 ${Math.min(h/2,14)}px;font-size:12.5px;font-weight:600">${inner}</div></div>`;}
+const NOTCH={
+ drop:()=>dew(36,32,`<i style="width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5EE1F0,#8B7CFF)"></i>`,{s:12}),
+ time:()=>dew(86,30,`<span style="font-variant-numeric:tabular-nums;color:#F4F5F7">20:47</span><i style="width:6px;height:6px;border-radius:50%;background:#8B7CFF"></i>`,{s:12}),
+ media:()=>dew(290,40,`<div style="width:22px;height:22px;border-radius:50%;flex:none;background:conic-gradient(from 200deg,#F472B6,#8B5CF6,#22D3EE,#F472B6)"></div><div class="ttl" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Kesariya <span style="color:var(--t2);font-weight:500">· Arijit Singh</span></div>${bars()}<span style="color:var(--t2);font-weight:500;font-variant-numeric:tabular-nums">20:47</span>`,{s:18}),
+ hover:()=>dew(360,58,`<div style="width:38px;height:38px;border-radius:10px;flex:none;background:conic-gradient(from 200deg,#F472B6,#8B5CF6,#22D3EE,#F472B6)"></div><div style="flex:1;min-width:0"><div style="font-size:13px">Kesariya</div><div class="cap3">Arijit Singh · Spotify</div><div class="bar" style="height:3px;margin-top:5px"><i style="width:38%;background:#fff"></i></div></div><div class="row" style="gap:12px">${ic('prev','width:15px;fill:#fff;stroke:#fff')}${ic('pause','width:16px;stroke:#fff;stroke-width:2.6')}${ic('next','width:15px;fill:#fff;stroke:#fff')}</div>`,{s:20}),
+ ai:()=>dew(270,38,`<div style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8B7CFF,#5EE1F0)">${ic('sparkle','width:11px;stroke:#fff;fill:#fff')}</div><span>Answer ready</span><span class="cap3" style="font-weight:500">Ctrl+Alt+Space</span>`,{s:18,glow:'rgba(139,124,255,.55)'}),
+ timer:()=>dew(210,38,`${ic('power','width:14px;color:#FF6B6B')}<span>Shut down in</span><span style="color:#FF6B6B;font-variant-numeric:tabular-nums">24:31</span>`,{s:18}),
+};
+const island=()=>NOTCH.media();
+const topbar=()=>`<div class="topbar"><div class="tabs">${TABS.map(([k,i,l])=>`<div class="tab ${k===tab?'on':''}">${ic(i)}${k===tab?l:''}</div>`).join('')}</div>
+<div class="tools"><div class="ib">${ic('search')}</div><div class="ib">${ic('gear')}</div></div></div>`;
+
+function spark(pts,w=200,h=44,col="url(#g2)"){const mx=Math.max(...pts),mn=0;const d=pts.map((p,i)=>`${(i/(pts.length-1)*w).toFixed(1)},${(h-(p-mn)/(mx-mn)*h*0.9-2).toFixed(1)}`).join(' ');
+ return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;stroke:none"><polygon points="0,${h} ${d} ${w},${h}" fill="rgba(139,124,255,.16)"/><polyline points="${d}" style="stroke:${col};stroke-width:1.8;fill:none"/></svg>`;}
+
+const V={};
+V.folders=()=>{
+ const f=[['Projects','D:\\Projects','#8B7CFF','142 items'],['College','D:\\Study\\Sem 6','#5EE1F0','58 items'],['Downloads','C:\\Users\\Abhi\\Downloads','#FBBF24','1,204 items'],['Design assets','E:\\Assets','#F472B6','376 items'],['Screenshots','Pictures\\Screenshots','#4ADE80','89 items'],['Client work','D:\\Freelance','#FB923C','23 items'],['Music','E:\\Music','#60A5FA','612 items']];
+ return `<div class="body" style="grid-template-columns:repeat(4,1fr);grid-auto-rows:168px;align-content:start">
+ ${f.map(([n,p,c,k],i)=>`<div class="tile" style="${i===0?'background:var(--tile-hi);border-color:var(--stroke)':''}">
+   <div class="row" style="align-items:flex-start"><div style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:${c}22;color:${c}">${ic('folder','width:22px;height:22px;fill:'+c+'33')}</div><div class="sp"></div>${i===0?`<div class="row" style="gap:4px"><div class="ib" style="width:28px;height:28px">${ic('terminal','width:14px')}</div><div class="ib" style="width:28px;height:28px">${ic('copy','width:13px')}</div></div>`:`<span class="cap3">${k}</span>`}</div>
+   <div style="margin-top:46px" class="h">${n}</div><div class="cap" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${p}</div></div>`).join('')}
+  <div class="tile" style="background:transparent;border:1.5px dashed rgba(255,255,255,.18);display:grid;place-items:center;text-align:center"><div><div style="color:var(--t2);margin:0 auto 6px;width:22px">${ic('plus','width:22px;height:22px')}</div><div class="cap">Pin a folder<br><span class="cap3">or drop one here</span></div></div></div>
+ </div>
+ <div class="row" style="gap:8px"><span class="cap3" style="margin-right:4px">Quick</span><span class="chip">${ic('monitor','width:13px')}Desktop</span><span class="chip">${ic('down','width:13px')}Downloads</span><span class="chip">${ic('folder','width:13px')}Documents</span><span class="sp"></span><span class="cap3">Drop files on a folder to copy · hold Ctrl to move</span></div>`;
+};
+V.chat=()=>`<div class="body" style="grid-template-rows:1fr auto">
+ <div style="display:flex;flex-direction:column;gap:14px;overflow:hidden;padding:4px 6px">
+  <div style="align-self:flex-end;max-width:62%;background:linear-gradient(135deg,rgba(139,124,255,.38),rgba(109,91,255,.28));border:1px solid rgba(139,124,255,.45);padding:11px 15px;border-radius:18px 18px 6px 18px;font-size:14px;line-height:1.45">Best budget mechanical keyboard under ₹4000 for coding?</div>
+  <div class="row" style="align-items:flex-start;gap:12px">
+   <div style="width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2))">${ic('sparkle','width:15px;stroke:#fff;fill:#fff')}</div>
+   <div class="tile" style="max-width:640px;padding:14px 16px;border-radius:6px 18px 18px 18px;font-size:14px;line-height:1.55">
+    For coding under ₹4000, three keyboards stand out:
+    <ul style="margin:8px 0 8px 18px;color:var(--t1)"><li><b>Keychron C1 / K2 (sale)</b> — hot-swap, Mac + Windows layouts</li><li><b>Cosmic Byte CB-GK-26</b> — cheapest with brown switches</li><li><b>Redragon Kumara K552</b> — tenkeyless, very durable</li></ul>
+    <span style="color:var(--t2)">Pick brown or red switches if you type long hours — quieter than blue.</span>
+    <div class="row" style="margin-top:12px;gap:6px;flex-wrap:wrap"><span class="chip" style="height:24px;font-size:11.5px">${ic('globe','width:12px')}amazon.in</span><span class="chip" style="height:24px;font-size:11.5px">${ic('globe','width:12px')}rtings.com</span><span class="chip" style="height:24px;font-size:11.5px">${ic('globe','width:12px')}reddit.com</span><span class="sp"></span><span class="cap3" style="display:flex;gap:10px">${ic('copy','width:14px')}${ic('restart','width:14px')}</span></div>
+   </div></div>
+ </div>
+ <div style="border-radius:20px;background:rgba(0,0,0,.28);border:1px solid var(--stroke);padding:10px 10px 10px 16px">
+  <div style="font-size:14px;color:var(--t3);padding:4px 0 12px">Ask anything… <span style="color:var(--t3);opacity:.6">(Shift+Enter for new line)</span></div>
+  <div class="row"><span class="chip on">${ic('globe','width:13px')}Search web</span><span class="chip">${ic('plus','width:13px')}Image</span><span class="chip">New chat</span><span class="sp"></span><span class="cap3">gemini-3.6-flash</span>
+  <div style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2))">${ic('up','width:17px;stroke:#fff;stroke-width:2.4')}</div></div>
+ </div></div>`;
+V.media=()=>`<div class="body" style="grid-template-columns:1.55fr 1fr">
+ <div class="tile" style="padding:0;display:flex;flex-direction:column">
+  <div style="position:absolute;inset:-40px;background:conic-gradient(from 200deg,#F472B6,#8B5CF6,#22D3EE,#F472B6);filter:blur(60px);opacity:.42"></div>
+  <div style="position:relative;padding:22px;display:flex;flex-direction:column;height:100%">
+   <div class="row"><span class="chip" style="background:rgba(0,0,0,.25)"><i style="width:9px;height:9px;border-radius:50%;background:#1DB954"></i>Spotify</span><span class="sp"></span><span class="cap">${ic('monitor','width:13px;vertical-align:-2px')} Speakers (Realtek)</span></div>
+   <div class="row" style="gap:20px;margin-top:22px;align-items:flex-end">
+    <div style="width:196px;height:196px;border-radius:18px;flex:none;background:conic-gradient(from 200deg,#F472B6,#8B5CF6,#22D3EE,#F472B6);box-shadow:0 20px 40px rgba(0,0,0,.4);position:relative"><div style="position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),transparent 50%)"></div></div>
+    <div style="padding-bottom:6px"><div class="cap" style="margin-bottom:6px">Now playing</div><div style="font-size:26px;font-weight:700;letter-spacing:-.02em">Kesariya</div><div style="font-size:15px;color:var(--t2);margin-top:3px">Arijit Singh · Brahmastra</div></div>
+   </div>
+   <div class="sp"></div>
+   <div class="bar" style="height:5px;margin-top:20px"><i style="width:38%;background:#fff"></i></div>
+   <div class="row cap3" style="margin-top:6px;font-variant-numeric:tabular-nums"><span>1:44</span><span class="sp"></span><span>-2:44</span></div>
+   <div class="row" style="justify-content:center;gap:28px;margin-top:6px">
+    ${ic('prev','width:26px;height:26px;fill:#fff;stroke:#fff')}
+    <div style="width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)">${ic('pause','width:24px;height:24px;stroke:#111;stroke-width:3')}</div>
+    ${ic('next','width:26px;height:26px;fill:#fff;stroke:#fff')}
+   </div>
+  </div></div>
+ <div style="display:grid;grid-template-rows:auto 1fr auto;gap:12px">
+  <div class="tile"><div class="row"><span class="h" style="font-size:13px">Volume</span><span class="sp"></span><span class="cap" style="font-variant-numeric:tabular-nums">64%</span></div>
+   <div class="row" style="margin-top:12px">${ic('vol','width:18px;color:var(--t2)')}<div class="bar" style="flex:1;height:8px"><i style="width:64%"></i></div></div></div>
+  <div class="tile"><div class="h" style="font-size:13px;margin-bottom:10px">Other sessions</div>
+   ${[['Lo-fi beats to study','YouTube · Chrome','#FF4E45',false],['Lecture 14 – OS','VLC media player','#FB923C',true]].map(([t,s,c,p])=>`<div class="row" style="padding:9px 8px;margin:0 -8px;border-radius:12px;${p?'':'background:rgba(255,255,255,.05)'}"><div style="width:38px;height:38px;border-radius:10px;background:${c};opacity:.85"></div><div style="min-width:0;flex:1"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t}</div><div class="cap3">${s}</div></div><div class="ib" style="width:30px;height:30px">${ic(p?'next':'pause','width:13px')}</div></div>`).join('')}</div>
+  <div class="tile" style="padding:12px 16px"><div class="row"><span class="cap">Also controls media in Chrome, Edge, Firefox & VLC</span></div></div>
+ </div></div>`;
+V.speed=()=>{
+ const R=118,c=2*Math.PI*R,arc=c*0.75,val=0.72;
+ return `<div class="body" style="grid-template-columns:1.25fr 1fr">
+ <div class="tile" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+  <div style="position:relative;width:290px;height:260px">
+   <svg viewBox="0 0 290 290" style="width:290px;height:290px;transform:rotate(135deg);stroke-width:16">
+    <circle cx="145" cy="145" r="${R}" stroke="rgba(255,255,255,.08)" stroke-dasharray="${arc} ${c}"/>
+    <circle cx="145" cy="145" r="${R}" stroke="url(#g2)" stroke-dasharray="${arc*val} ${c}" style="filter:drop-shadow(0 0 10px rgba(139,124,255,.6))"/></svg>
+   <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:10px">
+    <div class="cap" style="display:flex;gap:6px;align-items:center">${ic('down','width:13px;color:var(--acc2)')}Download</div>
+    <div style="font-size:58px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1">286.4</div>
+    <div class="cap">Mbps</div></div></div>
+  <div class="row" style="margin-top:4px"><span class="chip on" style="background:rgba(94,225,240,.15);border-color:rgba(94,225,240,.4)"><i style="width:7px;height:7px;border-radius:50%;background:var(--acc2)"></i>Testing upload…</span><span class="btn" style="background:rgba(255,255,255,.12);box-shadow:none">Cancel</span></div>
+ </div>
+ <div style="display:grid;grid-template-rows:auto auto 1fr;gap:12px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+   ${[['down','Download','286.4','Mbps','var(--acc2)'],['up','Upload','41.2','Mbps · live','var(--acc)'],['clock','Ping','8','ms','var(--good)'],['wifi','Jitter','1.4','ms','var(--warn)']].map(([i,l,v,u,c])=>`<div class="tile" style="padding:14px"><div class="cap" style="display:flex;gap:6px;align-items:center">${ic(i,'width:13px;color:'+c)}${l}</div><div style="font-size:26px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums">${v}<span class="cap" style="font-weight:500"> ${u}</span></div></div>`).join('')}
+  </div>
+  <div class="tile" style="padding:12px 14px"><div class="row">${ic('wifi','width:16px;color:var(--t2)')}<div><div style="font-size:13px;font-weight:600">Wi-Fi · Airtel_5G</div><div class="cap3">Server: Cloudflare, Mumbai</div></div></div></div>
+  <div class="tile"><div class="row"><span class="h" style="font-size:13px">Recent tests</span><span class="sp"></span><span class="cap3">Download</span></div>
+   <div style="display:flex;align-items:flex-end;gap:8px;height:92px;margin-top:12px">${[210,240,180,265,250,190,286].map((v,i)=>`<div style="flex:1;height:${v/3.1}px;border-radius:6px;background:${i===6?'linear-gradient(var(--acc2),var(--acc))':'rgba(255,255,255,.12)'}"></div>`).join('')}</div></div>
+ </div></div>`;};
+V.system=()=>{
+ const p=[['Google Chrome','14 processes','#4285F4','C',38,'2.1 GB'],['Visual Studio Code','9 processes','#22A6F2','V',22,'1.4 GB'],['Discord','6 processes','#5865F2','D',11,'612 MB'],['Spotify','5 processes','#1DB954','S',7,'388 MB'],['Windows Explorer','','#F2C94C','E',4,'142 MB'],['AuraBar','','#8B7CFF','A',0.4,'48 MB']];
+ return `<div class="body" style="grid-template-rows:auto 1fr">
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+  ${[['CPU','34','%','Ryzen 5 5600H · 12 threads',[20,25,22,40,35,30,45,38,33,28,36,34,40,31,34]],['Memory','62','%','9.9 of 16 GB',[55,56,58,57,60,61,60,62,63,61,62,62,61,62,62]],['GPU','18','%','RTX 3050 · 1.1 GB VRAM',[5,8,6,12,20,15,10,25,18,14,22,16,18,20,18]]].map(([l,v,u,s,pts])=>`<div class="tile" style="padding:14px 16px 0"><div class="row"><span class="cap">${l}</span><span class="sp"></span><span class="cap3">${s}</span></div><div class="big" style="margin-top:2px">${v}<span style="font-size:18px;color:var(--t2)">${u}</span></div><div style="margin:4px -16px 0">${spark(pts,240,46)}</div></div>`).join('')}
+ </div>
+ <div class="tile" style="padding:14px 16px">
+  <div class="row" style="margin-bottom:8px"><span class="h">Top apps</span><span class="cap3" style="margin-left:4px">updates every 2 s while open</span><span class="sp"></span><div class="seg"><span class="on">CPU</span><span>Memory</span><span>GPU</span></div></div>
+  ${p.map(([n,s,c,l,v,m],i)=>`<div class="row" style="padding:7px 10px;margin:0 -10px;border-radius:12px;${i===0?'background:rgba(255,255,255,.07)':''}">
+    <div style="width:30px;height:30px;border-radius:8px;background:${c};display:grid;place-items:center;font-weight:700;font-size:13px">${l}</div>
+    <div style="width:210px"><div style="font-size:13.5px;font-weight:600">${n}</div><div class="cap3">${s||'1 process'}</div></div>
+    <div class="bar" style="flex:1"><i style="width:${Math.max(v*2,1.5)}%"></i></div>
+    <div style="width:56px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums;font-size:13.5px">${v}%</div>
+    <div class="cap" style="width:70px;text-align:right;font-variant-numeric:tabular-nums">${m}</div>
+    ${i===0?`<span class="chip" style="height:28px;color:var(--danger);border-color:rgba(255,107,107,.35)">End task</span>`:`<span style="width:82px"></span>`}
+   </div>`).join('')}
+ </div></div>`;};
+V.style=()=>{
+ const w=['radial-gradient(at 20% 30%,#3B2AA8,transparent 60%),radial-gradient(at 80% 80%,#0E7490,transparent 60%),#0B1026','linear-gradient(160deg,#F97316,#DB2777 50%,#4C1D95)','linear-gradient(180deg,#0EA5E9,#1E3A8A)','radial-gradient(at 50% 120%,#22C55E,transparent 60%),#052E16','linear-gradient(135deg,#FDE68A,#F472B6)','linear-gradient(200deg,#111827,#374151 60%,#9CA3AF)','radial-gradient(at 30% 20%,#F0ABFC,transparent 50%),linear-gradient(#312E81,#0F172A)','linear-gradient(120deg,#14B8A6,#0F766E 50%,#134E4A)'];
+ return `<div class="body" style="grid-template-columns:1.6fr 1fr">
+ <div class="tile"><div class="row" style="margin-bottom:12px"><span class="h">Wallpaper</span><span class="sp"></span><span class="chip on">${ic('monitor','width:13px')}Monitor 1</span><span class="chip">Monitor 2</span><span class="chip">All</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${w.map((b,i)=>`<div style="aspect-ratio:16/10;border-radius:12px;background:${b};${i===0?'outline:2.5px solid var(--acc2);outline-offset:2px':''};position:relative">${i===0?`<span style="position:absolute;right:6px;bottom:6px;font-size:10.5px;font-weight:600;background:rgba(0,0,0,.5);padding:3px 7px;border-radius:99px">Current</span>`:''}</div>`).join('')}
+   <div style="aspect-ratio:16/10;border-radius:12px;border:1.5px dashed rgba(255,255,255,.2);display:grid;place-items:center" class="cap">${ic('plus','width:18px')}</div></div>
+  <div class="row" style="margin-top:14px"><span class="cap">Fit</span><div class="seg"><span class="on">Fill</span><span>Fit</span><span>Span</span><span>Center</span></div><span class="sp"></span><span class="chip">${ic('clock','width:13px')}Shuffle every 30 min</span></div></div>
+ <div style="display:grid;grid-template-rows:auto auto 1fr;gap:12px">
+  <div class="tile"><div class="h" style="font-size:13px;margin-bottom:12px">Windows mode</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div style="border-radius:12px;padding:10px;background:#F3F4F6;color:#111;border:2px solid transparent"><div style="height:44px;border-radius:7px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)"></div><div class="row" style="margin-top:8px;font-size:12.5px;font-weight:600;gap:6px">${ic('sun','width:14px')}Light</div></div>
+    <div style="border-radius:12px;padding:10px;background:#1F2230;border:2px solid var(--acc2)"><div style="height:44px;border-radius:7px;background:#2D3142"></div><div class="row" style="margin-top:8px;font-size:12.5px;font-weight:600;gap:6px">${ic('moon','width:14px')}Dark</div></div></div>
+   <div class="row" style="margin-top:12px"><span class="cap">Switch automatically at sunset</span><span class="sp"></span><div style="width:38px;height:22px;border-radius:99px;background:var(--acc);position:relative"><i style="position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></i></div></div></div>
+  <div class="tile"><div class="h" style="font-size:13px;margin-bottom:12px">AuraBar accent</div>
+   <div class="row" style="gap:12px">${[['#8B7CFF','#5EE1F0'],['#FF7A59','#FF3D7F'],['#10B981','#A3E635'],['#3B82F6','#06B6D4'],['#E5E7EB','#9CA3AF']].map(([a,b],i)=>`<div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,${a},${b});${i===0?'outline:2px solid #fff;outline-offset:3px':''}"></div>`).join('')}</div>
+   <div class="cap3" style="margin-top:10px">Aurora · violet to cyan</div></div>
+  <div class="tile" style="display:flex;align-items:center;gap:12px"><div style="width:52px;height:34px;border-radius:8px;background:linear-gradient(180deg,#38BDF8,#1E3A8A)"></div><div><div style="font-size:13px;font-weight:600">Bing image of the day</div><div class="cap3">Set as wallpaper daily</div></div><span class="sp"></span><div style="width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.18);position:relative"><i style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff"></i></div></div>
+ </div></div>`;};
+V.power=()=>{
+ const t=[['lock','Lock','Win + L','var(--t1)',0],['moon','Sleep','Hold 1 s','var(--acc)',0],['snow','Hibernate','Hold 1 s','var(--acc2)',0],['logout','Sign out','Hold 1 s','var(--warn)',0],['restart','Restart','Hold 1 s','var(--warn)',0],['power','Shut down','Keep holding…','var(--danger)',0.62]];
+ return `<div class="body" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr auto">
+ ${t.map(([i,l,s,c,p])=>{const R=34,C=2*Math.PI*R;return `<div class="tile" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;${p?'background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.45)':''}">
+   <div style="position:relative;width:80px;height:80px;display:grid;place-items:center">
+    <svg viewBox="0 0 80 80" style="position:absolute;inset:0;transform:rotate(-90deg);stroke-width:4"><circle cx="40" cy="40" r="${R}" stroke="rgba(255,255,255,.08)"/>${p?`<circle cx="40" cy="40" r="${R}" stroke="var(--danger)" stroke-dasharray="${C*p} ${C}"/>`:''}</svg>
+    <div style="width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:${c}">${ic(i,'width:24px;height:24px')}</div></div>
+   <div class="h">${l}</div><div class="cap3" style="${p?'color:var(--danger)':''}">${s}</div></div>`}).join('')}
+ <div class="tile" style="grid-column:1/-1;padding:12px 16px"><div class="row">${ic('clock','width:18px;color:var(--t2)')}<span style="font-size:13.5px;font-weight:600">Shut down later</span><span class="sp"></span><span class="chip">15 min</span><span class="chip on">30 min</span><span class="chip">1 hr</span><span class="chip">Custom</span><span class="btn">Start timer</span></div></div>
+ </div>`;};
+
+const notes={
+ media:[[1180,90,'<b>Dynamic Island</b> — art, title, live bars, clock. Panel grows out of it.'],[1180,330,'<b>Blurred album colors</b> tint the card. Big white play button.']],
+ folders:[[1180,170,'<b>Tiles, not a list</b> — color-coded folder, path, count. Hover shows Terminal / Copy path.']],
+ chat:[[1180,170,'<b>Answer card</b> with source chips (Google Search grounding). Composer is a floating capsule.']],
+ speed:[[1180,170,'<b>Gradient arc gauge</b> with glow, live phase chip, history bars.']],
+ system:[[1180,170,'<b>Sparklines</b> per resource. Rows grouped by app; End task only on hover.']],
+ style:[[1180,170,'<b>Visual pickers</b> — thumbnails, light/dark previews, accent swatches.']],
+ power:[[1180,170,'<b>Hold-to-confirm ring</b> fills around the icon; release early = cancel.']],
+};
+notes.media[0]=[1180,16,'<b>Dewdrop notch</b> — hangs from the top screen edge with curved shoulders. Art, title, live bars, clock.'];
+if(tab==='notch'){
+ const S=[['drop','Idle (minimal)','Just a small drop with an accent dot. Default when nothing is happening.'],
+  ['time','Idle with clock','Optional setting: show time inside the drop.'],
+  ['media','Media playing','Drop stretches sideways: round art, title, live bars, time.'],
+  ['hover','Hover while playing','Drop grows down: art, progress, prev / pause / next. Click opens the panel.'],
+  ['ai','Answer ready','Chat answer finished while the panel was closed. Soft accent glow, one pulse.'],
+  ['timer','Shutdown timer','Countdown from the Power tab. Click to cancel.']];
+ document.getElementById('root').innerHTML=`<div class="label"><span>AuraBar — Dewdrop notch</span>All notch states · always attached to the top edge of the screen</div>
+ <div style="position:absolute;left:28px;right:28px;top:96px;bottom:60px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+ ${S.map(([k,t,d])=>`<div><div style="height:150px;border-radius:14px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.14);
+   background:radial-gradient(500px 300px at 20% 30%,#3B2AA8,transparent 60%),radial-gradient(500px 300px at 85% 90%,#0E7490,transparent 60%),radial-gradient(400px 200px at 70% 0%,#9D2B6B,transparent 60%),#0B1026">${NOTCH[k]()}</div>
+   <div style="margin-top:8px;font-size:14px;font-weight:650">${t}</div><div class="cap" style="margin-top:2px">${d}</div></div>`).join('')}
+ </div>
+ <div class="note" style="right:28px;top:22px;max-width:420px"><b>Shape</b>: flat top joined to the screen edge, concave shoulders (radius 12–20), straight sides, fully round bottom. Fill #050507, soft shadow. Width and height animate between states (spring, 280 ms).</div>`;
+ document.querySelector('.taskbar').style.display='none';
+} else {
+document.getElementById('root').innerHTML = island() + `<div class="panel">${topbar()}${V[tab]()}</div>` +
+ `<div class="label"><span>AuraBar — ${TABS.find(x=>x[0]===tab)[2]}</span>Design v2 · Dewdrop notch · dark</div>` +
+ (notes[tab]||[]).map(([x,y,t])=>`<div class="note" style="left:${x}px;top:${y}px">${t}</div>`).join('');
+}
+</script></body></html>

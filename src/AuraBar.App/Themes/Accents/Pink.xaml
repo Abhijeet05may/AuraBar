@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Accent theme: Pink. Every accent dictionary defines the same Accent.* keys. -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Default">
+      <Color x:Key="Accent.Color">#FFF07FB0</Color>
+      <Color x:Key="Accent2.Color">#FFF6A9CB</Color>
+      <Color x:Key="Accent.OnColor">#FF2A0B19</Color>
+      <Color x:Key="Accent.DarkColor">#FF3A1F2B</Color>
+      <SolidColorBrush x:Key="Accent.Brush" Color="{StaticResource Accent.Color}" />
+      <SolidColorBrush x:Key="Accent2.Brush" Color="{StaticResource Accent2.Color}" />
+      <SolidColorBrush x:Key="Accent.LightBrush" Color="{StaticResource Accent2.Color}" />
+      <SolidColorBrush x:Key="Accent.DarkBrush" Color="{StaticResource Accent.DarkColor}" />
+      <SolidColorBrush x:Key="Accent.OnBrush" Color="{StaticResource Accent.OnColor}" />
+      <SolidColorBrush x:Key="Accent.TintBrush" Color="{StaticResource Accent.Color}" Opacity="0.16" />
+      <SolidColorBrush x:Key="Accent.TintStrokeBrush" Color="{StaticResource Accent.Color}" Opacity="0.5" />
+      <!-- v3 fills are solid; the key stays a gradient brush for the controls that still use it. -->
+      <LinearGradientBrush x:Key="Accent.GradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="{StaticResource Accent.Color}" />
+        <GradientStop Offset="1" Color="{StaticResource Accent.Color}" />
+      </LinearGradientBrush>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="Accent.Color">#FFF07FB0</Color>
+      <Color x:Key="Accent2.Color">#FFA8386B</Color>
+      <Color x:Key="Accent.OnColor">#FF2A0B19</Color>
+      <Color x:Key="Accent.DarkColor">#FFF6A9CB</Color>
+      <SolidColorBrush x:Key="Accent.Brush" Color="{StaticResource Accent.Color}" />
+      <SolidColorBrush x:Key="Accent2.Brush" Color="{StaticResource Accent2.Color}" />
+      <SolidColorBrush x:Key="Accent.LightBrush" Color="{StaticResource Accent2.Color}" />
+      <SolidColorBrush x:Key="Accent.DarkBrush" Color="{StaticResource Accent.DarkColor}" />
+      <SolidColorBrush x:Key="Accent.OnBrush" Color="{StaticResource Accent.OnColor}" />
+      <SolidColorBrush x:Key="Accent.TintBrush" Color="{StaticResource Accent.Color}" Opacity="0.16" />
+      <SolidColorBrush x:Key="Accent.TintStrokeBrush" Color="{StaticResource Accent.Color}" Opacity="0.5" />
+      <!-- v3 fills are solid; the key stays a gradient brush for the controls that still use it. -->
+      <LinearGradientBrush x:Key="Accent.GradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="{StaticResource Accent.Color}" />
+        <GradientStop Offset="1" Color="{StaticResource Accent.Color}" />
+      </LinearGradientBrush>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="HighContrast">
+      <StaticResource x:Key="Accent.Color" ResourceKey="SystemColorHighlightColor" />
+      <StaticResource x:Key="Accent2.Color" ResourceKey="SystemColorHighlightColor" />
+      <StaticResource x:Key="Accent.OnColor" ResourceKey="SystemColorHighlightTextColor" />
+      <StaticResource x:Key="Accent.DarkColor" ResourceKey="SystemColorWindowColor" />
+      <SolidColorBrush x:Key="Accent.Brush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="Accent2.Brush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="Accent.LightBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="Accent.DarkBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="Accent.OnBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+      <SolidColorBrush x:Key="Accent.TintBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="Accent.TintStrokeBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="Accent.GradientBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

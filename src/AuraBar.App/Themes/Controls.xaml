@@ -1,0 +1,994 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Styles for AuraBar's own controls (design v2). Every value comes from Tokens.xaml / the accent dictionary. -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:AuraBar.App.Controls">
+
+  <!-- A line icon on the 24 × 24 grid; pick it with controls:Icon.Kind and size it with a Viewbox. -->
+  <Style x:Key="IconPathStyle" TargetType="Path">
+    <Setter Property="Width" Value="{StaticResource Icon.Grid}" />
+    <Setter Property="Height" Value="{StaticResource Icon.Grid}" />
+    <Setter Property="StrokeThickness" Value="{StaticResource Icon.StrokeThickness}" />
+    <Setter Property="StrokeStartLineCap" Value="Round" />
+    <Setter Property="StrokeEndLineCap" Value="Round" />
+    <Setter Property="StrokeLineJoin" Value="Round" />
+  </Style>
+
+  <!-- Tile: the rounded surface all page content sits in. -->
+  <Style x:Key="TileStyle" TargetType="Border">
+    <Setter Property="Background" Value="{ThemeResource Surface.TileBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource Stroke.SubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thickness}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Medium}" />
+    <Setter Property="Padding" Value="{StaticResource Tile.Padding}" />
+  </Style>
+
+  <!-- A tile you can click: hover lifts it to the highlighted tile look. -->
+  <Style x:Key="TileButtonStyle" TargetType="Button">
+    <Setter Property="Background" Value="{ThemeResource Surface.TileBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource Stroke.SubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thickness}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Medium}" />
+    <Setter Property="Padding" Value="{StaticResource Tile.Padding}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid
+              x:Name="RootGrid"
+              Padding="{TemplateBinding Padding}"
+              Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.TileHoverBrush}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource Stroke.PanelBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.ThumbBrush}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource Stroke.PanelBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                Content="{TemplateBinding Content}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- An "add" tile: transparent with a dashed outline. -->
+  <Style x:Key="DashedTileButtonStyle" TargetType="Button">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Medium}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid Background="Transparent">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Outline.Fill" Value="{ThemeResource Surface.TileBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Outline.Fill" Value="{ThemeResource Surface.TileHoverBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Rectangle
+                x:Name="Outline"
+                Fill="Transparent"
+                RadiusX="{StaticResource Radius.MediumValue}"
+                RadiusY="{StaticResource Radius.MediumValue}"
+                Stroke="{ThemeResource Stroke.DashedBrush}"
+                StrokeDashArray="4,3"
+                StrokeThickness="{StaticResource Stroke.DashedThickness}" />
+            <ContentPresenter
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="{TemplateBinding Content}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--
+    One tab in the centred text tab bar. Content = the label.
+    Unchecked: secondary text. Checked: the accent's light tone; the tinted pill behind it is drawn
+    (and slid between tabs) by ShellWindow, so the tab itself stays transparent when checked.
+  -->
+  <Style x:Key="TabItemStyle" TargetType="RadioButton">
+    <Setter Property="Height" Value="{StaticResource Tab.Height}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource Tab.Padding}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule30}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid
+              x:Name="RootGrid"
+              Padding="{TemplateBinding Padding}"
+              Background="Transparent"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <!-- Hover and press only touch the background: the label's colour belongs to
+                     CheckStates, and two state groups must not fight over one property. -->
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.TileBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.TileHoverBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CheckStates">
+                <VisualState x:Name="Unchecked" />
+                <VisualState x:Name="Indeterminate" />
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="Label.Foreground" Value="{ThemeResource Accent.LightBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock
+                x:Name="Label"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{ThemeResource Text.SecondaryBrush}"
+                Style="{StaticResource Type.Label}"
+                Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- A bare icon button that only gains a soft round background on hover (the Settings gear in
+       the tab row, the notch's media buttons). Content = the icon element. -->
+  <Style x:Key="BareIconButtonStyle" TargetType="Button">
+    <Setter Property="Width" Value="{StaticResource Notch.ButtonSize}" />
+    <Setter Property="Height" Value="{StaticResource Notch.ButtonSize}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{StaticResource Notch.ButtonRadius}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid
+              x:Name="RootGrid"
+              Background="Transparent"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.TileHoverBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.ThumbBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="{StaticResource Opacity.Disabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="{TemplateBinding Content}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Round icon-only button (Search, Settings): 34 px circle. Content = icon name; FontSize = icon size.
+       Needs AutomationProperties.Name + a tooltip. -->
+  <Style x:Key="RoundIconButtonStyle" TargetType="Button">
+    <Setter Property="Width" Value="{StaticResource RoundButton.Size}" />
+    <Setter Property="Height" Value="{StaticResource RoundButton.Size}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FontSize" Value="{StaticResource Icon.Small}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule34}" />
+    <Setter Property="Background" Value="{ThemeResource Surface.TileBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource Stroke.SubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thickness}" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.SecondaryBrush}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid
+              x:Name="RootGrid"
+              Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.TileHoverBrush}" />
+                    <Setter Target="Glyph.Stroke" Value="{ThemeResource Text.PrimaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.ThumbBrush}" />
+                    <Setter Target="Glyph.Stroke" Value="{ThemeResource Text.PrimaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Glyph.Stroke" Value="{ThemeResource Text.TertiaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Viewbox
+                Width="{TemplateBinding FontSize}"
+                Height="{TemplateBinding FontSize}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+              <Path
+                  x:Name="Glyph"
+                  controls:Icon.Kind="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                  Stroke="{TemplateBinding Foreground}"
+                  Style="{StaticResource IconPathStyle}" />
+            </Viewbox>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- The 28 px version used inside tiles (Terminal, Copy path). -->
+  <Style x:Key="MiniIconButtonStyle" TargetType="Button" BasedOn="{StaticResource RoundIconButtonStyle}">
+    <Setter Property="Width" Value="{StaticResource MiniButton.Size}" />
+    <Setter Property="Height" Value="{StaticResource MiniButton.Size}" />
+    <Setter Property="FontSize" Value="{StaticResource Icon.Mini}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule28}" />
+    <Setter Property="Background" Value="{ThemeResource Surface.TileHoverBrush}" />
+  </Style>
+
+  <!-- Chip: 28 px capsule with an icon (Tag = icon name) and a label (Content). -->
+  <Style x:Key="ChipButtonStyle" TargetType="Button">
+    <Setter Property="Height" Value="{StaticResource Chip.Height}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource Chip.Padding}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule28}" />
+    <Setter Property="Background" Value="{ThemeResource Surface.TileBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource Stroke.SubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thickness}" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.SecondaryBrush}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid
+              x:Name="RootGrid"
+              Padding="{TemplateBinding Padding}"
+              Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.TileHoverBrush}" />
+                    <Setter Target="Glyph.Stroke" Value="{ThemeResource Text.PrimaryBrush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.ThumbBrush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <StackPanel
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="{StaticResource Chip.Gap}">
+              <Viewbox
+                  Width="{StaticResource Icon.Chip}"
+                  Height="{StaticResource Icon.Chip}"
+                  VerticalAlignment="Center">
+                <Path
+                    x:Name="Glyph"
+                    controls:Icon.Kind="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                    Stroke="{TemplateBinding Foreground}"
+                    Style="{StaticResource IconPathStyle}" />
+              </Viewbox>
+              <TextBlock
+                  x:Name="Label"
+                  VerticalAlignment="Center"
+                  FontFamily="{StaticResource Font.Text}"
+                  FontSize="{StaticResource Type.CaptionSize}"
+                  FontWeight="SemiBold"
+                  Foreground="{TemplateBinding Foreground}"
+                  Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
+            </StackPanel>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- A chip that is one choice out of a few (RadioButton): selected = accent tint + accent outline. -->
+  <Style x:Key="ChipChoiceStyle" TargetType="RadioButton">
+    <Setter Property="Height" Value="{StaticResource Chip.Height}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource Chip.Padding}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule28}" />
+    <Setter Property="Background" Value="{ThemeResource Surface.TileBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource Stroke.SubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thickness}" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.SecondaryBrush}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid
+              x:Name="RootGrid"
+              Padding="{TemplateBinding Padding}"
+              Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <!-- Hover only changes the label, selection only the surface: no shared property. -->
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Label.Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Label.Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CheckStates">
+                <VisualState x:Name="Unchecked" />
+                <VisualState x:Name="Indeterminate" />
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Accent.TintBrush}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource Accent.TintStrokeBrush}" />
+                    <Setter Target="Label.FontWeight" Value="Bold" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock
+                x:Name="Label"
+                VerticalAlignment="Center"
+                FontFamily="{StaticResource Font.Text}"
+                FontSize="{StaticResource Type.CaptionSize}"
+                FontWeight="SemiBold"
+                Foreground="{TemplateBinding Foreground}"
+                Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Pieces of rendered Markdown (created in code by MarkdownView). -->
+  <Style x:Key="CodeBlockStyle" TargetType="Border">
+    <Setter Property="Background" Value="{ThemeResource Surface.WellBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource Stroke.SubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thickness}" />
+  </Style>
+  <Style x:Key="RuleStyle" TargetType="Border">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="{ThemeResource Stroke.PanelBrush}" />
+  </Style>
+
+  <!-- A chip that switches something on and off (ToggleButton): Tag = icon name, Content = label.
+       On = accent tint + accent outline. ToggleButton keeps all its states in one group. -->
+  <Style x:Key="ChipToggleStyle" TargetType="ToggleButton">
+    <Setter Property="Height" Value="{StaticResource Chip.Height}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource Chip.Padding}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule28}" />
+    <Setter Property="Background" Value="{ThemeResource Surface.TileBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource Stroke.SubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thickness}" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.SecondaryBrush}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Grid
+              x:Name="RootGrid"
+              Padding="{TemplateBinding Padding}"
+              Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.TileHoverBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.ThumbBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Accent.TintBrush}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource Accent.TintStrokeBrush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+                    <Setter Target="Glyph.Stroke" Value="{ThemeResource Text.PrimaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Accent.TintBrush}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource Accent.Brush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+                    <Setter Target="Glyph.Stroke" Value="{ThemeResource Text.PrimaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Accent.TintBrush}" />
+                    <Setter Target="RootGrid.BorderBrush" Value="{ThemeResource Accent.TintStrokeBrush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+                    <Setter Target="Glyph.Stroke" Value="{ThemeResource Text.PrimaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedDisabled" />
+                <VisualState x:Name="Indeterminate" />
+                <VisualState x:Name="IndeterminatePointerOver" />
+                <VisualState x:Name="IndeterminatePressed" />
+                <VisualState x:Name="IndeterminateDisabled" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <StackPanel
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="{StaticResource Chip.Gap}">
+              <Viewbox
+                  Width="{StaticResource Icon.Chip}"
+                  Height="{StaticResource Icon.Chip}"
+                  VerticalAlignment="Center">
+                <Path
+                    x:Name="Glyph"
+                    controls:Icon.Kind="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                    Stroke="{TemplateBinding Foreground}"
+                    Style="{StaticResource IconPathStyle}" />
+              </Viewbox>
+              <TextBlock
+                  x:Name="Label"
+                  VerticalAlignment="Center"
+                  FontFamily="{StaticResource Font.Text}"
+                  FontSize="{StaticResource Type.CaptionSize}"
+                  FontWeight="SemiBold"
+                  Foreground="{TemplateBinding Foreground}"
+                  Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
+            </StackPanel>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- One segment of a segmented control (RadioButton) — put several in a SegmentsWellStyle border. -->
+  <Style x:Key="SegmentStyle" TargetType="RadioButton">
+    <Setter Property="Height" Value="{StaticResource Chip.Height}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource Segment.Padding}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule28}" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.SecondaryBrush}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid
+              x:Name="RootGrid"
+              Padding="{TemplateBinding Padding}"
+              Background="Transparent"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CheckStates">
+                <VisualState x:Name="Unchecked" />
+                <VisualState x:Name="Indeterminate" />
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.ThumbBrush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock
+                x:Name="Label"
+                VerticalAlignment="Center"
+                FontFamily="{StaticResource Font.Text}"
+                FontSize="{StaticResource Type.CaptionSize}"
+                FontWeight="SemiBold"
+                Foreground="{TemplateBinding Foreground}"
+                Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- The capsule well that holds the segments. -->
+  <Style x:Key="SegmentsWellStyle" TargetType="Border">
+    <Setter Property="Padding" Value="{StaticResource Segments.Padding}" />
+    <Setter Property="Background" Value="{ThemeResource Surface.WellBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource Stroke.SubtleBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thickness}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule36}" />
+  </Style>
+
+  <!-- A chip for a destructive action ("End task"): danger text and outline. -->
+  <Style x:Key="DangerChipButtonStyle" TargetType="Button">
+    <Setter Property="Height" Value="{StaticResource Chip.Height}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource Chip.Padding}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule28}" />
+    <Setter Property="Background" Value="{ThemeResource Surface.TileBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource Status.DangerStrokeBrush}" />
+    <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thickness}" />
+    <Setter Property="Foreground" Value="{ThemeResource Status.DangerBrush}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid
+              x:Name="RootGrid"
+              Padding="{TemplateBinding Padding}"
+              Background="{TemplateBinding Background}"
+              BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="{TemplateBinding BorderThickness}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.TileHoverBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.ThumbBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock
+                VerticalAlignment="Center"
+                FontFamily="{StaticResource Font.Text}"
+                FontSize="{StaticResource Type.CaptionSize}"
+                FontWeight="SemiBold"
+                Foreground="{TemplateBinding Foreground}"
+                Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Transport button (previous / next): a bare icon with a round hover surface. Content = the icon. -->
+  <Style x:Key="MediaButtonStyle" TargetType="Button">
+    <Setter Property="Width" Value="{StaticResource Media.ButtonSize}" />
+    <Setter Property="Height" Value="{StaticResource Media.ButtonSize}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule44}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid
+              x:Name="RootGrid"
+              Background="{TemplateBinding Background}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.TileHoverBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Surface.ThumbBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Presenter.Opacity" Value="0.3" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+                x:Name="Presenter"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="{TemplateBinding Content}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Play / pause: a 60 px disc in the text colour (white on dark). Content = the icon. -->
+  <Style x:Key="PlayButtonStyle" TargetType="Button" BasedOn="{StaticResource MediaButtonStyle}">
+    <Setter Property="Width" Value="{StaticResource PlayButton.Size}" />
+    <Setter Property="Height" Value="{StaticResource PlayButton.Size}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule60}" />
+    <Setter Property="Background" Value="{ThemeResource Text.PrimaryBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid
+              x:Name="RootGrid"
+              Background="{TemplateBinding Background}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="0.9" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="0.75" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="0.3" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="{TemplateBinding Content}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Send / stop in the chat composer: a 36 px disc in the accent gradient. Content = the icon. -->
+  <Style x:Key="SendButtonStyle" TargetType="Button" BasedOn="{StaticResource PlayButtonStyle}">
+    <Setter Property="Width" Value="{StaticResource SendButton.Size}" />
+    <Setter Property="Height" Value="{StaticResource SendButton.Size}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule36}" />
+    <Setter Property="Background" Value="{ThemeResource Accent.GradientBrush}" />
+  </Style>
+
+  <!-- Primary button: 36 px capsule filled with the accent gradient. -->
+  <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+    <Setter Property="Height" Value="{StaticResource Control.Height}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource Button.Padding}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule36}" />
+    <Setter Property="Background" Value="{ThemeResource Accent.GradientBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource Accent.OnBrush}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid
+              x:Name="RootGrid"
+              Padding="{TemplateBinding Padding}"
+              Background="{TemplateBinding Background}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="0.9" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="0.75" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="0.4" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontFamily="{StaticResource Font.Text}"
+                FontSize="{StaticResource Type.LabelSize}"
+                FontWeight="SemiBold"
+                Foreground="{TemplateBinding Foreground}"
+                Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- "Recent tests" bars on the Speed tab (created in code). The latest one takes the accent. -->
+  <Style x:Key="HistoryBarStyle" TargetType="Rectangle">
+    <Setter Property="Fill" Value="{ThemeResource Surface.TileHoverBrush}" />
+  </Style>
+  <Style x:Key="HistoryBarLatestStyle" TargetType="Rectangle">
+    <Setter Property="Fill" Value="{ThemeResource Accent.GradientBrush}" />
+  </Style>
+
+  <!-- A secondary capsule button (Cancel): same shape as the primary one, quiet surface. -->
+  <Style x:Key="QuietButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+    <Setter Property="Background" Value="{ThemeResource Surface.TileHoverBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+  </Style>
+
+  <!-- The confirming button of a destructive action: a primary button in the danger colour. -->
+  <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+    <Setter Property="Background" Value="{ThemeResource Status.DangerBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource Surface.BaseFallbackBrush}" />
+  </Style>
+
+  <!-- ───────────── Design v3 controls ───────────── -->
+
+  <!-- A choice chip (v3): Tile-2 capsule; the chosen one is solid accent with dark text. Content = label. -->
+  <Style x:Key="SolidChoiceChipStyle" TargetType="RadioButton">
+    <Setter Property="Height" Value="{StaticResource Chip.Height}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource Chip.Padding}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Capsule28}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid
+              x:Name="RootGrid"
+              Padding="{TemplateBinding Padding}"
+              Background="{ThemeResource Surface.TileHoverBrush}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <!-- Hover only touches the wash: colours belong to CheckStates. -->
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Wash.Opacity" Value="{StaticResource Opacity.HoverWash}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Wash.Opacity" Value="{StaticResource Opacity.PressWash}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CheckStates">
+                <VisualState x:Name="Unchecked" />
+                <VisualState x:Name="Indeterminate" />
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Accent.Brush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource Accent.OnBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border
+                x:Name="Wash"
+                Margin="{StaticResource Chip.WashBleed}"
+                Background="{ThemeResource Text.PrimaryBrush}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Opacity="0" />
+            <TextBlock
+                x:Name="Label"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontFamily="{StaticResource Font.Text}"
+                FontSize="{StaticResource Type.CaptionSize}"
+                FontWeight="SemiBold"
+                Foreground="{ThemeResource Text.SecondaryBrush}"
+                Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Ghost button (v3): Tile-3, 38 high, radius 12, bold label. Content = label; Tag = optional icon name. -->
+  <Style x:Key="GhostButtonStyle" TargetType="Button">
+    <Setter Property="Height" Value="{StaticResource Button.Height}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource Button.Padding}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Button}" />
+    <Setter Property="Background" Value="{ThemeResource Surface.ThumbBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid
+              x:Name="RootGrid"
+              Padding="{TemplateBinding Padding}"
+              Background="{TemplateBinding Background}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Wash.Opacity" Value="{StaticResource Opacity.HoverWash}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Wash.Opacity" Value="{StaticResource Opacity.PressWash}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="{StaticResource Opacity.Disabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border
+                x:Name="Wash"
+                Margin="{StaticResource Button.WashBleed}"
+                Background="{TemplateBinding Foreground}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Opacity="0" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontWeight="Bold"
+                Foreground="{TemplateBinding Foreground}"
+                Style="{StaticResource Type.Label}"
+                Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Small accent square (v3): 28 px, radius 8, an icon. Content = icon name. -->
+  <Style x:Key="AccentSquareButtonStyle" TargetType="Button">
+    <Setter Property="Width" Value="{StaticResource SquareButton.Size}" />
+    <Setter Property="Height" Value="{StaticResource SquareButton.Size}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Small}" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid
+              x:Name="RootGrid"
+              Background="{ThemeResource Accent.Brush}"
+              CornerRadius="{TemplateBinding CornerRadius}">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Accent.LightBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Background" Value="{ThemeResource Accent.LightBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="RootGrid.Opacity" Value="{StaticResource Opacity.Disabled}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Viewbox
+                Width="{StaticResource SquareButton.Icon}"
+                Height="{StaticResource SquareButton.Icon}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+              <Path
+                  controls:Icon.Kind="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                  Stroke="{ThemeResource Accent.OnBrush}"
+                  Style="{StaticResource IconPathStyle}"
+                  StrokeThickness="{StaticResource SquareButton.Stroke}" />
+            </Viewbox>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+</ResourceDictionary>

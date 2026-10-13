@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!-- Windows 10 2004 SDK contract; the app itself supports 21H2+ (see docs/01-PRODUCT-SPEC.md). -->
+    <AuraBarTargetFramework>net10.0-windows10.0.19041.0</AuraBarTargetFramework>
+    <AuraBarMinPlatformVersion>10.0.19041.0</AuraBarMinPlatformVersion>
+
+    <Version>0.1.0</Version>
+    <Product>AuraBar</Product>
+  </PropertyGroup>
+</Project>

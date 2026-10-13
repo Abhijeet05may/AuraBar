@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings: General, AI (Gemini), Appearance, About. Every change is saved as it is made. -->
+<Page
+    x:Class="AuraBar.App.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="using:AuraBar.App.Shell"
+    PreviewKeyDown="OnPreviewKeyDown">
+  <Page.Resources>
+    <!-- A switch without the "On / Off" text, sitting at the right edge of its row. -->
+    <Style x:Key="RowSwitchStyle" TargetType="ToggleSwitch">
+      <Setter Property="OnContent" Value="" />
+      <Setter Property="OffContent" Value="" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="RowComboStyle" TargetType="ComboBox">
+      <Setter Property="Width" Value="{StaticResource Settings.FieldWidth}" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </Page.Resources>
+
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="{StaticResource Grid.Gap}">
+
+      <!-- General -->
+      <Border Style="{StaticResource TileStyle}">
+        <StackPanel Spacing="{StaticResource Settings.RowGap}">
+          <TextBlock Style="{StaticResource Type.Title}" Text="{l:T K=General}" />
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=StartWithWindows}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=OnlyTheTrayIconAndThe}" />
+            </StackPanel>
+            <ToggleSwitch
+                AutomationProperties.Name="{l:T K=StartWithWindows}"
+                IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}"
+                Style="{StaticResource RowSwitchStyle}" />
+          </Grid>
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=GlobalHotkey}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{x:Bind ViewModel.HotkeyStatus, Mode=OneWay}" />
+            </StackPanel>
+            <Button
+                x:Name="HotkeyButton"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                AutomationProperties.Name="{l:T K=ChangeGlobalHotkey}"
+                Command="{x:Bind ViewModel.RecordHotkeyCommand}"
+                Content="{x:Bind ViewModel.HotkeyText, Mode=OneWay}"
+                Style="{StaticResource ChipButtonStyle}"
+                Tag="terminal"
+                ToolTipService.ToolTip="{l:T K=ClickThenPressTheNewCombination}" />
+          </Grid>
+
+          <Grid>
+            <TextBlock
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Label}"
+                Text="{l:T K=OpenThePanelOn}" />
+            <ComboBox
+                AutomationProperties.Name="{l:T K=OpenThePanelOn}"
+                SelectedIndex="{x:Bind ViewModel.OpenOnIndex, Mode=TwoWay}"
+                Style="{StaticResource RowComboStyle}">
+              <ComboBoxItem Content="{l:T K=TheLastTabIUsed}" />
+              <ComboBoxItem Content="{l:T K=Ask}" />
+            </ComboBox>
+          </Grid>
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=ShowTheNotch}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=TheSmallDropHangingFromThe}" />
+            </StackPanel>
+            <ToggleSwitch
+                AutomationProperties.Name="{l:T K=ShowTheNotch}"
+                IsOn="{x:Bind ViewModel.PillEnabled, Mode=TwoWay}"
+                Style="{StaticResource RowSwitchStyle}" />
+          </Grid>
+
+          <Grid>
+            <TextBlock
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Label}"
+                Text="{l:T K=NotchPosition}" />
+            <ComboBox
+                AutomationProperties.Name="{l:T K=NotchPosition}"
+                SelectedIndex="{x:Bind ViewModel.PillPositionIndex, Mode=TwoWay}"
+                Style="{StaticResource RowComboStyle}">
+              <ComboBoxItem Content="{l:T K=TopCentre}" />
+              <ComboBoxItem Content="{l:T K=TopRight}" />
+            </ComboBox>
+          </Grid>
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=ShowTheTimeInTheNotch}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=OtherwiseItIsJustASmall}" />
+            </StackPanel>
+            <ToggleSwitch
+                AutomationProperties.Name="{l:T K=ShowTheTimeInTheNotch}"
+                IsOn="{x:Bind ViewModel.ShowClock, Mode=TwoWay}"
+                Style="{StaticResource RowSwitchStyle}" />
+          </Grid>
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=HideTheNotchInFullscreen}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=GamesVideosAndPresentations}" />
+            </StackPanel>
+            <ToggleSwitch
+                AutomationProperties.Name="{l:T K=HideTheNotchInFullscreen}"
+                IsOn="{x:Bind ViewModel.HideInFullscreen, Mode=TwoWay}"
+                Style="{StaticResource RowSwitchStyle}" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- AI -->
+      <Border Style="{StaticResource TileStyle}">
+        <StackPanel Spacing="{StaticResource Settings.RowGap}">
+          <TextBlock Style="{StaticResource Type.Title}" Text="{l:T K=AIGemini}" />
+
+          <StackPanel Spacing="{StaticResource Space.8}">
+            <Grid>
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=APIKey}" />
+              <TextBlock
+                  HorizontalAlignment="Right"
+                  Style="{StaticResource Type.Caption}"
+                  Text="{x:Bind ViewModel.KeyStatus, Mode=OneWay}" />
+            </Grid>
+            <Grid ColumnSpacing="{StaticResource Space.8}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <PasswordBox
+                  AutomationProperties.Name="{l:T K=GeminiAPIKey}"
+                  Password="{x:Bind ViewModel.ApiKeyInput, Mode=TwoWay}"
+                  PlaceholderText="{l:T K=PasteAKeyToSaveOr}" />
+              <Button
+                  Grid.Column="1"
+                  Command="{x:Bind ViewModel.SaveKeyCommand}"
+                  Content="{l:T K=Save}"
+                  Style="{StaticResource PrimaryButtonStyle}" />
+              <Button
+                  Grid.Column="2"
+                  VerticalAlignment="Center"
+                  Command="{x:Bind ViewModel.TestKeyCommand}"
+                  Content="{l:T K=TestKey}"
+                  IsEnabled="{x:Bind ViewModel.CanTestKey, Mode=OneWay}"
+                  Style="{StaticResource ChipButtonStyle}"
+                  Tag="globe" />
+              <Button
+                  Grid.Column="3"
+                  VerticalAlignment="Center"
+                  Command="{x:Bind ViewModel.RemoveKeyCommand}"
+                  Content="{l:T K=Remove}"
+                  IsEnabled="{x:Bind ViewModel.HasKey, Mode=OneWay}"
+                  Style="{StaticResource DangerChipButtonStyle}" />
+            </Grid>
+            <!-- The result of "Test key": green when it works, red when it does not. -->
+            <TextBlock
+                Foreground="{ThemeResource Status.GoodBrush}"
+                Style="{StaticResource Type.Caption}"
+                Text="{x:Bind ViewModel.KeyTestResult, Mode=OneWay}"
+                TextWrapping="Wrap"
+                Visibility="{x:Bind ViewModel.KeyTestPassed, Mode=OneWay}" />
+            <TextBlock
+                Foreground="{ThemeResource Status.DangerBrush}"
+                Style="{StaticResource Type.Caption}"
+                Text="{x:Bind ViewModel.KeyTestResult, Mode=OneWay}"
+                TextWrapping="Wrap"
+                Visibility="{x:Bind ViewModel.KeyTestFailed, Mode=OneWay}" />
+            <TextBlock
+                Style="{StaticResource Type.Micro}"
+                Text="{l:T K=TheKeyIsEncryptedForYour}"
+                TextWrapping="Wrap" />
+          </StackPanel>
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=Model}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=TestTheKeyToListThe}" />
+            </StackPanel>
+            <ComboBox
+                x:Name="ModelBox"
+                AutomationProperties.Name="{l:T K=Model}"
+                IsEditable="True"
+                ItemsSource="{x:Bind ViewModel.Models}"
+                Style="{StaticResource RowComboStyle}"
+                Text="{x:Bind ViewModel.Model, Mode=TwoWay}" />
+          </Grid>
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=SearchTheWebByDefault}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=NewChatsStartWithGoogleSearch}" />
+            </StackPanel>
+            <ToggleSwitch
+                AutomationProperties.Name="{l:T K=SearchTheWebByDefault}"
+                IsOn="{x:Bind ViewModel.GroundingDefault, Mode=TwoWay}"
+                Style="{StaticResource RowSwitchStyle}" />
+          </Grid>
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=VoiceModel}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=UsedByVoiceInTheAsk}" />
+            </StackPanel>
+            <ComboBox
+                x:Name="LiveModelBox"
+                AutomationProperties.Name="{l:T K=VoiceModel}"
+                IsEditable="True"
+                ItemsSource="{x:Bind ViewModel.LiveModels}"
+                Style="{StaticResource RowComboStyle}"
+                Text="{x:Bind ViewModel.LiveModel, Mode=TwoWay}" />
+          </Grid>
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=Voice}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=TheVoiceGeminiSpeaksWithPick}" />
+            </StackPanel>
+            <ComboBox
+                x:Name="VoiceBox"
+                AutomationProperties.Name="{l:T K=Voice}"
+                IsEditable="True"
+                ItemsSource="{x:Bind ViewModel.Voices}"
+                Style="{StaticResource RowComboStyle}"
+                Text="{x:Bind ViewModel.LiveVoice, Mode=TwoWay}" />
+          </Grid>
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=WakeOnAura}" />
+              <TextBlock
+                  MaxWidth="{StaticResource Settings.CaptionMaxWidth}"
+                  HorizontalAlignment="Left"
+                  Style="{StaticResource Type.Micro}"
+                  Text="{l:T K=SayAuraToStartTalkingThe}"
+                  TextWrapping="Wrap" />
+            </StackPanel>
+            <ToggleSwitch
+                AutomationProperties.Name="{l:T K=WakeOnAura2}"
+                IsOn="{x:Bind ViewModel.WakeWord, Mode=TwoWay}"
+                Style="{StaticResource RowSwitchStyle}" />
+          </Grid>
+
+          <StackPanel Spacing="{StaticResource Space.8}">
+            <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=CustomInstructions}" />
+            <TextBox
+                Height="{StaticResource Settings.PromptHeight}"
+                AcceptsReturn="True"
+                AutomationProperties.Name="{l:T K=CustomInstructions}"
+                PlaceholderText="{l:T K=OptionalForExampleAnswerInHinglish}"
+                Text="{x:Bind ViewModel.SystemPrompt, Mode=TwoWay}"
+                TextWrapping="Wrap" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Appearance -->
+      <Border Style="{StaticResource TileStyle}">
+        <StackPanel Spacing="{StaticResource Settings.RowGap}">
+          <TextBlock Style="{StaticResource Type.Title}" Text="{l:T K=Appearance}" />
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=Language}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=LanguageNote}" />
+            </StackPanel>
+            <StackPanel
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="{StaticResource Space.8}">
+              <Button
+                  VerticalAlignment="Center"
+                  Command="{x:Bind ViewModel.RestartCommand}"
+                  Content="{l:T K=RestartNow}"
+                  Style="{StaticResource ChipButtonStyle}"
+                  Tag="restart"
+                  Visibility="{x:Bind ViewModel.LanguageNeedsRestart, Mode=OneWay}" />
+              <ComboBox
+                  AutomationProperties.Name="{l:T K=Language}"
+                  ItemsSource="{x:Bind ViewModel.LanguageNames}"
+                  SelectedIndex="{x:Bind ViewModel.LanguageIndex, Mode=TwoWay}"
+                  Style="{StaticResource RowComboStyle}" />
+            </StackPanel>
+          </Grid>
+
+          <Grid>
+            <TextBlock
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Label}"
+                Text="{l:T K=Theme}" />
+            <ComboBox
+                AutomationProperties.Name="{l:T K=Theme}"
+                SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}"
+                Style="{StaticResource RowComboStyle}">
+              <ComboBoxItem Content="{l:T K=FollowWindows}" />
+              <ComboBoxItem Content="{l:T K=Light}" />
+              <ComboBoxItem Content="{l:T K=Dark}" />
+            </ComboBox>
+          </Grid>
+
+          <Grid>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Style="{StaticResource Type.Label}" Text="{l:T K=ReduceMotion}" />
+              <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=TurnAnimationsOffEvenWhenWindows}" />
+            </StackPanel>
+            <ToggleSwitch
+                AutomationProperties.Name="{l:T K=ReduceMotion}"
+                IsOn="{x:Bind ViewModel.ReduceMotion, Mode=TwoWay}"
+                Style="{StaticResource RowSwitchStyle}" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- About -->
+      <Border Style="{StaticResource TileStyle}">
+        <Grid>
+          <StackPanel VerticalAlignment="Center" Spacing="{StaticResource Space.2}">
+            <TextBlock Style="{StaticResource Type.Title}" Text="AuraBar" />
+            <TextBlock Style="{StaticResource Type.Caption}">
+              <Run Text="{l:T K=Version}" />
+              <Run Text="{x:Bind ViewModel.Version}" />
+              <Run Text="·" />
+              <Run Text="{x:Bind ViewModel.MemoryText, Mode=OneWay}" />
+            </TextBlock>
+            <!-- Open-Meteo's data is free to use with attribution. -->
+            <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=WeatherDataByOpenMeteoCom}" />
+          </StackPanel>
+          <StackPanel
+              HorizontalAlignment="Right"
+              VerticalAlignment="Center"
+              Orientation="Horizontal"
+              Spacing="{StaticResource Space.8}">
+            <Button
+                Command="{x:Bind ViewModel.RefreshMemoryCommand}"
+                Content="{l:T K=Refresh}"
+                Style="{StaticResource ChipButtonStyle}"
+                Tag="restart" />
+            <Button
+                Command="{x:Bind ViewModel.OpenLogsCommand}"
+                Content="{l:T K=OpenLogsFolder}"
+                Style="{StaticResource ChipButtonStyle}"
+                Tag="folder" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</Page>

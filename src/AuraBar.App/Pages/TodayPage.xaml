@@ -1,0 +1,710 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Today tab (docs/design-v3/02-today.png): clock + weather, this week + focus timer, to-do list. -->
+<Page
+    x:Class="AuraBar.App.Pages.TodayPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="using:AuraBar.App.Shell"
+    xmlns:controls="using:AuraBar.App.Controls"
+    xmlns:vm="using:AuraBar.App.ViewModels"
+    KeyDown="OnKeyDown">
+  <Page.Resources>
+    <!-- Text boxes here sit inside their own tile or row: no box of their own. -->
+    <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="Transparent" />
+    <Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
+    <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+
+    <Style x:Key="InlineTextBoxStyle" TargetType="TextBox">
+      <Setter Property="Padding" Value="{StaticResource Today.TextBoxPadding}" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FontFamily" Value="{StaticResource Font.Text}" />
+      <Setter Property="FontSize" Value="{StaticResource Type.LabelSize}" />
+      <Setter Property="Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+    </Style>
+
+    <!-- A day of the week strip. Today is solid accent; the selected day is outlined. -->
+    <DataTemplate x:Key="DayTemplate" x:DataType="vm:DayCell">
+      <Button
+          Width="{StaticResource Today.DayWidth}"
+          Height="{StaticResource Today.DayHeight}"
+          AutomationProperties.Name="{x:Bind FullName}"
+          Click="OnDayClick"
+          CornerRadius="{StaticResource Radius.Button}"
+          Style="{StaticResource BareIconButtonStyle}"
+          Tag="{x:Bind}">
+        <Grid Width="{StaticResource Today.DayWidth}" Height="{StaticResource Today.DayHeight}">
+          <Border
+              Background="{ThemeResource Accent.Brush}"
+              CornerRadius="{StaticResource Radius.Button}"
+              Visibility="{x:Bind IsToday}" />
+          <Border
+              BorderBrush="{ThemeResource Accent.TintStrokeBrush}"
+              BorderThickness="{StaticResource Stroke.Thickness}"
+              CornerRadius="{StaticResource Radius.Button}"
+              Visibility="{x:Bind IsSelected}" />
+          <StackPanel
+              Margin="{StaticResource Today.DayTextMargin}"
+              HorizontalAlignment="Center"
+              Visibility="{x:Bind IsPlain}">
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource Font.Text}"
+                FontSize="{StaticResource Today.DayNameSize}"
+                FontWeight="Bold"
+                Foreground="{ThemeResource Text.PrimaryBrush}"
+                Opacity="{StaticResource Today.DayNameOpacity}"
+                Text="{x:Bind Name}" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource Font.Text}"
+                FontSize="{StaticResource Today.DayNumberSize}"
+                FontWeight="ExtraBold"
+                Foreground="{ThemeResource Text.PrimaryBrush}"
+                Text="{x:Bind Number}"
+                Typography.NumeralAlignment="Tabular" />
+          </StackPanel>
+          <StackPanel
+              Margin="{StaticResource Today.DayTextMargin}"
+              HorizontalAlignment="Center"
+              Visibility="{x:Bind IsToday}">
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource Font.Text}"
+                FontSize="{StaticResource Today.DayNameSize}"
+                FontWeight="Bold"
+                Foreground="{ThemeResource Accent.OnBrush}"
+                Opacity="{StaticResource Today.DayNameOpacity}"
+                Text="{x:Bind Name}" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource Font.Text}"
+                FontSize="{StaticResource Today.DayNumberSize}"
+                FontWeight="ExtraBold"
+                Foreground="{ThemeResource Accent.OnBrush}"
+                Text="{x:Bind Number}"
+                Typography.NumeralAlignment="Tabular" />
+          </StackPanel>
+          <Ellipse
+              Width="{StaticResource Today.EventDot}"
+              Height="{StaticResource Today.EventDot}"
+              Margin="{StaticResource Today.EventDotMargin}"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Bottom"
+              Fill="{ThemeResource Palette.PinkBrush}"
+              Visibility="{x:Bind HasEvents}" />
+        </Grid>
+      </Button>
+    </DataTemplate>
+
+    <!-- One to-do. Open ones sit on a Tile-2 row; done ones are struck through. -->
+    <DataTemplate x:Key="TodoTemplate" x:DataType="vm:TodoRow">
+      <Grid Height="{StaticResource Today.TodoRowHeight}">
+        <Border
+            Background="{ThemeResource Surface.TileHoverBrush}"
+            CornerRadius="{StaticResource Radius.Button}"
+            Visibility="{x:Bind IsOpen}" />
+        <Grid Padding="{StaticResource Today.TodoRowPadding}" ColumnSpacing="{StaticResource Space.8}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Button
+              AutomationProperties.Name="{x:Bind Text}"
+              Click="OnTodoToggle"
+              Style="{StaticResource BareIconButtonStyle}"
+              Tag="{x:Bind}"
+              ToolTipService.ToolTip="{l:T K=DoneNotDone}">
+            <Grid Width="{StaticResource Today.CheckSize}" Height="{StaticResource Today.CheckSize}">
+              <Border
+                  BorderBrush="{ThemeResource Text.TertiaryBrush}"
+                  BorderThickness="{StaticResource Today.CheckRing}"
+                  CornerRadius="{StaticResource Today.CheckRadius}"
+                  Visibility="{x:Bind IsOpen}" />
+              <Border
+                  Background="{ThemeResource Palette.GreenBrush}"
+                  CornerRadius="{StaticResource Today.CheckRadius}"
+                  Visibility="{x:Bind Done}">
+                <Viewbox
+                    Width="{StaticResource Today.CheckIcon}"
+                    Height="{StaticResource Today.CheckIcon}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                  <Path
+                      controls:Icon.Kind="check"
+                      Stroke="{ThemeResource Surface.PanelBrush}"
+                      Style="{StaticResource IconPathStyle}"
+                      StrokeThickness="{StaticResource MediaCard.PlayStroke}" />
+                </Viewbox>
+              </Border>
+            </Grid>
+          </Button>
+          <TextBlock
+              Grid.Column="1"
+              VerticalAlignment="Center"
+              Style="{StaticResource Type.Label}"
+              Text="{x:Bind Text}"
+              TextTrimming="CharacterEllipsis"
+              ToolTipService.ToolTip="{x:Bind Text}"
+              Visibility="{x:Bind IsOpen}" />
+          <TextBlock
+              Grid.Column="1"
+              VerticalAlignment="Center"
+              Foreground="{ThemeResource Text.TertiaryBrush}"
+              Style="{StaticResource Type.Label}"
+              Text="{x:Bind Text}"
+              TextDecorations="Strikethrough"
+              TextTrimming="CharacterEllipsis"
+              Visibility="{x:Bind Done}" />
+          <Button
+              Grid.Column="2"
+              AutomationProperties.Name="{l:T K=Delete}"
+              Click="OnTodoDelete"
+              Style="{StaticResource BareIconButtonStyle}"
+              Tag="{x:Bind}"
+              ToolTipService.ToolTip="{l:T K=Delete}">
+            <Viewbox Width="{StaticResource Today.CheckIcon}" Height="{StaticResource Today.CheckIcon}">
+              <Path
+                  controls:Icon.Kind="close"
+                  Stroke="{ThemeResource Text.TertiaryBrush}"
+                  Style="{StaticResource IconPathStyle}" />
+            </Viewbox>
+          </Button>
+        </Grid>
+      </Grid>
+    </DataTemplate>
+  </Page.Resources>
+
+  <Grid ColumnSpacing="{StaticResource Grid.Gap}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition x:Name="ClockColumn" Width="Auto" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition x:Name="TodoColumn" Width="Auto" />
+    </Grid.ColumnDefinitions>
+
+    <!-- ═════════ Column 1: clock, weather ═════════ -->
+    <Grid Width="{StaticResource Today.ClockColumn}" RowSpacing="{StaticResource Grid.Gap}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <Border Style="{StaticResource TileStyle}">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+          <TextBlock
+              HorizontalAlignment="Center"
+              LineHeight="{StaticResource Today.ClockLineHeight}"
+              LineStackingStrategy="BlockLineHeight"
+              Style="{StaticResource Type.Hero}"
+              Text="{x:Bind ViewModel.HourText, Mode=OneWay}" />
+          <StackPanel
+              Margin="{StaticResource Today.ClockDotsMargin}"
+              HorizontalAlignment="Center"
+              Orientation="Horizontal"
+              Spacing="{StaticResource Today.ClockDotGap}">
+            <Ellipse
+                Width="{StaticResource Today.ClockDot}"
+                Height="{StaticResource Today.ClockDot}"
+                Fill="{ThemeResource Accent.Brush}" />
+            <Ellipse
+                Width="{StaticResource Today.ClockDot}"
+                Height="{StaticResource Today.ClockDot}"
+                Fill="{ThemeResource Accent.Brush}" />
+            <Ellipse
+                Width="{StaticResource Today.ClockDot}"
+                Height="{StaticResource Today.ClockDot}"
+                Fill="{ThemeResource Accent.Brush}" />
+          </StackPanel>
+          <TextBlock
+              HorizontalAlignment="Center"
+              LineHeight="{StaticResource Today.ClockLineHeight}"
+              LineStackingStrategy="BlockLineHeight"
+              Style="{StaticResource Type.Hero}"
+              Text="{x:Bind ViewModel.MinuteText, Mode=OneWay}" />
+          <TextBlock
+              Margin="{StaticResource Today.ClockCaptionMargin}"
+              HorizontalAlignment="Center"
+              Style="{StaticResource Type.Caption}"
+              Text="{x:Bind ViewModel.DateText, Mode=OneWay}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Weather. Clicking it lets you set the city (and the unit). -->
+      <Grid Grid.Row="1" Height="{StaticResource Today.WeatherHeight}">
+        <Button
+            AutomationProperties.Name="{l:T K=WeatherChangeCity}"
+            Command="{x:Bind ViewModel.EditCityCommand}"
+            Style="{StaticResource TileButtonStyle}"
+            ToolTipService.ToolTip="{l:T K=ChangeCityOrUnit}"
+            Visibility="{x:Bind ViewModel.IsShowingWeather, Mode=OneWay}">
+          <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Viewbox
+                Width="{StaticResource Today.WeatherIcon}"
+                Height="{StaticResource Today.WeatherIcon}"
+                HorizontalAlignment="Center">
+              <Path
+                  controls:Icon.Kind="{x:Bind ViewModel.WeatherIcon, Mode=OneWay}"
+                  Stroke="{ThemeResource Accent.LightBrush}"
+                  Style="{StaticResource IconPathStyle}" />
+            </Viewbox>
+            <TextBlock
+                Margin="{StaticResource Today.WeatherValueMargin}"
+                HorizontalAlignment="Center"
+                Style="{StaticResource Type.Display}"
+                Text="{x:Bind ViewModel.TemperatureText, Mode=OneWay}" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                Style="{StaticResource Type.Caption}"
+                Text="{x:Bind ViewModel.WeatherCaption, Mode=OneWay}"
+                TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+        </Button>
+        <Border Style="{StaticResource TileStyle}" Visibility="{x:Bind ViewModel.IsEditingCity, Mode=OneWay}">
+          <StackPanel VerticalAlignment="Center" Spacing="{StaticResource Space.8}">
+            <TextBlock Style="{StaticResource Type.Micro}" Text="{l:T K=CityForTheWeather}" />
+            <Border
+                Height="{StaticResource Control.Height}"
+                Padding="{StaticResource Today.TodoRowPadding}"
+                Background="{ThemeResource Surface.TileHoverBrush}"
+                CornerRadius="{StaticResource Radius.Button}">
+              <TextBox
+                  x:Name="CityBox"
+                  AutomationProperties.Name="{l:T K=City}"
+                  KeyDown="OnCityKeyDown"
+                  PlaceholderText="{l:T K=EGNewDelhi}"
+                  Style="{StaticResource InlineTextBoxStyle}"
+                  Text="{x:Bind ViewModel.CityInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </Border>
+            <Grid ColumnSpacing="{StaticResource Space.8}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Button
+                  HorizontalAlignment="Left"
+                  AutomationProperties.Name="{l:T K=SwitchBetweenCelsiusAndFahrenheit}"
+                  Command="{x:Bind ViewModel.ToggleUnitCommand}"
+                  Content="{x:Bind ViewModel.UnitText, Mode=OneWay}"
+                  Style="{StaticResource ChipButtonStyle}"
+                  Tag="restart"
+                  ToolTipService.ToolTip="{l:T K=SwitchCF}" />
+              <Button
+                  Grid.Column="1"
+                  AutomationProperties.Name="{l:T K=Cancel}"
+                  Command="{x:Bind ViewModel.CancelCityCommand}"
+                  Width="{StaticResource SquareButton.Size}"
+                  Height="{StaticResource SquareButton.Size}"
+                  CornerRadius="{StaticResource Radius.Small}"
+                  Style="{StaticResource BareIconButtonStyle}">
+                <Viewbox Width="{StaticResource Today.CheckIcon}" Height="{StaticResource Today.CheckIcon}">
+                  <Path
+                      controls:Icon.Kind="close"
+                      Stroke="{ThemeResource Text.SecondaryBrush}"
+                      Style="{StaticResource IconPathStyle}" />
+                </Viewbox>
+              </Button>
+              <Button
+                  Grid.Column="2"
+                  AutomationProperties.Name="{l:T K=SaveCity}"
+                  Command="{x:Bind ViewModel.SaveCityCommand}"
+                  Content="check"
+                  Style="{StaticResource AccentSquareButtonStyle}" />
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- ═════════ Column 2: this week, focus timer ═════════ -->
+    <Grid Grid.Column="1" RowSpacing="{StaticResource Grid.Gap}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <Border Style="{StaticResource TileStyle}">
+        <StackPanel>
+          <Grid>
+            <TextBlock
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Title}"
+                Text="{l:T K=ThisWeek}" />
+            <TextBlock
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Style="{StaticResource Type.Micro}"
+                Text="{x:Bind ViewModel.WeekRangeText, Mode=OneWay}" />
+          </Grid>
+
+          <ItemsControl
+              Margin="{StaticResource Today.BlockMargin}"
+              HorizontalAlignment="Center"
+              ItemTemplate="{StaticResource DayTemplate}"
+              ItemsSource="{x:Bind ViewModel.Days}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="{StaticResource Today.DayGap}" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+          </ItemsControl>
+
+          <!-- The next event (or the selected day's); the same row turns into the "add event" form. -->
+          <Grid
+              Height="{StaticResource Today.EventRowHeight}"
+              Margin="{StaticResource Today.BlockMargin}"
+              Padding="{StaticResource Today.EventRowPadding}"
+              Background="{ThemeResource Surface.TileHoverBrush}"
+              CornerRadius="{StaticResource Radius.Button}">
+            <Grid ColumnSpacing="{StaticResource Grid.Gap}" Visibility="{x:Bind ViewModel.ShowEvent, Mode=OneWay}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Rectangle
+                  Width="{StaticResource Today.EventBarWidth}"
+                  Height="{StaticResource Today.EventBarHeight}"
+                  VerticalAlignment="Center"
+                  Fill="{ThemeResource Palette.PinkBrush}"
+                  RadiusX="{StaticResource Today.EventBarRadius}"
+                  RadiusY="{StaticResource Today.EventBarRadius}" />
+              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock
+                    FontWeight="Bold"
+                    Style="{StaticResource Type.Label}"
+                    Text="{x:Bind ViewModel.EventWhen, Mode=OneWay}" />
+                <TextBlock
+                    Style="{StaticResource Type.Caption}"
+                    Text="{x:Bind ViewModel.EventTitle, Mode=OneWay}"
+                    TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+              <TextBlock
+                  Grid.Column="2"
+                  VerticalAlignment="Center"
+                  Style="{StaticResource Type.Micro}"
+                  Text="{x:Bind ViewModel.EventRelative, Mode=OneWay}" />
+              <Button
+                  Grid.Column="3"
+                  AutomationProperties.Name="{l:T K=DeleteThisEvent}"
+                  Command="{x:Bind ViewModel.DeleteEventCommand}"
+                  Style="{StaticResource BareIconButtonStyle}"
+                  ToolTipService.ToolTip="{l:T K=DeleteThisEvent}">
+                <Viewbox Width="{StaticResource Today.CheckIcon}" Height="{StaticResource Today.CheckIcon}">
+                  <Path
+                      controls:Icon.Kind="close"
+                      Stroke="{ThemeResource Text.TertiaryBrush}"
+                      Style="{StaticResource IconPathStyle}" />
+                </Viewbox>
+              </Button>
+              <Button
+                  Grid.Column="4"
+                  AutomationProperties.Name="{l:T K=AddAnEvent}"
+                  Command="{x:Bind ViewModel.BeginAddEventCommand}"
+                  Style="{StaticResource BareIconButtonStyle}"
+                  ToolTipService.ToolTip="{l:T K=AddAnEvent}">
+                <Viewbox Width="{StaticResource Icon.Mini}" Height="{StaticResource Icon.Mini}">
+                  <Path
+                      controls:Icon.Kind="plus"
+                      Stroke="{ThemeResource Text.SecondaryBrush}"
+                      Style="{StaticResource IconPathStyle}" />
+                </Viewbox>
+              </Button>
+            </Grid>
+
+            <Grid Visibility="{x:Bind ViewModel.ShowNoEvent, Mode=OneWay}">
+              <TextBlock
+                  VerticalAlignment="Center"
+                  Style="{StaticResource Type.Caption}"
+                  Text="{x:Bind ViewModel.NoEventText, Mode=OneWay}" />
+              <Button
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Center"
+                  Command="{x:Bind ViewModel.BeginAddEventCommand}"
+                  Content="{l:T K=AddEvent}"
+                  Style="{StaticResource ChipButtonStyle}"
+                  Tag="plus" />
+            </Grid>
+
+            <Grid ColumnSpacing="{StaticResource Space.8}" Visibility="{x:Bind ViewModel.IsAddingEvent, Mode=OneWay}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBox
+                  x:Name="EventTitleBox"
+                  AutomationProperties.Name="{l:T K=EventName}"
+                  KeyDown="OnEventKeyDown"
+                  PlaceholderText="{l:T K=EventName}"
+                  Style="{StaticResource InlineTextBoxStyle}"
+                  Text="{x:Bind ViewModel.EventTitleInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBox
+                  Grid.Column="1"
+                  Width="{StaticResource Today.TimeBoxWidth}"
+                  AutomationProperties.Name="{l:T K=Time}"
+                  KeyDown="OnEventKeyDown"
+                  PlaceholderText="11:00, 2pm"
+                  Style="{StaticResource InlineTextBoxStyle}"
+                  Text="{x:Bind ViewModel.EventTimeInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+              <TextBlock
+                  Grid.Column="2"
+                  VerticalAlignment="Center"
+                  Style="{StaticResource Type.Micro}"
+                  Text="{x:Bind ViewModel.AddEventHint, Mode=OneWay}" />
+              <Button
+                  Grid.Column="3"
+                  AutomationProperties.Name="{l:T K=Cancel}"
+                  Command="{x:Bind ViewModel.CancelAddEventCommand}"
+                  Style="{StaticResource BareIconButtonStyle}">
+                <Viewbox Width="{StaticResource Today.CheckIcon}" Height="{StaticResource Today.CheckIcon}">
+                  <Path
+                      controls:Icon.Kind="close"
+                      Stroke="{ThemeResource Text.SecondaryBrush}"
+                      Style="{StaticResource IconPathStyle}" />
+                </Viewbox>
+              </Button>
+              <Button
+                  Grid.Column="4"
+                  VerticalAlignment="Center"
+                  AutomationProperties.Name="{l:T K=AddEvent}"
+                  Command="{x:Bind ViewModel.AddEventCommand}"
+                  Content="check"
+                  Style="{StaticResource AccentSquareButtonStyle}" />
+            </Grid>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <!-- Focus timer -->
+      <Border Grid.Row="1" Style="{StaticResource TileStyle}">
+        <Grid ColumnSpacing="{StaticResource Today.FocusGap}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid
+              Width="{StaticResource Today.RingSize}"
+              Height="{StaticResource Today.RingSize}"
+              VerticalAlignment="Center">
+            <Ellipse Stroke="{ThemeResource Surface.ThumbBrush}" StrokeThickness="{StaticResource Today.RingStroke}" />
+            <Ellipse
+                x:Name="FocusRing"
+                RenderTransformOrigin="0.5,0.5"
+                Stroke="{ThemeResource Accent.Brush}"
+                StrokeEndLineCap="Round"
+                StrokeStartLineCap="Round"
+                StrokeThickness="{StaticResource Today.RingStroke}">
+              <Ellipse.RenderTransform>
+                <RotateTransform Angle="-90" />
+              </Ellipse.RenderTransform>
+            </Ellipse>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+              <TextBlock
+                  HorizontalAlignment="Center"
+                  AutomationProperties.Name="{l:T K=TimeLeft}"
+                  FontSize="{StaticResource Today.RingTextSize}"
+                  Style="{StaticResource Type.Display}"
+                  Text="{x:Bind ViewModel.FocusText, Mode=OneWay}" />
+              <TextBlock
+                  HorizontalAlignment="Center"
+                  Style="{StaticResource Type.Micro}"
+                  Text="{x:Bind ViewModel.FocusLabel, Mode=OneWay}" />
+            </StackPanel>
+          </Grid>
+
+          <StackPanel
+              Grid.Column="1"
+              VerticalAlignment="Center"
+              Spacing="{StaticResource Grid.Gap}">
+            <Grid
+                x:Name="Presets"
+                ColumnSpacing="{StaticResource Today.PresetGap}"
+                IsHitTestVisible="{x:Bind ViewModel.CanChooseLength, Mode=OneWay}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <RadioButton
+                  Click="OnPresetClick"
+                  Content="5m"
+                  GroupName="FocusLength"
+                  Padding="{StaticResource Inset.0}"
+                  Style="{StaticResource SolidChoiceChipStyle}"
+                  Tag="5" />
+              <RadioButton
+                  Grid.Column="1"
+                  Click="OnPresetClick"
+                  Content="15m"
+                  GroupName="FocusLength"
+                  Padding="{StaticResource Inset.0}"
+                  Style="{StaticResource SolidChoiceChipStyle}"
+                  Tag="15" />
+              <RadioButton
+                  Grid.Column="2"
+                  Click="OnPresetClick"
+                  Content="25m"
+                  GroupName="FocusLength"
+                  Padding="{StaticResource Inset.0}"
+                  Style="{StaticResource SolidChoiceChipStyle}"
+                  Tag="25" />
+              <RadioButton
+                  Grid.Column="3"
+                  Click="OnPresetClick"
+                  Content="45m"
+                  GroupName="FocusLength"
+                  Padding="{StaticResource Inset.0}"
+                  Style="{StaticResource SolidChoiceChipStyle}"
+                  Tag="45" />
+              <RadioButton
+                  Grid.Column="4"
+                  Click="OnPresetClick"
+                  Content="1h"
+                  GroupName="FocusLength"
+                  Padding="{StaticResource Inset.0}"
+                  Style="{StaticResource SolidChoiceChipStyle}"
+                  Tag="60" />
+            </Grid>
+            <Grid ColumnSpacing="{StaticResource Today.ButtonGap}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Button
+                  Command="{x:Bind ViewModel.ToggleFocusCommand}"
+                  Content="{x:Bind ViewModel.FocusAction, Mode=OneWay}"
+                  Style="{StaticResource GhostButtonStyle}" />
+              <Button
+                  Grid.Column="1"
+                  Command="{x:Bind ViewModel.ResetFocusCommand}"
+                  Content="{l:T K=Reset}"
+                  Style="{StaticResource GhostButtonStyle}" />
+            </Grid>
+            <TextBlock
+                Style="{StaticResource Type.Micro}"
+                Text="{l:T K=TheNotchShowsTheCountdownWhile}"
+                TextWrapping="Wrap" />
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <!-- ═════════ Column 3: to-do ═════════ -->
+    <Border
+        Grid.Column="2"
+        Width="{StaticResource Today.TodoColumn}"
+        Style="{StaticResource TileStyle}">
+      <Grid RowSpacing="{StaticResource Space.12}">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid ColumnSpacing="{StaticResource Space.8}">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock
+              VerticalAlignment="Center"
+              Style="{StaticResource Type.Title}"
+              Text="{l:T K=ToDo}" />
+          <Button
+              Grid.Column="1"
+              Command="{x:Bind ViewModel.ClearDoneCommand}"
+              Content="{l:T K=ClearDone}"
+              Style="{StaticResource ChipButtonStyle}"
+              Tag="check"
+              Visibility="{x:Bind ViewModel.HasDone, Mode=OneWay}" />
+          <Border
+              Grid.Column="2"
+              Height="{StaticResource Today.CounterHeight}"
+              Padding="{StaticResource Today.CounterPadding}"
+              VerticalAlignment="Center"
+              Background="{ThemeResource Surface.TileHoverBrush}"
+              CornerRadius="{StaticResource Today.CounterRadius}">
+            <TextBlock
+                VerticalAlignment="Center"
+                AutomationProperties.Name="{l:T K=DoneOfAll}"
+                FontWeight="SemiBold"
+                Style="{StaticResource Type.Micro}"
+                Text="{x:Bind ViewModel.CounterText, Mode=OneWay}"
+                Typography.NumeralAlignment="Tabular" />
+          </Border>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <ItemsControl ItemTemplate="{StaticResource TodoTemplate}" ItemsSource="{x:Bind ViewModel.Todos}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="{StaticResource Today.TodoGap}" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+          </ItemsControl>
+        </ScrollViewer>
+        <TextBlock
+            Grid.Row="1"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Style="{StaticResource Type.Caption}"
+            Text="{l:T K=NothingToDoAddOneBelow}"
+            Visibility="{x:Bind ViewModel.HasNoTodos, Mode=OneWay}" />
+
+        <!-- Add a to-do: type and press Enter. -->
+        <Grid Grid.Row="2" Height="{StaticResource Today.AddRowHeight}">
+          <Rectangle
+              RadiusX="{StaticResource Radius.ButtonValue}"
+              RadiusY="{StaticResource Radius.ButtonValue}"
+              Stroke="{ThemeResource Stroke.DashedBrush}"
+              StrokeDashArray="4,3"
+              StrokeThickness="{StaticResource Stroke.DashedThickness}" />
+          <Grid Padding="{StaticResource Today.AddRowPadding}" ColumnSpacing="{StaticResource Space.8}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Viewbox
+                Width="{StaticResource Icon.Mini}"
+                Height="{StaticResource Icon.Mini}"
+                VerticalAlignment="Center">
+              <Path
+                  controls:Icon.Kind="plus"
+                  Stroke="{ThemeResource Text.TertiaryBrush}"
+                  Style="{StaticResource IconPathStyle}" />
+            </Viewbox>
+            <TextBox
+                Grid.Column="1"
+                AutomationProperties.Name="{l:T K=NewToDo}"
+                KeyDown="OnTodoKeyDown"
+                PlaceholderText="{l:T K=AddAToDo}"
+                Style="{StaticResource InlineTextBoxStyle}"
+                Text="{x:Bind ViewModel.NewTodoText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            <Button
+                Grid.Column="2"
+                VerticalAlignment="Center"
+                AutomationProperties.Name="{l:T K=AddToDo}"
+                Command="{x:Bind ViewModel.AddTodoCommand}"
+                Content="arrow"
+                Style="{StaticResource AccentSquareButtonStyle}" />
+          </Grid>
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</Page>

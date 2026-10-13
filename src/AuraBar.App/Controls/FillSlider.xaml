@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A slider drawn as a tile whose accent fill is the value (Controls tab: volume, brightness).
+  Click, drag or use the arrow keys. The icon is its own button (mute, for the volume).
+-->
+<UserControl
+    x:Class="AuraBar.App.Controls.FillSlider"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Height="{StaticResource Slider.Height}"
+    IsTabStop="True"
+    KeyDown="OnKeyDown"
+    PointerCanceled="OnPointerReleased"
+    PointerCaptureLost="OnPointerReleased"
+    PointerMoved="OnPointerMoved"
+    PointerPressed="OnPointerPressed"
+    PointerReleased="OnPointerReleased"
+    UseSystemFocusVisuals="True">
+  <Grid
+      x:Name="Track"
+      Background="{ThemeResource Surface.TileBrush}"
+      BorderBrush="{ThemeResource Stroke.SubtleBrush}"
+      BorderThickness="{StaticResource Stroke.Thickness}"
+      CornerRadius="{StaticResource Radius.Medium}"
+      SizeChanged="OnTrackSizeChanged">
+    <VisualStateManager.VisualStateGroups>
+      <VisualStateGroup x:Name="LabelStates">
+        <VisualState x:Name="OnFill" />
+        <VisualState x:Name="OffFill">
+          <VisualState.Setters>
+            <Setter Target="Glyph.Stroke" Value="{ThemeResource Text.PrimaryBrush}" />
+            <Setter Target="LabelText.Foreground" Value="{ThemeResource Text.PrimaryBrush}" />
+          </VisualState.Setters>
+        </VisualState>
+      </VisualStateGroup>
+      <VisualStateGroup x:Name="ValueStates">
+        <VisualState x:Name="ValueOffFill" />
+        <VisualState x:Name="ValueOnFill">
+          <VisualState.Setters>
+            <Setter Target="ValueLabel.Foreground" Value="{ThemeResource Accent.OnBrush}" />
+          </VisualState.Setters>
+        </VisualState>
+      </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+    <Border
+        x:Name="FillPart"
+        HorizontalAlignment="Left"
+        Background="{ThemeResource Accent.Brush}"
+        CornerRadius="{StaticResource Slider.FillRadius}" />
+    <Grid Padding="{StaticResource Slider.Padding}" ColumnSpacing="{StaticResource Slider.Gap}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <Viewbox
+          Width="{StaticResource Slider.Icon}"
+          Height="{StaticResource Slider.Icon}"
+          VerticalAlignment="Center">
+        <Path
+            x:Name="Glyph"
+            Stroke="{ThemeResource Accent.OnBrush}"
+            Style="{StaticResource IconPathStyle}" />
+      </Viewbox>
+      <TextBlock
+          x:Name="LabelText"
+          Grid.Column="1"
+          VerticalAlignment="Center"
+          FontWeight="Bold"
+          Foreground="{ThemeResource Accent.OnBrush}"
+          Style="{StaticResource Type.Caption}" />
+      <TextBlock
+          x:Name="ValueLabel"
+          Grid.Column="3"
+          VerticalAlignment="Center"
+          Style="{StaticResource Type.Notch}" />
+    </Grid>
+    <!-- Over the icon: a click here is "mute", not "set the level to nearly zero". -->
+    <Button
+        x:Name="IconButton"
+        Width="{StaticResource Slider.IconButton}"
+        Height="{StaticResource Slider.IconButton}"
+        Margin="{StaticResource Slider.IconMargin}"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Center"
+        Click="OnIconClick"
+        CornerRadius="{StaticResource Radius.Capsule28}"
+        Style="{StaticResource BareIconButtonStyle}"
+        Visibility="Collapsed" />
+  </Grid>
+</UserControl>

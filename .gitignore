@@ -1,0 +1,33 @@
+# Build output
+bin/
+obj/
+publish/
+artifacts/
+*.msix
+*.msixbundle
+AppPackages/
+BundleArtifacts/
+
+# IDE
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.user
+*.suo
+*.DotSettings.user
+
+# Test results
+TestResults/
+*.trx
+coverage*.xml
+
+# Secrets — never commit keys
+*.key
+.env
+secrets.json
+
+# OS
+Thumbs.db
+Desktop.ini

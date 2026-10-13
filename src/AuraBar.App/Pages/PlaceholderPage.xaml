@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty state shown for tabs whose feature arrives in a later phase: one tile, centred message. -->
+<Page
+    x:Class="AuraBar.App.Pages.PlaceholderPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Border Style="{StaticResource TileStyle}">
+    <StackPanel
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"
+        Spacing="{StaticResource Space.12}">
+      <Viewbox
+          Width="{StaticResource Icon.EmptyState}"
+          Height="{StaticResource Icon.EmptyState}"
+          HorizontalAlignment="Center">
+        <Path
+            x:Name="Glyph"
+            Stroke="{ThemeResource Text.TertiaryBrush}"
+            Style="{StaticResource IconPathStyle}" />
+      </Viewbox>
+      <TextBlock
+          x:Name="Heading"
+          HorizontalAlignment="Center"
+          Style="{StaticResource Type.Title}" />
+      <TextBlock
+          x:Name="Message"
+          HorizontalAlignment="Center"
+          Style="{StaticResource Type.Caption}" />
+    </StackPanel>
+  </Border>
+</Page>

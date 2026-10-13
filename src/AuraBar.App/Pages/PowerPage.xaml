@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Power tab: six hold-to-confirm tiles and a "shut down later" bar. -->
+<Page
+    x:Class="AuraBar.App.Pages.PowerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="using:AuraBar.App.Shell"
+    xmlns:controls="using:AuraBar.App.Controls">
+  <Grid ColumnSpacing="{StaticResource Grid.Gap}" RowSpacing="{StaticResource Grid.Gap}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <controls:HoldTile
+        x:Name="LockTile"
+        Confirmed="OnLock"
+        Hint="Win + L"
+        Kind="lock"
+        Label="{l:T K=Lock}"
+        RequiresHold="False"
+        Tone="{ThemeResource Text.PrimaryBrush}" />
+    <controls:HoldTile
+        x:Name="SleepTile"
+        Grid.Column="1"
+        Confirmed="OnSleep"
+        Hint="{l:T K=Hold1S}"
+        Kind="moon"
+        Label="{l:T K=Sleep}"
+        Tone="{ThemeResource Accent.Brush}" />
+    <controls:HoldTile
+        x:Name="HibernateTile"
+        Grid.Column="2"
+        Confirmed="OnHibernate"
+        Hint="{l:T K=Hold1S}"
+        Kind="snow"
+        Label="{l:T K=Hibernate}"
+        Tone="{ThemeResource Accent2.Brush}" />
+    <controls:HoldTile
+        x:Name="SignOutTile"
+        Grid.Row="1"
+        Confirmed="OnSignOut"
+        Hint="{l:T K=Hold1S}"
+        Kind="logout"
+        Label="{l:T K=SignOut}"
+        Tone="{ThemeResource Status.WarnBrush}" />
+    <controls:HoldTile
+        x:Name="RestartTile"
+        Grid.Row="1"
+        Grid.Column="1"
+        Confirmed="OnRestart"
+        Hint="{l:T K=Hold1S}"
+        Kind="restart"
+        Label="{l:T K=Restart}"
+        Tone="{ThemeResource Status.WarnBrush}" />
+    <controls:HoldTile
+        x:Name="ShutDownTile"
+        Grid.Row="1"
+        Grid.Column="2"
+        Confirmed="OnShutDown"
+        Hint="{l:T K=Hold1S}"
+        Kind="power"
+        Label="{l:T K=ShutDown}"
+        Tone="{ThemeResource Status.DangerBrush}" />
+
+    <!-- Shut down later -->
+    <Border
+        Grid.Row="2"
+        Grid.ColumnSpan="3"
+        Padding="{StaticResource Tile.CompactPadding}"
+        Style="{StaticResource TileStyle}">
+      <Grid>
+        <StackPanel
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="{StaticResource Space.12}">
+          <Viewbox
+              Width="{StaticResource Icon.Row}"
+              Height="{StaticResource Icon.Row}"
+              VerticalAlignment="Center">
+            <Path
+                controls:Icon.Kind="clock"
+                Stroke="{ThemeResource Text.SecondaryBrush}"
+                Style="{StaticResource IconPathStyle}" />
+          </Viewbox>
+          <TextBlock
+              VerticalAlignment="Center"
+              Style="{StaticResource Type.Label}"
+              Text="{l:T K=ShutDownLater}" />
+        </StackPanel>
+
+        <!-- Choose a delay and start -->
+        <StackPanel
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="{StaticResource Space.8}"
+            Visibility="{x:Bind ViewModel.IsTimerIdle, Mode=OneWay}">
+          <RadioButton
+              Command="{x:Bind ViewModel.SetTimerMinutesCommand}"
+              CommandParameter="15"
+              Content="15 min"
+              GroupName="ShutdownDelay"
+              Style="{StaticResource ChipChoiceStyle}" />
+          <RadioButton
+              Command="{x:Bind ViewModel.SetTimerMinutesCommand}"
+              CommandParameter="30"
+              Content="30 min"
+              GroupName="ShutdownDelay"
+              IsChecked="True"
+              Style="{StaticResource ChipChoiceStyle}" />
+          <RadioButton
+              Command="{x:Bind ViewModel.SetTimerMinutesCommand}"
+              CommandParameter="60"
+              Content="1 hr"
+              GroupName="ShutdownDelay"
+              Style="{StaticResource ChipChoiceStyle}" />
+          <RadioButton
+              Command="{x:Bind ViewModel.SetTimerMinutesCommand}"
+              CommandParameter="120"
+              Content="2 hr"
+              GroupName="ShutdownDelay"
+              Style="{StaticResource ChipChoiceStyle}" />
+          <Button
+              Margin="{StaticResource Footer.LabelMargin}"
+              Command="{x:Bind ViewModel.StartTimerCommand}"
+              Content="{l:T K=StartTimer}"
+              Style="{StaticResource PrimaryButtonStyle}" />
+        </StackPanel>
+
+        <!-- A timer is running -->
+        <StackPanel
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="{StaticResource Space.12}"
+            Visibility="{x:Bind ViewModel.IsTimerRunning, Mode=OneWay}">
+          <TextBlock
+              VerticalAlignment="Center"
+              Foreground="{ThemeResource Status.WarnBrush}"
+              Style="{StaticResource Type.Label}"
+              Text="{x:Bind ViewModel.TimerText, Mode=OneWay}" />
+          <Button
+              Command="{x:Bind ViewModel.CancelTimerCommand}"
+              Content="{l:T K=CancelTimer}"
+              Style="{StaticResource PrimaryButtonStyle}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Page>

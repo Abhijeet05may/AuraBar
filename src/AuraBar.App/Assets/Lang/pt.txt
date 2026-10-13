@@ -1,0 +1,442 @@
+Remover trecho
+Remover este trecho
+Executar como administrador
+Pesquisar apps, arquivos e trechos
+Pesquisar apps, arquivos, pastas, trechos…
+Trechos
+Adicionar
+Adicione um trecho de texto, ex.: @email
+Nome do trecho
+Texto do trecho
+O texto que ele cola
+Cancelar
+Salvar trecho
+Mostrar na pasta
+Favoritar
+Mover
+Perguntar à IA
+Adicione sua chave de API do Gemini
+A chave é gratuita no Google AI Studio. Ela fica criptografada neste PC.
+Abrir Configurações
+Obter uma chave
+Pergunte qualquer coisa
+Resumir área de transferência
+Explicar este erro
+Traduzir para hindi
+Interromper
+Começar de novo
+Encerrar
+Mensagem
+Pergunte qualquer coisa…  (Shift+Enter para nova linha)
+Pesquisar na web
+Basear as respostas na Pesquisa Google
+Novo chat
+Novo chat (Ctrl+L)
+Fale com o Gemini — usa seu microfone enquanto estiver ativo
+Pesquisar no histórico da área de transferência
+Tudo
+Texto
+Imagens
+Links
+Código
+Opções da área de transferência
+O histórico da área de transferência está desativado
+Quando está ativado, o AuraBar lembra o que você copia — texto, links, código, imagens — para você colar de novo depois. Fica criptografado apenas neste PC. O que um gerenciador de senhas marca como privado nunca é registrado.
+Ativar
+Copie algo e ele aparece aqui
+Imagem copiada
+Tipo
+Tamanho
+Copiado
+Colar
+Remover
+Copiar
+Fixar
+Filtro
+Saída de som
+Luz noturna
+Modo escuro
+Hotspot móvel
+Volume
+Brilho
+Nada tocando
+Faixa anterior
+Próxima faixa
+Buscar posição
+Fechar lista
+Fechar (Esc)
+Rápido
+Área de trabalho
+Downloads
+Documentos
+Solte arquivos em uma pasta para copiar · segure Ctrl para mover
+Bloquear
+Segure 1 s
+Suspender
+Hibernar
+Sair
+Reiniciar
+Desligar
+Desligar mais tarde
+Iniciar timer
+Cancelar timer
+Geral
+Iniciar com o Windows
+Só o ícone da bandeja e o notch aparecem ao entrar
+Atalho global
+Alterar atalho global
+Clique e pressione a nova combinação
+Abrir o painel em
+A última aba que usei
+Perguntar
+Mostrar o notch
+A pequena gota pendurada no topo da tela
+Posição do notch
+Topo ao centro
+Topo à direita
+Mostrar a hora no notch
+Senão, é só uma pequena gota com um ponto
+Ocultar o notch em tela cheia
+Jogos, vídeos e apresentações
+IA (Gemini)
+Chave de API
+Chave de API do Gemini
+Cole uma chave para salvar ou substituir
+Salvar
+Testar chave
+A chave é criptografada para sua conta do Windows (DPAPI) e nunca mais é exibida nem gravada em logs. Obtenha uma grátis em aistudio.google.com/apikey.
+Modelo
+Teste a chave para listar os modelos que ela pode usar, ou digite um id
+Pesquisar na web por padrão
+Novos chats começam com a Pesquisa Google ativada
+Modelo de voz
+Usado pela Voz na aba Perguntar. Teste a chave para listar os modelos live, ou digite um id
+Voz
+A voz com que o Gemini fala. Escolha uma ou digite outro nome. Vale a partir da próxima conversa
+Ativar com “Aura”
+Diga “Aura” para começar a falar; a conversa aparece no notch. Mantém o microfone ligado enquanto o AuraBar está aberto — a palavra é reconhecida neste PC pelo Windows, e nada é enviado ao Gemini antes de ela ser ouvida.
+Ativar com Aura
+Instruções personalizadas
+Opcional. Por exemplo: responda em português, seja breve.
+Aparência
+Tema
+Seguir o Windows
+Claro
+Escuro
+Reduzir movimento
+Desliga as animações mesmo quando o Windows as tem ligadas
+Versão
+Dados do tempo por Open-Meteo.com · Respostas por Google Gemini (sua própria chave de API)
+Atualizar
+Abrir pasta de logs
+Abrir local do arquivo
+Finalizar tarefa…
+Finalizar tarefa
+Carga da CPU
+Últimos 2 min
+Carga da GPU
+Memória em uso
+Rede
+Ligado há
+Top apps ·
+Velocidade da internet
+Papel de parede
+Atual
+Nenhuma imagem encontrada — adicione uma pasta
+Ajustar
+Adicionar pasta
+Modo do Windows
+Modo claro
+Muda o próprio Windows: apps, barra de tarefas e Iniciar
+Cor do AuraBar
+Tema do AuraBar
+Feito / a fazer
+Excluir
+Tempo — mudar cidade
+Mudar cidade ou unidade
+Cidade para o tempo
+Cidade
+ex.: São Paulo
+Alternar entre Celsius e Fahrenheit
+Alternar °C / °F
+Salvar cidade
+Esta semana
+Excluir este evento
+Adicionar um evento
+Adicionar evento
+Nome do evento
+Hora
+Tempo restante
+Redefinir
+O notch mostra a contagem regressiva enquanto o painel está fechado
+Tarefas
+Limpar feitas
+Feitas do total
+Nada a fazer — adicione uma abaixo
+Nova tarefa
+Adicionar uma tarefa…
+Adicionar tarefa
+AuraBar — abrir painel
+Pausar
+Foco
+Resposta pronta
+Desligando em
+Configurações
+Configurações (Ctrl+,)
+Pensando…
+Tentar de novo
+Copiar resposta
+Gerar resposta de novo
+Gerar de novo
+Abrir
+Abrir no Terminal
+Abrir no VS Code
+Copiar caminho
+Renomear
+Cor
+Mover para a esquerda
+Mover para a direita
+Desafixar
+Fixar uma pasta
+ou solte uma aqui
+Idioma
+O idioma do próprio AuraBar. O Gemini responde no idioma em que você escrever ou falar
+Reiniciar agora
+Favoritos e mais usados
+Apps
+Aplicativo
+Melhor resultado
+Arquivos e pastas
+Este app não pode ser iniciado como administrador daqui
+O Windows não conseguiu iniciar esse app
+O Windows não conseguiu abrir isso
+Dê um nome e algum texto ao trecho
+Parar
+Enviar
+A área de transferência não tem texto
+A chave de API salva não pôde ser lida neste PC. Digite-a novamente em Configurações.
+Respondido sem pesquisa na web — a cota de pesquisa da sua chave acabou, então Pesquisar na web foi desativado.
+O Gemini devolveu uma resposta vazia. Tente de novo.
+Gravação: ligada
+Gravação: desligada
+Pesquisar…
+Limpar tudo
+Nada copiado ainda
+Nada encontrado
+Link
+Imagem
+Arquivos
+Não foi possível copiar isso
+Clique de novo para excluir tudo
+Histórico da área de transferência excluído
+“Copiado” no notch: sim
+“Copiado” no notch: não
+O Windows não mudou o modo
+O Windows não alternou o hotspot
+Abrir configurações
+Ligado
+Desligado
+Nenhum dispositivo
+Redes Wi-Fi
+Configurações de Wi-Fi
+Procurando…
+O Wi-Fi está desligado
+Conectado
+Protegida
+Dispositivos Bluetooth
+Configurações de Bluetooth
+Procurando dispositivos pareados…
+Pareado
+Configurações de som
+Não foi possível alternar aqui — abrindo Configurações de som
+Não foi possível abrir as Configurações do Windows
+Caminho copiado
+Pasta fixada
+Não foi possível copiar os arquivos
+Essa pasta já está fixada
+Não foi possível iniciar o timer de desligamento
+Timer de desligamento cancelado
+Não foi possível cancelar o timer de desligamento
+Não foi possível alterar Iniciar com o Windows
+Pressione teclas…
+Segure Ctrl, Alt, Shift ou Win e pressione uma tecla. Esc cancela.
+Salvo.
+Verificando…
+✓ A chave funciona
+Nenhuma chave salva
+A chave salva não pode ser lida neste PC — digite-a novamente
+Não foi possível abrir a pasta de logs
+Papel de parede definido
+Não foi possível definir esse papel de parede
+Não foi possível mudar o ajuste
+Não foi possível mudar o modo do Windows
+Preencher
+Estender
+Centralizar
+Sistema
+Processador
+Sem contadores de GPU
+Disco
+Não foi possível abrir o local do arquivo
+Iniciar
+Procurando…
+Defina sua cidade
+Dê um nome ao evento
+Digite uma hora como 11:00 ou 2pm
+Nenhum evento próximo
+Pausado
+Pronto
+Retomar
+Encerrar voz
+Ativar som
+Silenciar
+Conectando…
+Adicione sua chave de API do Gemini em Configurações.
+O microfone parou. Verifique se ainda está conectado.
+Falando…  toque para interromper
+Silenciado
+Ouvindo…
+A sessão de voz atingiu o limite de tempo.
+dourado quente
+azul-céu
+verde fresco
+rosa
+violeta suave
+Não foi possível colocar isso na área de transferência
+Controles
+Hoje
+Sistema
+Clipboard
+Pastas
+Energia
+Concluído.
+O tempo de foco acabou
+Voz indisponível
+Conectando
+Falando
+Ouvindo
+Abrir AuraBar
+Sair
+Mostrar notch
+Ocultar notch
+Iniciar com o Windows: sim
+Iniciar com o Windows: não
+Localizar…
+Nome da pasta
+Mover para cá
+Fixar pasta
+Copiar código
+Limpo
+Quase limpo
+Parcialmente nublado
+Encoberto
+Neblina
+Garoa
+Chuva
+Neve
+Pancadas de chuva
+Pancadas de neve
+Tempestade
+Nublado
+Amanhã
+Ontem
+Indisponível
+A chave de API do Gemini não foi aceita. Verifique-a em Configurações.
+Esse modelo não está disponível. Escolha outro modelo em Configurações.
+Sua chave de API não tem cota gratuita para este modelo. Escolha outro modelo em Configurações (Testar chave lista todos) ou ative o faturamento da chave.
+A cota da sua chave de API para este modelo acabou por enquanto. Tente mais tarde ou escolha outro modelo em Configurações.
+Muitas solicitações agora. Tente de novo em instantes.
+O Gemini está com problemas no momento. Tente de novo em breve.
+Não foi possível acessar o Gemini. Verifique sua conexão com a internet.
+O Gemini demorou demais para responder. Tente de novo ou escolha outro modelo em Configurações.
+A conexão com o Gemini foi perdida. Tente de novo.
+O Gemini demorou demais para conectar. Tente de novo.
+A chave de API do Gemini não foi aceita para voz. Verifique-a em Configurações.
+Esse modelo de voz não está disponível.
+A cota de voz da sua chave acabou por enquanto. Tente mais tarde.
+A conexão com o Gemini foi perdida.
+O Gemini encerrou a sessão de voz. Tente de novo em breve.
+O Gemini encerrou a sessão de voz.
+Nenhum microfone disponível. Conecte um e permita que apps da área de trabalho o usem em Configurações do Windows › Privacidade › Microfone.
+Nenhum dispositivo de saída de som disponível.
+estourou a cota
+não está disponível
+não está respondendo
+está ocupado
+Perguntar à IA sobre “{0}”
+Respondido por {0} — {1} {2} agora.
+Respondido por {0} — {1} estava falhando há pouco.
+Pesquisar em {0} item…
+Pesquisar em {0} itens…
+Guardado criptografado neste PC · itens não fixados são excluídos após {0} dia
+Guardado criptografado neste PC · itens não fixados são excluídos após {0} dias
+Guardado criptografado neste PC · os {0} itens não fixados mais recentes são mantidos
+Conectando a {0}…
+Mais {0} tocando
+O Windows não alternou {0}
+{0} pastas fixadas
+1 item
+{0} itens
+{0} movido para {1}
+{0} copiado para {1}
+{0} está em uso por outro app. Escolha outro.
+✓ A chave funciona — {0} modelos Flash disponíveis
+Salva: {0}
+Este atalho não está ativo — outro app pode estar usando.
+Finalizar {0}? O trabalho não salvo será perdido.
+Monitor {0}
+Papel de parede definido em {0}
+1 thread
+{0} threads
+{0} livres
+Disco {0}
+{0} finalizado
+Não foi possível finalizar {0}
+“{0}” não encontrado
+Atualizando…
+Sem conexão
+{0} minutos concluídos.
+Faça uma pausa.
+Mover para {0}
+Copiar para {0}
+Continue segurando…
+1 minuto concluído.
+seg
+ter
+qua
+qui
+sex
+sáb
+dom
+jan
+fev
+mar
+abr
+mai
+jun
+jul
+ago
+set
+out
+nov
+dez
+Iniciar teste
+Testar de novo
+Servidor: {0}
+Testando ping…
+Testando download…
+Testando upload…
+desde {0}
+Em {0}
+hoje
+Nada em {0}
+Este PC
+Online
+Mais
+Fotos do Unsplash, via picsum.photos
+Carregando…
+Foto de {0}
+Papel de parede online
+Nenhum papel de parede online no momento
+Não foi possível carregar os papéis de parede online. Verifique sua conexão com a internet.
+Não foi possível baixar essa imagem

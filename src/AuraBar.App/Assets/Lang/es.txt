@@ -1,0 +1,442 @@
+Quitar fragmento
+Quitar este fragmento
+Ejecutar como administrador
+Buscar apps, archivos y fragmentos
+Buscar apps, archivos, carpetas, fragmentos…
+Fragmentos
+Añadir
+Añade un fragmento de texto, p. ej. @email
+Nombre del fragmento
+Texto del fragmento
+El texto que pega
+Cancelar
+Guardar fragmento
+Mostrar en carpeta
+Destacar
+Mover
+Preguntar a la IA
+Añade tu clave de API de Gemini
+La clave es gratis en Google AI Studio. Se guarda cifrada en este PC.
+Abrir Ajustes
+Obtener una clave
+Pregunta lo que quieras
+Resumir portapapeles
+Explicar este error
+Traducir al hindi
+Interrumpir
+Empezar de nuevo
+Terminar
+Mensaje
+Pregunta lo que quieras…  (Mayús+Intro para nueva línea)
+Buscar en la web
+Basar las respuestas en la Búsqueda de Google
+Nuevo chat
+Nuevo chat (Ctrl+L)
+Habla con Gemini — usa tu micrófono mientras está activo
+Buscar en el historial del portapapeles
+Todo
+Texto
+Imágenes
+Enlaces
+Código
+Opciones del portapapeles
+El historial del portapapeles está desactivado
+Cuando está activado, AuraBar recuerda lo que copias — texto, enlaces, código, imágenes — para que puedas pegarlo más tarde. Se guarda cifrado solo en este PC. Lo que un gestor de contraseñas marca como privado nunca se registra.
+Activar
+Copia algo y aparecerá aquí
+Imagen copiada
+Tipo
+Tamaño
+Copiado
+Pegar
+Quitar
+Copiar
+Fijar
+Filtro
+Salida de sonido
+Luz nocturna
+Modo oscuro
+Zona con cobertura móvil
+Volumen
+Brillo
+No se reproduce nada
+Pista anterior
+Pista siguiente
+Buscar posición
+Cerrar lista
+Cerrar (Esc)
+Rápido
+Escritorio
+Descargas
+Documentos
+Suelta archivos en una carpeta para copiar · mantén Ctrl para mover
+Bloquear
+Mantén 1 s
+Suspender
+Hibernar
+Cerrar sesión
+Reiniciar
+Apagar
+Apagar más tarde
+Iniciar temporizador
+Cancelar temporizador
+General
+Iniciar con Windows
+Al iniciar sesión solo aparecen el icono de la bandeja y la muesca
+Atajo global
+Cambiar atajo global
+Haz clic y pulsa la nueva combinación
+Abrir el panel en
+La última pestaña que usé
+Preguntar
+Mostrar la muesca
+La pequeña gota que cuelga de la parte superior de la pantalla
+Posición de la muesca
+Arriba al centro
+Arriba a la derecha
+Mostrar la hora en la muesca
+Si no, es solo una pequeña gota con un punto
+Ocultar la muesca en pantalla completa
+Juegos, vídeos y presentaciones
+IA (Gemini)
+Clave de API
+Clave de API de Gemini
+Pega una clave para guardarla o reemplazarla
+Guardar
+Probar clave
+La clave se cifra para tu cuenta de Windows (DPAPI) y nunca se vuelve a mostrar ni se escribe en los registros. Consigue una gratis en aistudio.google.com/apikey.
+Modelo
+Prueba la clave para listar los modelos que puede usar, o escribe un id
+Buscar en la web por defecto
+Los chats nuevos empiezan con la Búsqueda de Google activada
+Modelo de voz
+Lo usa Voz en la pestaña Preguntar. Prueba la clave para listar los modelos live, o escribe un id
+Voz
+La voz con la que habla Gemini. Elige una o escribe otro nombre. Se aplica desde la próxima conversación
+Activar con «Aura»
+Di «Aura» para empezar a hablar; la conversación se muestra en la muesca. Mantiene el micrófono encendido mientras AuraBar está abierto — Windows reconoce la palabra en este PC y no se envía nada a Gemini antes de oírla.
+Activar con Aura
+Instrucciones personalizadas
+Opcional. Por ejemplo: responde en español, sé breve.
+Apariencia
+Tema
+Seguir a Windows
+Claro
+Oscuro
+Reducir movimiento
+Desactiva las animaciones aunque Windows las tenga activadas
+Versión
+Datos del tiempo de Open-Meteo.com · Respuestas de Google Gemini (tu propia clave de API)
+Actualizar
+Abrir carpeta de registros
+Abrir ubicación del archivo
+Finalizar tarea…
+Finalizar tarea
+Carga de CPU
+Últimos 2 min
+Carga de GPU
+Memoria en uso
+Red
+Encendido hace
+Apps principales ·
+Velocidad de internet
+Fondo
+Actual
+No se encontraron imágenes — añade una carpeta
+Ajustar
+Añadir carpeta
+Modo de Windows
+Modo claro
+Cambia el propio Windows: apps, barra de tareas e Inicio
+Color de AuraBar
+Tema de AuraBar
+Hecho / sin hacer
+Eliminar
+Tiempo — cambiar ciudad
+Cambiar ciudad o unidad
+Ciudad para el tiempo
+Ciudad
+p. ej. Madrid
+Cambiar entre Celsius y Fahrenheit
+Cambiar °C / °F
+Guardar ciudad
+Esta semana
+Eliminar este evento
+Añadir un evento
+Añadir evento
+Nombre del evento
+Hora
+Tiempo restante
+Restablecer
+La muesca muestra la cuenta atrás mientras el panel está cerrado
+Tareas
+Borrar hechas
+Hechas del total
+Nada que hacer — añade una abajo
+Nueva tarea
+Añade una tarea…
+Añadir tarea
+AuraBar — abrir panel
+Pausar
+Concentración
+Respuesta lista
+Apagado en
+Ajustes
+Ajustes (Ctrl+,)
+Pensando…
+Reintentar
+Copiar respuesta
+Regenerar respuesta
+Regenerar
+Abrir
+Abrir en Terminal
+Abrir en VS Code
+Copiar ruta
+Renombrar
+Color
+Mover a la izquierda
+Mover a la derecha
+Desfijar
+Fijar una carpeta
+o suelta una aquí
+Idioma
+El idioma de AuraBar. Gemini responde en el idioma en que escribas o hables
+Reiniciar ahora
+Destacados y más usados
+Apps
+Aplicación
+Mejor resultado
+Archivos y carpetas
+Esta app no se puede iniciar como administrador desde aquí
+Windows no pudo iniciar esa app
+Windows no pudo abrir eso
+Dale al fragmento un nombre y algo de texto
+Detener
+Enviar
+El portapapeles no tiene texto
+No se pudo leer en este PC la clave de API guardada. Vuelve a introducirla en Ajustes.
+Respondido sin búsqueda web — la cuota de búsqueda de tu clave se agotó, así que se desactivó Buscar en la web.
+Gemini devolvió una respuesta vacía. Inténtalo de nuevo.
+Grabación: activada
+Grabación: desactivada
+Buscar…
+Borrar todo
+Aún no se ha copiado nada
+Sin coincidencias
+Enlace
+Imagen
+Archivos
+No se pudo copiar eso
+Haz clic otra vez para eliminarlo todo
+Historial del portapapeles eliminado
+«Copiado» en la muesca: sí
+«Copiado» en la muesca: no
+Windows no cambió el modo
+Windows no cambió la zona con cobertura
+Abrir ajustes
+Sí
+No
+Sin dispositivo
+Redes Wi-Fi
+Ajustes de Wi-Fi
+Buscando…
+El Wi-Fi está apagado
+Conectado
+Protegida
+Dispositivos Bluetooth
+Ajustes de Bluetooth
+Buscando dispositivos emparejados…
+Emparejado
+Ajustes de sonido
+No se pudo cambiar aquí — abriendo Ajustes de sonido
+No se pudo abrir la Configuración de Windows
+Ruta copiada
+Carpeta fijada
+No se pudieron copiar los archivos
+Esa carpeta ya está fijada
+No se pudo iniciar el temporizador de apagado
+Temporizador de apagado cancelado
+No se pudo cancelar el temporizador de apagado
+No se pudo cambiar Iniciar con Windows
+Pulsa teclas…
+Mantén Ctrl, Alt, Mayús o Win y pulsa una tecla. Esc cancela.
+Guardado.
+Comprobando…
+✓ La clave funciona
+Ninguna clave guardada
+La clave guardada no se puede leer en este PC — introdúcela de nuevo
+No se pudo abrir la carpeta de registros
+Fondo aplicado
+No se pudo aplicar ese fondo
+No se pudo cambiar el ajuste
+No se pudo cambiar el modo de Windows
+Rellenar
+Expandir
+Centrar
+Sistema
+Procesador
+Sin contadores de GPU
+Disco
+No se pudo abrir la ubicación del archivo
+Iniciar
+Buscando…
+Elige tu ciudad
+Ponle un nombre al evento
+Escribe una hora como 11:00 o 2pm
+No hay próximos eventos
+En pausa
+Listo
+Reanudar
+Terminar voz
+Activar sonido
+Silenciar
+Conectando…
+Añade tu clave de API de Gemini en Ajustes.
+El micrófono se detuvo. Comprueba que sigue conectado.
+Hablando…  toca para interrumpir
+Silenciado
+Escuchando…
+La sesión de voz alcanzó su límite de tiempo.
+oro cálido
+azul cielo
+verde fresco
+rosa
+violeta suave
+No se pudo poner eso en el portapapeles
+Controles
+Hoy
+Sistema
+Portapapeles
+Carpetas
+Energía
+Hecho.
+Se acabó el tiempo de concentración
+Voz no disponible
+Conectando
+Hablando
+Escuchando
+Abrir AuraBar
+Salir
+Mostrar muesca
+Ocultar muesca
+Iniciar con Windows: sí
+Iniciar con Windows: no
+Localizar…
+Nombre de la carpeta
+Mover aquí
+Fijar carpeta
+Copiar código
+Despejado
+Mayormente despejado
+Parcialmente nublado
+Cubierto
+Niebla
+Llovizna
+Lluvia
+Nieve
+Chubascos
+Chubascos de nieve
+Tormenta
+Nublado
+Mañana
+Ayer
+No disponible
+No se aceptó la clave de API de Gemini. Revísala en Ajustes.
+Ese modelo no está disponible. Elige otro modelo en Ajustes.
+Tu clave de API no tiene cuota gratuita para este modelo. Elige otro modelo en Ajustes (Probar clave los lista) o activa la facturación de la clave.
+La cuota de tu clave de API para este modelo se agotó por ahora. Inténtalo más tarde o elige otro modelo en Ajustes.
+Demasiadas solicitudes ahora mismo. Inténtalo en un momento.
+Gemini tiene problemas en este momento. Inténtalo en breve.
+No se pudo conectar con Gemini. Comprueba tu conexión a internet.
+Gemini tardó demasiado en responder. Inténtalo de nuevo o elige otro modelo en Ajustes.
+Se perdió la conexión con Gemini. Inténtalo de nuevo.
+Gemini tardó demasiado en conectar. Inténtalo de nuevo.
+No se aceptó la clave de API de Gemini para voz. Revísala en Ajustes.
+Ese modelo de voz no está disponible.
+La cuota de voz de tu clave se agotó por ahora. Inténtalo más tarde.
+Se perdió la conexión con Gemini.
+Gemini terminó la sesión de voz. Inténtalo en breve.
+Gemini terminó la sesión de voz.
+No hay ningún micrófono disponible. Conecta uno y permite que las apps de escritorio lo usen en Configuración de Windows › Privacidad › Micrófono.
+No hay ningún dispositivo de salida de sonido disponible.
+superó su cuota
+no está disponible
+no responde
+está ocupado
+Preguntar a la IA sobre «{0}»
+Respondido por {0} — {1} {2} ahora mismo.
+Respondido por {0} — {1} estaba fallando hace un momento.
+Buscar en {0} elemento…
+Buscar en {0} elementos…
+Guardado cifrado en este PC · los elementos sin fijar se eliminan tras {0} día
+Guardado cifrado en este PC · los elementos sin fijar se eliminan tras {0} días
+Guardado cifrado en este PC · se conservan los {0} elementos sin fijar más recientes
+Conectando con {0}…
+{0} más reproduciéndose
+Windows no cambió {0}
+{0} carpetas fijadas
+1 elemento
+{0} elementos
+{0} movido a {1}
+{0} copiado a {1}
+{0} lo está usando otra app. Elige otro.
+✓ La clave funciona — {0} modelos Flash disponibles
+Guardada: {0}
+Este atajo no está activo — puede que otra app lo esté usando.
+¿Finalizar {0}? Se perderá el trabajo sin guardar.
+Monitor {0}
+Fondo aplicado en {0}
+1 hilo
+{0} hilos
+{0} libres
+Disco {0}
+{0} finalizado
+No se pudo finalizar {0}
+No se encontró «{0}»
+Actualizando…
+Sin conexión
+{0} minutos completados.
+Tómate un descanso.
+Mover a {0}
+Copiar a {0}
+Sigue manteniendo…
+1 minuto completado.
+lun
+mar
+mié
+jue
+vie
+sáb
+dom
+ene
+feb
+mar
+abr
+may
+jun
+jul
+ago
+sep
+oct
+nov
+dic
+Iniciar prueba
+Probar de nuevo
+Servidor: {0}
+Probando ping…
+Probando descarga…
+Probando subida…
+desde {0}
+El {0}
+hoy
+Nada el {0}
+Este PC
+En línea
+Más
+Fotos de Unsplash, vía picsum.photos
+Cargando…
+Foto de {0}
+Fondo en línea
+No hay fondos en línea ahora mismo
+No se pudieron cargar los fondos en línea. Comprueba tu conexión a internet.
+No se pudo descargar esa imagen

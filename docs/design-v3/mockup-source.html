@@ -1,0 +1,318 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{
+  --panel:#0A0A0B; --tile:#161618; --tile2:#1E1E21; --tile3:#26262A;
+  --stroke:rgba(255,255,255,.06);
+  --t1:#F5F3EF; --t2:rgba(245,243,239,.58); --t3:rgba(245,243,239,.36);
+  --amb:#E6B869; --amb2:#F3CF8C; --ambdk:#3A2F1C; --ambtx:#2A1F0B;
+  --green:#8FD67E; --violet:#C9A2F5; --blue:#7CB8F5; --red:#FF6F61; --pink:#F07FB0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;font-family:"Inter","Segoe UI Variable",sans-serif;color:var(--t1);-webkit-font-smoothing:antialiased;
+ background:
+  linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(20,14,6,.35) 100%),
+  radial-gradient(900px 380px at 78% 62%, rgba(255,214,150,.85), transparent 70%),
+  radial-gradient(700px 300px at 20% 20%, rgba(170,190,215,.9), transparent 70%),
+  linear-gradient(180deg,#9FB3C8 0%,#C9C3B3 38%,#E3C99A 58%,#7A6A55 72%,#3E3A33 100%);}
+.hills{position:absolute;left:0;right:0;bottom:0;height:330px;
+ background:
+  radial-gradient(900px 140px at 20% 100%, #2D3329 0%, transparent 70%),
+  radial-gradient(1000px 160px at 85% 100%, #3A3A2C 0%, transparent 70%),
+  repeating-linear-gradient(172deg, rgba(255,230,180,.0) 0 18px, rgba(255,230,180,.10) 18px 20px),
+  linear-gradient(180deg, rgba(90,95,95,.0), rgba(40,40,36,.9));
+ -webkit-mask: linear-gradient(180deg, transparent 0, #000 40%);}
+.taskbar{position:absolute;bottom:0;left:0;right:0;height:48px;background:rgba(18,18,20,.78);backdrop-filter:blur(30px);display:flex;align-items:center;justify-content:center;gap:10px}
+.taskbar i{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.14)}
+.taskbar i:first-child{background:linear-gradient(135deg,#60A5FA,#2563EB)}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell{position:absolute;left:50%;transform:translateX(-50%);top:0}
+.shell>svg.bg{position:absolute;inset:0;stroke:none;filter:drop-shadow(0 24px 50px rgba(0,0,0,.55))}
+.inner{position:absolute;top:0;bottom:0;padding:12px 22px 22px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;justify-content:center;gap:4px}
+.tab{height:30px;padding:0 13px;border-radius:999px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--t2)}
+.tab.on{background:rgba(230,184,105,.16);color:var(--amb2)}
+.tile{background:var(--tile);border:1px solid var(--stroke);border-radius:18px;position:relative;overflow:hidden}
+.pad{padding:16px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.h{font-size:14px;font-weight:700}
+.cap{font-size:12px;color:var(--t2)}
+.cap3{font-size:11.5px;color:var(--t3)}
+.num{font-variant-numeric:tabular-nums}
+.chip{height:28px;padding:0 12px;border-radius:999px;background:var(--tile2);font-size:12px;color:var(--t2);display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--amb);color:var(--ambtx)}
+.kbd{height:22px;padding:0 7px;border-radius:6px;background:var(--tile3);font-size:11px;font-weight:600;color:var(--t2);display:inline-flex;align-items:center}
+.btn{height:38px;padding:0 18px;border-radius:12px;background:var(--amb);color:var(--ambtx);font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:var(--tile3);color:var(--t1)}
+.ib{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tile2);color:var(--t2)}
+.ib svg{width:15px;height:15px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--amb)}
+.sec{font-size:11px;font-weight:700;color:var(--t3);letter-spacing:.02em;margin:4px 0 6px 4px}
+.appic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex:none}
+.note{position:absolute;font-size:12px;color:#fff;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:6px 10px;max-width:230px;line-height:1.38}
+.note b{color:var(--amb2)}
+.label{position:absolute;left:28px;bottom:66px;font-size:13px;color:rgba(255,255,255,.85);font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.label span{display:block;font-size:22px;color:#fff;font-weight:800;margin-bottom:2px}
+</style></head>
+<body><div class="hills"></div>
+<div id="root"></div>
+<div class="taskbar"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+const I={
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ wifi:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r=".8"/>',
+ bt:'<path d="m7 7 10 10-5 5V2l5 5L7 17"/>',
+ spk:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ chev:'<path d="m6 9 6 6 6-6"/>', chevr:'<path d="m9 6 6 6-6 6"/>',
+ prev:'<path d="M19 6v12L9 12z"/><path d="M5 5v14"/>', next:'<path d="M5 6v12l10-6z"/><path d="M19 5v14"/>',
+ pause:'<path d="M9 5v14M15 5v14"/>', play:'<path d="M7 5v14l12-7z"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+ pin:'<path d="M12 17v5"/><path d="M5 17h14l-2-4V6a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v7z"/>',
+ text:'<path d="M4 6h16M4 12h16M4 18h10"/>', link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>', img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', check:'<path d="m5 12 5 5 9-10"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>', up:'<path d="M12 19V5M6 11l6-6 6 6"/>', down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ restart:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/>', power:'<path d="M12 3v9"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/>',
+ logout:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>', snow:'<path d="M12 2v20M4 7l16 10M20 7 4 17"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+ terminal:'<path d="M5 7l5 5-5 5M12 17h7"/>', monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>', drop:'<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>',
+ cloud:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/>', mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>', hotspot:'<circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+ plane:'<path d="M10 3.5a2 2 0 0 1 4 0V9l7 4v2l-7-2v5l2 2v1l-4-1-4 1v-1l2-2v-5l-7 2v-2l7-4z"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+};
+const ic=(n,s='')=>`<svg viewBox="0 0 24 24" style="${s}">${I[n]}</svg>`;
+const TABS=['Controls','Today','Ask','Folders','Stats','Clipboard','Apps','Wallpaper','Power'];
+const tab=new URLSearchParams(location.search).get('t')||'controls';
+
+/* shape that hangs from the top edge: concave shoulders + rounded bottom (the dewdrop, scaled up) */
+function shape(w,h,s,r){const T=w+2*s;return {T,d:`M0 0 L${T} 0 Q${T-s} 0 ${T-s} ${s} L${T-s} ${h-r} A${r} ${r} 0 0 1 ${T-s-r} ${h} L${s+r} ${h} A${r} ${r} 0 0 1 ${s} ${h-r} L${s} ${s} Q${s} 0 0 0 Z`};}
+function panel(w,h,content){const p=shape(w,h,26,30);
+ return `<div class="shell" style="width:${p.T}px;height:${h}px"><svg class="bg" viewBox="0 0 ${p.T} ${h}" width="${p.T}" height="${h}"><path d="${p.d}" fill="#0A0A0B"/></svg>
+ <div class="inner" style="left:26px;right:26px">${tabbar()}${content}</div></div>`;}
+const tabbar=()=>`<div class="tabs">${TABS.map(t=>`<div class="tab ${t.toLowerCase()===tab?'on':''}">${t}</div>`).join('')}</div>`;
+
+/* reusable bits */
+const toggle=(icon,title,sub,on,split=false)=>`<div class="tile" style="height:66px;display:flex;align-items:center;${on?'background:var(--amb);border-color:transparent;color:var(--ambtx)':''}">
+ <div style="flex:1;display:flex;align-items:center;gap:12px;padding:0 14px">
+  <div style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:${on?'rgba(42,31,11,.12)':'var(--tile3)'}">${ic(icon,'width:17px;height:17px')}</div>
+  <div style="flex:1;text-align:center;padding-right:${split?0:36}px"><div style="font-size:13.5px;font-weight:700">${title}</div><div style="font-size:11.5px;font-weight:600;opacity:.62">${sub}</div></div></div>
+ ${split?`<div style="width:46px;height:100%;display:grid;place-items:center;border-left:1px solid ${on?'rgba(42,31,11,.18)':'var(--stroke)'}">${ic('chev','width:16px')}</div>`:''}</div>`;
+const slider=(icon,pct,label='')=>`<div class="tile" style="height:44px;padding:0">
+ <div style="position:absolute;left:0;top:0;bottom:0;width:${pct}%;background:var(--amb);border-radius:18px 12px 12px 18px"></div>
+ <div class="row" style="position:relative;height:100%;padding:0 16px">${ic(icon,'width:16px;color:var(--ambtx)')}<span style="font-size:12px;font-weight:700;color:var(--ambtx)">${label}</span><span class="sp"></span><span class="num" style="font-size:12.5px;font-weight:700">${pct}%</span></div></div>`;
+const ring=(pct,col,size=104,sw=9,inner='')=>{const R=(size-sw)/2,C=2*Math.PI*R;return `<div style="position:relative;width:${size}px;height:${size}px">
+ <svg viewBox="0 0 ${size} ${size}" style="position:absolute;inset:0;transform:rotate(-90deg);stroke-width:${sw}"><circle cx="${size/2}" cy="${size/2}" r="${R}" stroke="#2A2A2E"/><circle cx="${size/2}" cy="${size/2}" r="${R}" stroke="${col}" stroke-dasharray="${C*pct} ${C}"/></svg>
+ <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center">${inner}</div></div>`;};
+const art=(a,b,s=56,r=12)=>`<div style="width:${s}px;height:${s}px;border-radius:${r}px;flex:none;background:linear-gradient(135deg,${a},${b});position:relative"><div style="position:absolute;inset:0;border-radius:${r}px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%)"></div></div>`;
+
+const V={};
+V.controls=()=>panel(900,404,`
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+  ${toggle('wifi','Wi-Fi','Airtel_5G',true,true)}${toggle('bt','Bluetooth','Buds Pro · 80%',false,true)}${toggle('spk','Sound output','Speakers',true,true)}
+  ${toggle('moon','Night light','Off · on at 19:00',false,true)}${toggle('contrast','Dark mode','On',true)}${toggle('hotspot','Mobile hotspot','Off',false)}
+ </div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${slider('spk',64,'Volume')}${slider('sun',78,'Brightness')}</div>
+ <div class="tile" style="padding:14px 16px">
+  <div style="position:absolute;inset:0;background:linear-gradient(110deg,rgba(150,90,170,.28),transparent 55%)"></div>
+  <div class="row" style="position:relative;gap:14px">
+   ${art('#8A4E9C','#E07A9A',64,14)}
+   <div style="flex:1;min-width:0"><div class="cap3 row" style="gap:6px;margin-bottom:3px">${ic('spk','width:12px')}Speakers · YouTube in Chrome</div>
+    <div style="font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">lofi beats to study and relax</div><div class="cap">Lofi Girl</div></div>
+   <div class="row" style="gap:10px"><div class="ib" style="width:36px;height:36px">${ic('prev','width:14px;fill:currentColor')}</div>
+    <div style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#F3E9D6;color:#1a1408">${ic('pause','width:18px;stroke-width:3')}</div>
+    <div class="ib" style="width:36px;height:36px">${ic('next','width:14px;fill:currentColor')}</div></div></div>
+  <div class="row num" style="position:relative;margin-top:12px;gap:12px"><span class="cap3">12:04</span><div class="bar" style="flex:1;height:4px"><i style="width:19%"></i></div><span class="cap3">62:15</span>
+   <span class="chip" style="height:24px;font-size:11px">2 more playing ${ic('chev','width:12px')}</span></div>
+ </div>`);
+
+V.today=()=>{
+ const days=[['Mon',12],['Tue',13],['Wed',14],['Thu',15],['Fri',16],['Sat',17],['Sun',18]];
+ const todos=[['Submit OS assignment',true],['Call Rahul about the trip',false],['Buy printer ink',false],['Gym — leg day',false]];
+ return panel(980,424,`<div style="flex:1;display:grid;grid-template-columns:170px 1fr 290px;gap:10px">
+ <div style="display:grid;grid-template-rows:1fr 128px;gap:10px">
+  <div class="tile" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+   <div class="num" style="font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em">20</div>
+   <div style="display:flex;gap:5px;margin:8px 0"><i style="width:6px;height:6px;border-radius:50%;background:var(--amb)"></i><i style="width:6px;height:6px;border-radius:50%;background:var(--amb)"></i><i style="width:6px;height:6px;border-radius:50%;background:var(--amb)"></i></div>
+   <div class="num" style="font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em">47</div>
+   <div class="cap" style="margin-top:10px">PM · Tue 13 Oct</div></div>
+  <div class="tile" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+   ${ic('moon','width:26px;height:26px;color:var(--amb2)')}<div class="num" style="font-size:26px;font-weight:800;margin-top:4px">29°C</div><div class="cap">Clear · New Delhi</div></div>
+ </div>
+ <div style="display:grid;grid-template-rows:auto 1fr;gap:10px">
+  <div class="tile pad"><div class="row"><span class="h">This week</span><span class="sp"></span><span class="cap3">Oct 12 – 18</span></div>
+   <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center">
+    ${days.map(([d,n])=>`<div style="padding:6px 0;border-radius:12px;${n===13?'background:var(--amb);color:var(--ambtx)':''}"><div style="font-size:10.5px;font-weight:700;opacity:.6">${d}</div><div class="num" style="font-size:16px;font-weight:800;margin-top:2px">${n}</div>${[14,16].includes(n)?'<i style="display:block;width:4px;height:4px;border-radius:50%;background:var(--pink);margin:3px auto 0"></i>':''}</div>`).join('')}</div>
+   <div class="row" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--tile2)"><i style="width:4px;height:30px;border-radius:4px;background:var(--pink)"></i><div><div style="font-size:13px;font-weight:700">Tomorrow · 11:00 AM</div><div class="cap">DBMS viva — Lab 3</div></div><span class="sp"></span><span class="cap3">in 14 h</span></div></div>
+  <div class="tile pad" style="display:flex;gap:16px;align-items:center">
+   ${ring(.62,'var(--amb)',118,9,`<div><div class="num" style="font-size:24px;font-weight:800">15:42</div><div class="cap3">Focus</div></div>`)}
+   <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+    <div class="row" style="gap:6px">${['5m','15m','25m','45m','1h'].map(x=>`<span class="chip ${x==='25m'?'on':''}" style="flex:1;justify-content:center;padding:0">${x}</span>`).join('')}</div>
+    <div class="row" style="gap:8px"><span class="btn ghost" style="flex:1">${ic('pause','width:14px')}Pause</span><span class="btn ghost" style="flex:1">Reset</span></div>
+    <div class="cap3">Notch shows the countdown while the panel is closed</div></div></div>
+ </div>
+ <div class="tile pad" style="display:flex;flex-direction:column">
+  <div class="row"><span class="h">To-do</span><span class="sp"></span><span class="chip" style="height:24px;font-size:11px">1 / 4</span></div>
+  <div style="display:flex;flex-direction:column;gap:6px;margin-top:12px">
+  ${todos.map(([t,d])=>`<div class="row" style="padding:9px 10px;border-radius:12px;background:${d?'transparent':'var(--tile2)'}">
+    <div style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;${d?'background:var(--green);color:#10200c':'border:1.8px solid var(--t3)'}">${d?ic('check','width:12px;stroke-width:3'):''}</div>
+    <span style="font-size:13px;font-weight:600;${d?'text-decoration:line-through;color:var(--t3)':''}">${t}</span></div>`).join('')}</div>
+  <span class="sp"></span>
+  <div class="row" style="padding:6px 6px 6px 12px;border-radius:12px;border:1px dashed rgba(255,255,255,.14)">${ic('plus','width:14px;color:var(--t3)')}<span class="cap3" style="flex:1">Add a to-do…</span><div style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--amb);color:var(--ambtx)">${ic('arrow','width:14px;stroke-width:2.4')}</div></div>
+ </div></div>`);};
+
+V.ask=()=>panel(900,470,`<div style="flex:1;display:flex;flex-direction:column;gap:12px;min-height:0">
+ <div style="flex:1;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+  <div style="align-self:flex-end;max-width:60%;background:var(--ambdk);color:var(--amb2);padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:13.5px;font-weight:600">Best budget mechanical keyboard under ₹4000 for coding?</div>
+  <div class="row" style="align-items:flex-start;gap:10px">
+   <div style="width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--amb);color:var(--ambtx)">${ic('sparkle','width:14px;fill:currentColor')}</div>
+   <div class="tile" style="padding:13px 16px;border-radius:4px 16px 16px 16px;font-size:13.5px;line-height:1.55;max-width:680px">
+    Three keyboards stand out under ₹4000:
+    <ul style="margin:6px 0 6px 18px"><li><b>Keychron C1 / K2</b> — hot-swap, Mac + Windows layouts</li><li><b>Cosmic Byte CB-GK-26</b> — cheapest with brown switches</li><li><b>Redragon Kumara K552</b> — tenkeyless, very durable</li></ul>
+    <span style="color:var(--t2)">Choose brown or red switches for long typing sessions — quieter than blue.</span>
+    <div class="row" style="margin-top:10px;gap:6px">${['amazon.in','rtings.com','reddit.com'].map(s=>`<span class="chip" style="height:24px;font-size:11px">${ic('globe','width:12px')}${s}</span>`).join('')}<span class="sp"></span><span class="cap3 row" style="gap:10px">${ic('copy','width:14px')}${ic('restart','width:14px')}</span></div>
+   </div></div>
+ </div>
+ <div class="row" style="gap:6px">${['Summarize my clipboard','Explain this error','Translate to Hindi','Write a reply'].map(s=>`<span class="chip">${ic('bolt','width:12px;color:var(--amb)')}${s}</span>`).join('')}</div>
+ <div class="tile" style="padding:8px 8px 8px 16px;border-radius:16px;background:var(--tile2)"><div class="row">
+  ${ic('search','width:16px;color:var(--t3)')}<span style="flex:1;font-size:14px;color:var(--t3)">Ask anything… press / for commands</span>
+  <span class="chip on" style="height:26px;font-size:11px">${ic('globe','width:12px')}Web</span><span class="ib">${ic('img')}</span><span class="ib">${ic('mic')}</span>
+  <span class="cap3">gemini-3.6-flash</span>
+  <div style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--amb);color:var(--ambtx)">${ic('arrow','width:16px;stroke-width:2.4')}</div></div></div>
+ </div>`);
+
+V.folders=()=>{const f=[['Projects','D:\\Projects','#E6B869','142'],['College','D:\\Study\\Sem 6','#7CB8F5','58'],['Downloads','C:\\Users\\Abhi\\Downloads','#8FD67E','1,204'],['Design assets','E:\\Assets','#F07FB0','376'],['Screenshots','Pictures\\Screenshots','#C9A2F5','89'],['Client work','D:\\Freelance','#FF9F6E','23'],['Music','E:\\Music','#6EE0D2','612']];
+ return panel(900,368,`<div style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:122px;gap:10px">
+ ${f.map(([n,p,c,k],i)=>`<div class="tile pad" style="display:flex;flex-direction:column;${i===0?'background:var(--tile2);border-color:rgba(230,184,105,.35)':''}">
+   <div class="row" style="align-items:flex-start"><div style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:${c}22;color:${c}">${ic('folder','width:19px;fill:'+c+'40')}</div><span class="sp"></span>
+   ${i===0?`<div class="row" style="gap:4px"><span class="ib" style="width:28px;height:28px">${ic('terminal','width:13px')}</span><span class="ib" style="width:28px;height:28px">${ic('code','width:13px')}</span><span class="ib" style="width:28px;height:28px">${ic('copy','width:12px')}</span></div>`:`<span class="cap3 num">${k}</span>`}</div>
+   <span class="sp"></span><div class="h">${n}</div><div class="cap" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p}</div></div>`).join('')}
+ <div class="tile" style="background:transparent;border:1.5px dashed rgba(255,255,255,.14);display:grid;place-items:center;text-align:center"><div>${ic('plus','width:20px;color:var(--amb)')}<div class="cap" style="margin-top:4px">Pin a folder</div><div class="cap3">or drop one here</div></div></div>
+ </div>
+ <div class="row" style="gap:6px"><span class="cap3" style="margin-right:4px">Quick</span><span class="chip">${ic('monitor','width:12px')}Desktop</span><span class="chip">${ic('down','width:12px')}Downloads</span><span class="chip">${ic('file','width:12px')}Documents</span><span class="sp"></span><span class="cap3">Drop files on a folder to copy · hold Ctrl to move</span></div>`);};
+
+function spark(seed,col){const base={CPU:[30,34,28,45,38,33,40,52,37,35,41,37],GPU:[5,8,12,9,20,14,10,18,12,9,15,12],RAM:[58,58,59,60,60,61,60,61,62,61,61,61]}[seed];const mx=Math.max(...base)*1.15;const w=200,h=34;
+ const d=base.map((v,i)=>`${(i/(base.length-1)*w).toFixed(1)},${(h-v/mx*h).toFixed(1)}`).join(' ');
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="width:100%;height:${h}px"><polyline points="${d}" style="stroke:${col};stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/></svg>`;}
+V.stats=()=>{
+ const g=[['CPU','AMD Ryzen 7 7840HS',.37,'var(--amb)',['4.2 GHz','229 proc']],['GPU','NVIDIA RTX 4060',.12,'var(--violet)',['2.1 / 8.0 GB','54°C']],['RAM','19.4 / 31.9 GB',.61,'var(--green)',['12.5 GB free']]];
+ const apps=[['G','Google Chrome','1.4 GB',.92,'#4285F4'],['V','Visual Studio Code','820 MB',.55,'#22A6F2'],['S','Spotify','410 MB',.28,'#1DB954'],['D','Discord','300 MB',.2,'#5865F2'],['W','WhatsApp','260 MB',.17,'#25D366']];
+ return panel(960,500,`<div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr 300px;grid-template-rows:1fr 76px;gap:10px">
+ ${g.map(([l,s,p,c,ch])=>`<div class="tile pad" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+   ${ring(p,c,112,10,`<div class="num" style="font-size:22px;font-weight:800">${Math.round(p*100)}%</div>`)}
+   <div style="text-align:center"><div class="h">${l}</div><div class="cap3">${s}</div></div>
+   <div class="row" style="gap:5px">${ch.map(x=>`<span class="chip" style="height:22px;font-size:10.5px;padding:0 8px">${x}</span>`).join('')}</div>
+   <div style="width:100%;margin-top:6px"><div class="cap3" style="margin-bottom:4px">Last 2 min</div>${spark(l,c)}</div></div>`).join('')}
+ <div style="grid-row:1/3;grid-column:4;display:grid;grid-template-rows:1fr auto;gap:10px">
+  <div class="tile pad"><div class="row"><span class="cap">Top apps · RAM</span><span class="sp"></span><div class="row" style="gap:2px;background:var(--tile2);border-radius:99px;padding:2px">${['CPU','RAM','GPU'].map(x=>`<span style="font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;${x==='RAM'?'background:var(--amb);color:var(--ambtx)':'color:var(--t2)'}">${x}</span>`).join('')}</div></div>
+   <div style="display:flex;flex-direction:column;gap:9px;margin-top:12px">${apps.map(([a,n,m,p,c])=>`<div><div class="row" style="gap:8px"><div class="appic" style="width:22px;height:22px;font-size:10px;border-radius:6px;background:${c}">${a}</div><span style="font-size:12.5px;font-weight:700;flex:1">${n}</span><span class="cap num">${m}</span></div><div class="bar" style="height:4px;margin:5px 0 0 30px"><i style="width:${p*100}%;background:var(--green)"></i></div></div>`).join('')}</div></div>
+  <div class="tile pad"><div class="row"><span class="cap">Internet speed</span><span class="sp"></span><span class="chip on" style="height:22px;font-size:10.5px;padding:0 8px">Testing upload…</span></div>
+   <div class="row" style="margin-top:12px;gap:12px;white-space:nowrap">
+    <svg viewBox="0 0 70 44" style="width:64px;height:40px;stroke-width:7;flex:none"><path d="M8 40a27 27 0 0 1 54 0" stroke="#2A2A2E"/><path d="M8 40a27 27 0 0 1 46-19" stroke="var(--amb)"/></svg>
+    ${[['286','Mbps ↓','var(--t1)'],['41','Mbps ↑ live','var(--amb2)'],['8','ms ping','var(--t1)']].map(([v,l,c])=>`<div><div class="num" style="font-size:22px;font-weight:800;line-height:1;color:${c}">${v}</div><div class="cap3" style="margin-top:3px">${l}</div></div>`).join('')}</div>
+   <div class="row" style="margin-top:12px;gap:8px"><span class="btn ghost" style="flex:1;height:34px">Cancel</span><span class="cap3">Cloudflare · Mumbai</span></div></div>
+ </div>
+ ${[['Disk C:','412 / 931 GB','44%'],['Network','↓1.2 MB/s ↑300 KB/s','Wi-Fi'],['Up for','5 h 12 m','since 15:35']].map(([l,v,s])=>`<div class="tile" style="padding:12px 16px"><div class="row"><span class="cap3">${l}</span><span class="sp"></span><span class="cap3">${s}</span></div><div class="num" style="font-size:15px;font-weight:800;margin-top:4px;white-space:nowrap">${v}</div></div>`).join('')}
+ </div>`);};
+
+V.clipboard=()=>{
+ const it=[['pin','abhijeet@example.com','',0,'PINNED'],['text','Hey Rahul, what about coffee at 10 tomorrow and then the park?','now',1,'TODAY'],['link','https://www.amazon.in/s?k=mechanical+keyboard','4m',0],['code','npm run dev -- --port 3000','1h',0],['img','Screenshot · 1920 × 1080','2h',0]];
+ return panel(940,470,`<div class="row" style="gap:10px"><div class="tile" style="flex:1;height:42px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--tile2)">${ic('search','width:16px;color:var(--t3)')}<span class="cap" style="flex:1">Search 23 items…</span></div>
+  ${['All','Text','Images','Links','Code'].map(x=>`<span class="chip ${x==='All'?'on':''}">${x}</span>`).join('')}<span class="ib">${ic('gear')}</span></div>
+ <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0">
+  <div style="display:flex;flex-direction:column;gap:3px;overflow:hidden">
+   ${it.map(([i,t,w,on,sec])=>`${sec?`<div class="sec" style="margin-top:${sec==='PINNED'?0:6}px">${sec[0]+sec.slice(1).toLowerCase()}</div>`:''}<div class="row" style="padding:8px 10px;border-radius:12px;${on?'background:var(--ambdk)':''}">
+    <div style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:${on?'rgba(230,184,105,.25)':'var(--tile2)'};color:${on?'var(--amb2)':'var(--t2)'}">${ic(i,'width:14px')}</div>
+    <span style="flex:1;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${on?'color:var(--amb2)':''}">${t}</span><span class="cap3">${w}</span></div>`).join('')}
+  </div>
+  <div class="tile" style="padding:20px;display:flex;flex-direction:column">
+   <div style="font-size:16px;font-weight:700;line-height:1.5">Hey Rahul, what about coffee at 10 tomorrow and then the park?</div><span class="sp"></span>
+   <div style="border-top:1px solid var(--stroke);padding-top:12px;display:grid;grid-template-columns:80px 1fr;row-gap:6px;font-size:12px">
+    <span class="cap3">Type</span><span style="font-weight:600">Text</span><span class="cap3">Size</span><span style="font-weight:600">64 characters · 12 words</span><span class="cap3">Copied</span><span style="font-weight:600">Today, 20:46 · from WhatsApp</span></div>
+   <div class="row" style="margin-top:12px;gap:8px"><span class="btn" style="flex:1">Paste</span><span class="btn ghost">${ic('pin','width:14px')}Pin</span><span class="btn ghost">${ic('sparkle','width:14px')}Ask AI</span></div></div>
+ </div>
+ <div class="row" style="gap:8px;font-size:11.5px;color:var(--t3)"><span class="kbd">↵</span>Paste<span class="kbd">Ctrl C</span>Copy<span class="kbd">Ctrl P</span>Pin<span class="kbd">Del</span>Remove<span class="sp"></span><span class="kbd">↑↓</span>Move<span class="kbd">Tab</span>Filter</div>`);};
+
+V.apps=()=>{
+ const sec=[['Top hit',[['V','Visual Studio Code','Application','#22A6F2',true,true]]],['Apps',[['C','Command Prompt','Application','#3C3C3C'],['C','Control Panel','System','#3B82F6'],['C','Computer Management','System','#6B7280']]],['Files & folders',[['F','college_notes.pdf','D:\\Study\\Sem 6','#EF4444'],['F','College','D:\\Study','#E6B869']]]];
+ return panel(860,580,`<div class="tile" style="height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--tile2);border-color:rgba(230,184,105,.35)">${ic('search','width:17px;color:var(--amb)')}<span style="font-size:15px;font-weight:600">co</span><i style="width:1.5px;height:18px;background:var(--amb)"></i><span class="sp"></span><span class="kbd">Ctrl Alt A</span></div>
+ <div class="row" style="gap:6px"><span class="cap3">Snippets</span>${['@email','@address','gmail','gta 5'].map(x=>`<span class="chip">${ic('bolt','width:12px;color:var(--amb)')}${x}</span>`).join('')}</div>
+ <div style="flex:1;display:flex;flex-direction:column;gap:2px;overflow:hidden">
+ ${sec.map(([s,rows])=>`<div class="sec" style="margin-top:6px">${s}</div>${rows.map(([a,n,t,c,on,star])=>`<div class="row" style="padding:8px 10px;border-radius:12px;${on?'background:var(--ambdk)':''}"><div class="appic" style="background:${c}">${a}</div><span style="font-size:13.5px;font-weight:700;flex:1">${n}</span>
+   ${on?`<span class="cap3 row" style="gap:6px"><span class="kbd">↵</span>Open<span class="kbd">Ctrl ↵</span>Run as admin</span>${ic('star','width:15px;fill:var(--amb);color:var(--amb)')}`:`<span class="cap3">${t}</span>`}</div>`).join('')}`).join('')}
+ <div class="row" style="padding:8px 10px;border-radius:12px;margin-top:6px;border:1px dashed rgba(255,255,255,.12)"><div class="appic" style="background:var(--amb);color:var(--ambtx)">${ic('sparkle','width:14px;fill:currentColor')}</div><span style="font-size:13.5px;font-weight:600;flex:1">Ask AI about “co”</span><span class="kbd">Tab</span></div>
+ </div>`);};
+
+V.wallpaper=()=>{
+ const w=['linear-gradient(160deg,#5A2B2B,#2B1515)','linear-gradient(170deg,#C98B4A,#5C6B33 60%,#3A3A20)','','linear-gradient(180deg,#8FB3CF,#456C88 60%,#2A3F52)','linear-gradient(180deg,#2C2F55,#141629)'];
+ const main='linear-gradient(180deg,rgba(255,226,170,.0) 40%,rgba(30,25,15,.4)),radial-gradient(500px 160px at 70% 55%,#FFD596,transparent 70%),repeating-linear-gradient(172deg,transparent 0 9px,rgba(255,235,190,.35) 9px 10px),linear-gradient(180deg,#A9BACB 0%,#D8C7A4 45%,#8A7A60 70%,#3F3A30)';
+ return panel(1000,420,`<div class="row" style="gap:6px"><span class="chip on">Recent</span><span class="chip">My folders</span><span class="chip">Bing daily</span><span class="cap3" style="margin-left:4px">24 pictures</span><span class="sp"></span><span class="chip">${ic('monitor','width:12px')}Monitor 1</span><span class="ib">${ic('folder')}</span></div>
+ <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:12px;perspective:900px">
+  ${w.map((b,i)=>i===2?`<div style="width:300px;height:176px;border-radius:18px;background:${main};box-shadow:0 18px 40px rgba(0,0,0,.6);position:relative;outline:2px solid var(--amb);outline-offset:3px"><span class="chip on" style="position:absolute;left:10px;bottom:10px;height:24px;font-size:11px">Current</span></div>`:`<div style="width:${i%4===0?64:84}px;height:${i%4===0?120:148}px;border-radius:14px;background:${b};transform:skewX(-10deg);opacity:${i%4===0?.55:.85}"></div>`).join('')}
+ </div>
+ <div class="row" style="gap:8px"><div class="row" style="gap:2px;background:var(--tile2);border-radius:99px;padding:3px">${['Fill','Fit','Span','Center'].map(x=>`<span style="font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;${x==='Fill'?'background:var(--tile3);color:var(--t1)':'color:var(--t2)'}">${x}</span>`).join('')}</div>
+  <span class="chip">${ic('shuffle','width:12px')}Shuffle every 30 min</span><span class="sp"></span>
+  <span class="cap">Theme</span><div class="row" style="gap:2px;background:var(--tile2);border-radius:99px;padding:3px">${[['sun','Light'],['moon','Dark'],['contrast','Auto']].map(([i,x])=>`<span class="row" style="gap:5px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;${x==='Dark'?'background:var(--amb);color:var(--ambtx)':'color:var(--t2)'}">${ic(i,'width:12px')}${x}</span>`).join('')}</div>
+  <span class="cap" style="margin-left:6px">Accent</span>${['#E6B869','#7CB8F5','#8FD67E','#F07FB0','#C9A2F5'].map((c,i)=>`<i style="width:18px;height:18px;border-radius:50%;background:${c};${i===0?'outline:2px solid #fff;outline-offset:2px':''}"></i>`).join('')}
+ </div>`);};
+
+V.power=()=>{
+ const t=[['lock','Lock','',0],['moon','Sleep','',0],['snow','Hibernate','',0],['logout','Sign out','',0],['restart','Restart','',0],['power','Shut down','Keep holding…',.62]];
+ return panel(940,256,`<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+ ${t.map(([i,l,s,p])=>{const R=24,C=2*Math.PI*R;return `<div class="tile" style="height:122px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;${p?'background:#2A1714;border-color:rgba(255,111,97,.45)':''}">
+  <div style="position:relative;width:56px;height:56px;display:grid;place-items:center">${p?`<svg viewBox="0 0 56 56" style="position:absolute;inset:0;transform:rotate(-90deg);stroke-width:3.5"><circle cx="28" cy="28" r="${R}" stroke="rgba(255,111,97,.18)"/><circle cx="28" cy="28" r="${R}" stroke="var(--red)" stroke-dasharray="${C*p} ${C}"/></svg>`:''}
+   ${ic(i,`width:22px;height:22px;color:${p?'var(--red)':'var(--t1)'}`)}</div>
+  <div style="text-align:center"><div style="font-size:13px;font-weight:700">${l}</div><div class="cap3" style="${p?'color:var(--red)':''}">${s||(i==='lock'?'Click':'Hold 1 s')}</div></div></div>`}).join('')}
+ </div>
+ <div class="tile" style="padding:10px 14px"><div class="row">${ic('clock','width:16px;color:var(--t2)')}<span style="font-size:13px;font-weight:700">Shut down later</span><span class="sp"></span>${['15 min','30 min','1 hr','Custom'].map(x=>`<span class="chip ${x==='30 min'?'on':''}">${x}</span>`).join('')}<span class="btn" style="height:32px">Start timer</span></div></div>`);};
+
+/* notch (closed state) — same shape family as the panel */
+function notch(w,h,s,inner,glow){const r=Math.min(w/2,h-s),p=shape(w,h,s,r);
+ return `<div style="position:absolute;left:50%;transform:translateX(-50%);top:0;width:${p.T}px;height:${h}px"><svg viewBox="0 0 ${p.T} ${h}" width="${p.T}" height="${h}" style="position:absolute;inset:0;stroke:none;filter:drop-shadow(0 4px 14px ${glow||'rgba(0,0,0,.4)'})"><path d="${p.d}" fill="#0A0A0B"/></svg>
+ <div style="position:absolute;left:${s}px;right:${s}px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 ${Math.min(h/2,14)}px;font-size:12.5px;font-weight:700;white-space:nowrap">${inner}</div></div>`;}
+const bars=`<div style="display:flex;gap:2px;align-items:flex-end;height:13px">${[7,13,5,10].map(h=>`<b style="width:3px;height:${h}px;border-radius:2px;background:var(--amb)"></b>`).join('')}</div>`;
+const N={
+ drop:['Idle','A small drop with an amber dot.',notch(36,32,12,'<i style="width:8px;height:8px;border-radius:50%;background:var(--amb)"></i>')],
+ time:['Idle + clock (setting)','Time inside the drop.',notch(86,30,12,'<span class="num">20:47</span><i style="width:6px;height:6px;border-radius:50%;background:var(--amb)"></i>')],
+ media:['Media playing','Stretches sideways: art, title, live bars, time.',notch(290,40,18,`${art('#8A4E9C','#E07A9A',22,11)}<span style="flex:1;overflow:hidden;text-overflow:ellipsis">lofi beats <span style="color:var(--t2);font-weight:600">· Lofi Girl</span></span>${bars}<span class="num" style="color:var(--t2)">20:47</span>`)],
+ hover:['Hover while playing','Grows down with controls. Click opens the panel.',notch(280,60,20,`${art('#8A4E9C','#E07A9A',38,10)}<div style="flex:1;min-width:0"><div style="font-size:13px">lofi beats to study</div><div class="cap3" style="font-weight:600">Lofi Girl · Chrome</div><div class="bar" style="height:3px;margin-top:5px"><i style="width:19%"></i></div></div><div class="row" style="gap:12px">${ic('prev','width:14px;fill:#fff')}${ic('pause','width:15px;stroke-width:2.6')}${ic('next','width:14px;fill:#fff')}</div>`)],
+ timer:['Focus timer running','Countdown from the Today tab.',notch(200,38,18,`${ring(.62,'var(--amb)',20,3)}<span>Focus</span><span class="num" style="color:var(--amb2)">15:42</span>`)],
+ ai:['Answer ready','Chat finished while closed. Amber glow, one pulse.',notch(250,38,18,`<div style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--amb);color:var(--ambtx)">${ic('sparkle','width:11px;fill:currentColor')}</div><span>Answer ready</span><span class="cap3">Ctrl Alt Space</span>`,'rgba(230,184,105,.5)')],
+ clip:['Copied','Brief confirmation when something is copied.',notch(170,36,16,`${ic('copy','width:14px;color:var(--amb)')}<span>Copied</span><span class="cap3">· text</span>`)],
+ shut:['Shutdown timer','Red countdown from Power. Click to cancel.',notch(210,38,18,`${ic('power','width:14px;color:var(--red)')}<span>Shut down in</span><span class="num" style="color:var(--red)">24:31</span>`)],
+};
+
+const notes={
+ controls:[[1210,20,'<b>Panel = the notch, grown.</b> Same black shape hangs from the top edge with curved shoulders.'],[1210,230,'<b>Split toggles</b>: left half switches, chevron opens a list (networks, devices, outputs).']],
+ today:[[1240,250,'<b>Today</b>: clock, weather, week + next event, focus timer, to-do list.']],
+ ask:[[1210,40,'<b>Ask</b> = Gemini chat. Quick prompts, web toggle, image + voice input.']],
+ folders:[[1210,40,'<b>Folders</b> restyled: tinted tiles, hover actions (Terminal, VS Code, copy path).']],
+ stats:[[1230,30,'<b>Stats</b> merges System + Speed test. Rings per resource, top apps switchable, speed card runs inline.']],
+ clipboard:[[1230,30,'<b>Clipboard</b> history with filters, pinned items, preview, Paste / Pin / Ask AI.']],
+ apps:[[1190,30,'<b>Apps</b>: launcher for apps, files, folders, snippets. Falls back to Ask AI.']],
+ wallpaper:[[1260,30,'<b>Wallpaper</b>: slanted carousel; fit, shuffle, theme and accent in one row.']],
+ power:[[1230,30,'<b>Hold-to-confirm</b> ring on every tile except Lock.']],
+};
+
+let html='';
+if(tab==='notch'){
+ html=`<div style="position:absolute;inset:0;background:rgba(0,0,0,.25)"></div><div class="label" style="top:22px;bottom:auto"><span>AuraBar — notch states</span>Closed state. The same shape grows into the panel when opened.</div>
+ <div style="position:absolute;left:28px;right:28px;top:100px;bottom:64px;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;row-gap:40px;column-gap:16px">
+ ${Object.values(N).map(([t,d,n])=>`<div><div style="height:150px;border-radius:14px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.25);background:linear-gradient(180deg,#9FB3C8,#D9C6A0 60%,#8A7A60)">${n}</div><div style="margin-top:8px;font-size:14px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.6)">${t}</div><div style="font-size:12px;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.6)">${d}</div></div>`).join('')}</div>`;
+ document.querySelector('.taskbar').style.display='none';
+} else {
+ const name=TABS.find(t=>t.toLowerCase()===tab);
+ html=V[tab]()+`<div class="label"><span>AuraBar — ${name}</span>Design v3 · notch panel · dark + amber</div>`+(notes[tab]||[]).map(([x,y,t])=>`<div class="note" style="right:16px;top:${y}px">${t}</div>`).join('');
+}
+document.getElementById('root').innerHTML=html;
+</script></body></html>
